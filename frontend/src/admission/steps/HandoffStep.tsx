@@ -63,7 +63,12 @@ export default function HandoffStep() {
         ))}
       </ul>
 
-      <Button variant="success" onClick={() => setCount(3)} className="mt-10 min-h-20 w-full max-w-sm font-display text-2xl">
+      <Button
+        variant="success"
+        onClick={() => {
+          window.scrollTo({ top: 0 })
+          setCount(3)
+        }} className="mt-10 min-h-20 w-full max-w-sm font-display text-2xl">
         {h.ready} 🎈
       </Button>
       <button

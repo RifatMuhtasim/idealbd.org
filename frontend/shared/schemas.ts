@@ -1,6 +1,7 @@
 // Request and response schemas shared by the browser (src/admission/api.ts) and the Worker (worker/).
 import { z } from 'zod'
 import { CLASS_IDS } from './classes'
+import { ageInYears, MAX_AGE, MIN_AGE, parseDateOfBirth } from './dates'
 import { DISTRICT_IDS } from './districts'
 import { LANGS } from './i18n'
 import { normalizeBdPhone } from './phone'
@@ -147,15 +148,6 @@ export type PosterResponse = z.infer<typeof posterResponseSchema>
 
 // ---------- Application form (Step 5) ----------
 
-/** Age in whole years on `today` for an ISO date (YYYY-MM-DD). */
-export function ageInYears(isoDate: string, today = new Date()): number {
-  const [y, m, d] = isoDate.split('-').map(Number)
-  let age = today.getFullYear() - y
-  const beforeBirthday = today.getMonth() + 1 < m || (today.getMonth() + 1 === m && today.getDate() < d)
-  if (beforeBirthday) age -= 1
-  return age
-}
-
 const optionalText = (max: number) =>
   z
     .string()
@@ -169,10 +161,25 @@ export const APPLICANTS = ['father', 'mother', 'other'] as const
 
 export const applicationFormSchema = z
   .object({
-    dateOfBirth: z.iso.date().refine((v) => {
-      const age = ageInYears(v)
-      return age >= 2 && age <= 13
-    }, 'age_out_of_range'),
+    /** Typed as text (e.g. 15/03/2020 or 15 March 2020). Output keeps both the parsed date and the text. */
+    dateOfBirth: z
+      .string()
+      .trim()
+      .min(1)
+      .max(40)
+      .transform((text, ctx) => {
+        const iso = parseDateOfBirth(text)
+        if (!iso) {
+          ctx.issues.push({ code: 'custom', message: 'invalid_date', input: text })
+          return z.NEVER
+        }
+        const age = ageInYears(iso)
+        if (age < MIN_AGE || age > MAX_AGE) {
+          ctx.issues.push({ code: 'custom', message: 'age_out_of_range', input: text })
+          return z.NEVER
+        }
+        return { iso, text }
+      }),
     gender: z.enum(GENDERS),
     fatherName: personNameSchema,
     motherName: personNameSchema,

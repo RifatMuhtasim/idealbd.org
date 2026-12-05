@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { parseDateOfBirth } from '../../../shared/dates'
 import { DISTRICT_IDS } from '../../../shared/districts'
 import { APPLICANTS, applicationFormSchema, GENDERS, type ApplicationFormInput, type FormField } from '../../../shared/schemas'
 import { useLang } from '../../lang-context'
@@ -11,6 +12,7 @@ import StepHeader from '../components/StepHeader'
 import { classLabel } from '../config/classes'
 import { useOnline } from '../hooks/useOnline'
 import { useStepFocus } from '../hooks/useStepFocus'
+import { fill } from '../lib/text'
 import { useAdmission } from '../state/admission-context'
 import Turnstile from './Turnstile'
 
@@ -28,10 +30,15 @@ const FIELD_ORDER: FormField[] = [
   'notes',
 ]
 
-function isoDate(d: Date): string {
-  return d.toISOString().slice(0, 10)
+/** Shows a parsed date in the page language, e.g. "15 March 2020" or "১৫ মার্চ, ২০২০". */
+function formatDob(iso: string, lang: 'en' | 'bn'): string {
+  return new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`))
 }
-
 /** Validates with the same zod schema the Worker uses; returns the fields that have errors. */
 function validate(values: ApplicationFormInput): Set<FormField> {
   const result = applicationFormSchema.safeParse(values)
@@ -125,21 +132,19 @@ export default function ApplicationFormStep() {
   }, [configAttempt])
 
   const bad = useMemo(() => validate(values), [values])
-  const err = (field: FormField): string | undefined =>
-    (submitted || touched[field]) && bad.has(field) ? fields[field].error : undefined
+  const dobIso = values.dateOfBirth ? parseDateOfBirth(values.dateOfBirth) : null
+  const err = (field: FormField): string | undefined => {
+    if (!(submitted || touched[field]) || !bad.has(field)) return undefined
+    // A real date with an impossible age gets its own message.
+    if (field === 'dateOfBirth' && dobIso) return fields.dateOfBirth.errorAge
+    return fields[field].error
+  }
   const set = (field: FormField) => (value: string) => {
     setError(null)
     dispatch({ type: 'form/field', field, value })
   }
   const blur = (field: FormField) => () => setTouched((p) => ({ ...p, [field]: true }))
 
-  const [{ minDob, maxDob }] = useState(() => {
-    const today = new Date()
-    return {
-      maxDob: isoDate(new Date(today.getFullYear() - 2, today.getMonth(), today.getDate())),
-      minDob: isoDate(new Date(today.getFullYear() - 14, today.getMonth(), today.getDate())),
-    }
-  })
 
   const districts = useMemo(
     () =>
@@ -237,18 +242,29 @@ export default function ApplicationFormStep() {
       {!online && <Notice tone="info">{t.admissionFlow.common.offline}</Notice>}
 
       <div className="space-y-5 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ink/5 sm:p-6">
-        <Field id="field-dateOfBirth" label={fields.dateOfBirth.label} error={err('dateOfBirth')}>
+        <Field
+          id="field-dateOfBirth"
+          label={fields.dateOfBirth.label}
+          hint={
+            dobIso
+              ? `✓ ${fill(fields.dateOfBirth.understood, { date: formatDob(dobIso, lang) })}`
+              : fields.dateOfBirth.hint
+          }
+          error={err('dateOfBirth')}
+        >
           <input
             id="field-dateOfBirth"
             name="dateOfBirth"
-            type="date"
-            min={minDob}
-            max={maxDob}
+            type="text"
+            inputMode="text"
+            autoComplete="off"
+            maxLength={40}
+            placeholder={fields.dateOfBirth.placeholder}
             value={values.dateOfBirth ?? ''}
             onChange={(e) => set('dateOfBirth')(e.target.value)}
             onBlur={blur('dateOfBirth')}
             aria-invalid={!!err('dateOfBirth')}
-            aria-describedby={describedBy('field-dateOfBirth', false, !!err('dateOfBirth'))}
+            aria-describedby={describedBy('field-dateOfBirth', true, !!err('dateOfBirth'))}
             className={inputClass(!!err('dateOfBirth'))}
           />
         </Field>

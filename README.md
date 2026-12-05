@@ -95,7 +95,7 @@ npx wrangler queues create iks-poster-jobs
 | `TURNSTILE_SECRET_KEY` | secret | Turnstile server secret |
 | `IP_HASH_SALT` | secret | any long random string; IPs are stored only as salted hashes |
 | `TURNSTILE_SITE_KEY` | var | Turnstile site key (public), sent to the browser by `GET /api/config` |
-| `OPENAI_TEXT_MODEL`, `OPENAI_TEXT_REASONING_EFFORT` | var | roadmap model (default `gpt-6.1-terra`, effort `none`) |
+| `OPENAI_TEXT_MODEL`, `OPENAI_TEXT_REASONING_EFFORT` | var | roadmap model (default `gpt-6-luna`: fast enough for the 20 s limit; effort `none`) |
 | `OPENAI_IMAGE_MODEL`, `OPENAI_IMAGE_QUALITY` | var | poster model (default `gpt-image-2.5-sunburst`, quality `high`) |
 | `POSTER_DAILY_LIMIT` | var | cost guard: posters started per day across everyone (default 300) |
 

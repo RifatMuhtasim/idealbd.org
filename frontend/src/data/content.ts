@@ -295,7 +295,14 @@ const en = {
       subtitle: "Just a few more details. We've filled in what you already told us.",
       student: 'Student',
       fields: {
-        dateOfBirth: { label: 'Date of birth', error: 'Please enter a valid date of birth (age 2–13).' },
+        dateOfBirth: {
+          label: 'Date of birth',
+          placeholder: 'DD/MM/YYYY',
+          hint: 'Type the date, for example 15/03/2020 or 15 March 2020.',
+          understood: 'We read this as {date}.',
+          error: 'Please type a real date, for example 15/03/2020 or 15 March 2020.',
+          errorAge: 'This date gives an age outside 2–13 years. Please check the year.',
+        },
         gender: { label: 'Gender', boy: 'Boy', girl: 'Girl', error: 'Please choose one.' },
         fatherName: { label: "Father's name", error: 'Please enter a name using letters (2–60 characters).' },
         motherName: { label: "Mother's name", error: 'Please enter a name using letters (2–60 characters).' },
@@ -649,7 +656,14 @@ const bn: Content = {
       subtitle: 'আর মাত্র কয়েকটি তথ্য। আগে যা দিয়েছেন তা আমরা পূরণ করে রেখেছি।',
       student: 'শিক্ষার্থী',
       fields: {
-        dateOfBirth: { label: 'জন্মতারিখ', error: 'সঠিক জন্মতারিখ দিন (বয়স ২–১৩ বছর)।' },
+        dateOfBirth: {
+          label: 'জন্মতারিখ',
+          placeholder: 'দিন/মাস/বছর',
+          hint: 'তারিখটি লিখুন, যেমন 15/03/2020 বা ১৫ মার্চ ২০২০।',
+          understood: 'আমরা পড়েছি: {date}।',
+          error: 'সঠিক তারিখ লিখুন, যেমন 15/03/2020 বা ১৫ মার্চ ২০২০।',
+          errorAge: 'এই তারিখে বয়স ২–১৩ বছরের মধ্যে পড়ছে না। সালটি একবার দেখে নিন।',
+        },
         gender: { label: 'লিঙ্গ', boy: 'ছেলে', girl: 'মেয়ে', error: 'একটি বেছে নিন।' },
         fatherName: { label: 'বাবার নাম', error: 'অক্ষর ব্যবহার করে নাম লিখুন (২–৬০ অক্ষর)।' },
         motherName: { label: 'মায়ের নাম', error: 'অক্ষর ব্যবহার করে নাম লিখুন (২–৬০ অক্ষর)।' },

@@ -46,7 +46,21 @@ function useActivityLock() {
     return () => {
       html.classList.remove('test-active')
       window.removeEventListener('popstate', guard)
-      if (isGuard()) history.back()
+      if (isGuard()) {
+        // history.back() is a history traversal, and the browser would restore the hand-off
+        // screen's scroll position over the next step. Keep scroll manual until it lands.
+        const previous = history.scrollRestoration
+        history.scrollRestoration = 'manual'
+        window.addEventListener(
+          'popstate',
+          () => {
+            window.scrollTo({ top: 0 })
+            history.scrollRestoration = previous
+          },
+          { once: true },
+        )
+        history.back()
+      }
     }
   }, [])
 }
