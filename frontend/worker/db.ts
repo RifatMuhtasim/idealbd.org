@@ -34,6 +34,9 @@ export type ApplicationRow = {
   poster_attempts: number
   poster_error: string | null
   poster_started_at: number | null
+  date_of_birth: string | null
+  /** The date of birth exactly as the parent typed it. */
+  date_of_birth_text: string | null
   idempotency_key: string | null
   submitted_at: string | null
 }

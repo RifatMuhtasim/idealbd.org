@@ -29,7 +29,7 @@ applications.post('/applications', jsonLimit, async (c) => {
   const res = await db
     .prepare(
       `UPDATE applications SET status = 'requested', reference_no = ?2, idempotency_key = ?3,
-         date_of_birth = ?4, gender = ?5, father_name = ?6, mother_name = ?7, applicant = ?8, guardian_relation = ?9,
+         date_of_birth = ?4, date_of_birth_text = ?17, gender = ?5, father_name = ?6, mother_name = ?7, applicant = ?8, guardian_relation = ?9,
          address_area = ?10, address_district = ?11, alt_phone = ?12, previous_school = ?13, notes = ?14,
          language = ?15, submitted_at = ?16, updated_at = ?16
        WHERE id = ?1 AND status != 'requested'`,
@@ -38,7 +38,7 @@ applications.post('/applications', jsonLimit, async (c) => {
       app.id,
       referenceNo,
       body.idempotencyKey,
-      f.dateOfBirth,
+      f.dateOfBirth.iso,
       f.gender,
       f.fatherName,
       f.motherName,
@@ -51,6 +51,7 @@ applications.post('/applications', jsonLimit, async (c) => {
       f.notes ?? null,
       body.lang,
       now,
+      f.dateOfBirth.text,
     )
     .run()
 
