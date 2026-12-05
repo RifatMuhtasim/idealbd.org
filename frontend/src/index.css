@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --color-sun: #ffc93c;
+  --color-coral: #ff6b6b;
+  --color-sky: #4cc9f0;
+  --color-leaf: #52b788;
+  --color-grape: #7b5cd6;
+  --color-ink: #1f2a44;
+  --color-cream: #fffaf0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream font-sans text-ink antialiased;
+}
+
+/* Bangla: matching rounded display font (Baloo Da 2) + highly readable body font (Hind Siliguri). */
+html[lang="bn"] {
+  --font-display: "Baloo Da 2", "Hind Siliguri", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Hind Siliguri", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  /* Bangla glyphs look smaller than Latin at the same size, so scale up slightly. */
+  font-size: 106.25%;
+}
+
+/* Bangla conjuncts and vowel marks need more vertical room and no letter-spacing. */
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3 {
+  line-height: 1.35;
+}
+
+html[lang="bn"] .tracking-widest {
+  letter-spacing: 0;
+}
+
+/* Keep section headings clear of the sticky header when jumping to #anchors. */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}

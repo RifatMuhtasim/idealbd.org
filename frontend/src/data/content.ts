@@ -1,0 +1,278 @@
+// All site text, in English and Bangla. Update wording here without touching layout code.
+// NOTE: contact details and stats are placeholders — replace with the school's real info.
+
+export type Lang = 'en' | 'bn'
+
+const en = {
+  school: {
+    name: 'Ideal Kindergarten School',
+    shortName: 'Ideal KG',
+    shortSub: 'School',
+    tagline: 'Where little minds grow big dreams',
+  },
+  nav: {
+    links: [
+      { label: 'Home', href: '/#home' },
+      { label: 'About', href: '/#about' },
+      { label: 'Programs', href: '/#programs' },
+      { label: 'Why Us', href: '/#why-us' },
+      { label: 'Admission', href: '/#admission' },
+      { label: 'Contact', href: '/#contact' },
+    ],
+    apply: 'Apply Now',
+    toggleMenu: 'Toggle menu',
+    switchTo: 'বাংলা',
+    switchLabel: 'Switch to Bangla',
+  },
+  hero: {
+    badge: '🎉 Admissions open for the new session',
+    titleStart: 'Welcome to',
+    titleIdeal: 'Ideal',
+    titleKg: 'Kindergarten',
+    titleEnd: 'School',
+    text: 'A safe, joyful place where children learn through play, make friends, and build a strong foundation for life.',
+    enroll: 'Enroll Your Child',
+    programs: 'Our Programs',
+  },
+  stats: [
+    { value: '15+', label: 'Years of caring' },
+    { value: '300+', label: 'Happy students' },
+    { value: '1:12', label: 'Teacher ratio' },
+    { value: '25+', label: 'Trained teachers' },
+  ],
+  about: {
+    eyebrow: 'About Us',
+    title: 'A happy second home for your little one',
+    text: 'At Ideal Kindergarten School, we believe every child is unique. Our warm, child-friendly classrooms and caring teachers help children discover the joy of learning while building confidence, kindness, and good values.',
+    badgeValue: '100%',
+    badgeLabel: 'Love & care',
+    missionTitle: '🎯 Our Mission',
+    mission: 'To nurture curious, confident, and caring children through joyful learning.',
+    visionTitle: '🌟 Our Vision',
+    vision: 'Every child ready for school, and ready for life, with a love of learning.',
+  },
+  programs: {
+    eyebrow: 'Our Programs',
+    title: 'Classes for every little learner',
+    subtitle: 'Age-appropriate programs designed to help each child grow at their own pace.',
+    items: [
+      {
+        emoji: '🧸',
+        title: 'Playgroup',
+        age: 'Ages 3 – 4',
+        color: 'bg-coral',
+        description: 'A gentle first step into school life through play, songs, stories, and making new friends.',
+      },
+      {
+        emoji: '🎨',
+        title: 'Nursery',
+        age: 'Ages 4 – 5',
+        color: 'bg-sky',
+        description: 'Early letters, numbers, colors, and shapes, building curiosity with hands-on activities.',
+      },
+      {
+        emoji: '📚',
+        title: 'Kindergarten',
+        age: 'Ages 5 – 6',
+        color: 'bg-leaf',
+        description: 'Reading, writing, and early maths to get children confident and ready for primary school.',
+      },
+    ],
+  },
+  features: {
+    eyebrow: 'Why Choose Us',
+    title: 'Everything your child needs to shine',
+    items: [
+      { emoji: '🛡️', title: 'Safe & Secure', text: 'CCTV-monitored campus with caring staff at every step.' },
+      { emoji: '👩‍🏫', title: 'Loving Teachers', text: 'Experienced, trained teachers who know every child by name.' },
+      { emoji: '🌱', title: 'Learning by Play', text: 'Activity-based lessons that make learning fun and lasting.' },
+      { emoji: '🎵', title: 'Arts & Music', text: 'Drawing, crafts, rhymes, and dance to spark creativity.' },
+      { emoji: '🍎', title: 'Healthy Habits', text: 'Hygiene, good manners, and healthy routines every day.' },
+      { emoji: '🤝', title: 'Parent Partnership', text: 'Regular updates and meetings to keep families involved.' },
+    ],
+  },
+  admission: {
+    eyebrow: 'Admission',
+    title: 'Joining our family is easy',
+    subtitle: "Four simple steps to start your child's learning journey with us.",
+    steps: [
+      { step: '1', title: 'Visit or Scan', text: 'Visit the school office or scan the QR code to get the admission form.' },
+      { step: '2', title: 'Submit the Form', text: "Fill in your child's details and submit with the required documents." },
+      { step: '3', title: 'Meet & Greet', text: 'A friendly meeting with your child and our teachers.' },
+      { step: '4', title: 'Welcome Aboard!', text: 'Complete enrollment and get ready for the first day.' },
+    ],
+    qrAlt: 'QR code for the online admission form',
+    qrTitle: 'Scan to Apply',
+    qrText: 'Scan with your phone camera to open the admission form.',
+  },
+  contact: {
+    eyebrow: 'Contact Us',
+    title: "We'd love to hear from you",
+    subtitle: 'Have a question or want to visit? Send us a message.',
+    info: [
+      { icon: '📍', label: 'Address', value: 'Your school address, City' },
+      { icon: '📞', label: 'Phone', value: '+880 1XXX-XXXXXX' },
+      { icon: '✉️', label: 'Email', value: 'info@idealkindergarten.edu' },
+      { icon: '🕗', label: 'School Hours', value: 'Sun – Thu · 8:00 AM – 1:00 PM' },
+    ],
+    form: {
+      name: "Parent's Name",
+      phone: 'Phone',
+      email: 'Email',
+      message: 'Message',
+      submit: 'Send Message',
+      thanks: "Thank you! We'll get back to you soon. 🎈",
+    },
+  },
+  admissionPage: {
+    badge: 'Coming Soon',
+    title: 'Online Admission is Coming Soon!',
+    text: "We're preparing a simple online admission system so you can apply from home. It will be ready very soon.",
+    meanwhile: 'In the meantime, you can scan the admission QR code or visit our school office to apply.',
+    seeSteps: 'See Admission Steps',
+    contact: 'Contact Us',
+    back: '← Back to Home',
+  },
+  footer: {
+    rights: 'All rights reserved.',
+  },
+}
+
+export type Content = typeof en
+
+const bn: Content = {
+  school: {
+    name: 'আইডিয়াল কিন্ডারগার্টেন স্কুল',
+    shortName: 'আইডিয়াল কেজি',
+    shortSub: 'স্কুল',
+    tagline: 'যেখানে ছোট্ট মনে বড় স্বপ্ন জাগে',
+  },
+  nav: {
+    links: [
+      { label: 'হোম', href: '/#home' },
+      { label: 'আমাদের সম্পর্কে', href: '/#about' },
+      { label: 'শ্রেণিসমূহ', href: '/#programs' },
+      { label: 'কেন আমরা', href: '/#why-us' },
+      { label: 'ভর্তি', href: '/#admission' },
+      { label: 'যোগাযোগ', href: '/#contact' },
+    ],
+    apply: 'ভর্তি হোন',
+    toggleMenu: 'মেনু খুলুন বা বন্ধ করুন',
+    switchTo: 'English',
+    switchLabel: 'ইংরেজিতে দেখুন',
+  },
+  hero: {
+    badge: '🎉 নতুন শিক্ষাবর্ষে ভর্তি চলছে',
+    titleStart: 'স্বাগতম',
+    titleIdeal: 'আইডিয়াল',
+    titleKg: 'কিন্ডারগার্টেন',
+    titleEnd: 'স্কুলে',
+    text: 'একটি নিরাপদ ও আনন্দময় পরিবেশ, যেখানে শিশুরা খেলার মাধ্যমে শেখে, নতুন বন্ধু বানায় এবং জীবনের মজবুত ভিত গড়ে তোলে।',
+    enroll: 'আপনার সন্তানকে ভর্তি করুন',
+    programs: 'আমাদের শ্রেণিসমূহ',
+  },
+  stats: [
+    { value: '১৫+', label: 'বছরের পথচলা' },
+    { value: '৩০০+', label: 'হাসিখুশি শিক্ষার্থী' },
+    { value: '১:১২', label: 'শিক্ষক-শিক্ষার্থী অনুপাত' },
+    { value: '২৫+', label: 'প্রশিক্ষিত শিক্ষক' },
+  ],
+  about: {
+    eyebrow: 'আমাদের সম্পর্কে',
+    title: 'আপনার সোনামণির আনন্দময় দ্বিতীয় বাড়ি',
+    text: 'আইডিয়াল কিন্ডারগার্টেন স্কুলে আমরা বিশ্বাস করি, প্রতিটি শিশুই অনন্য। আমাদের শিশুবান্ধব শ্রেণিকক্ষ ও যত্নশীল শিক্ষকেরা শিশুদের শেখার আনন্দ খুঁজে পেতে সাহায্য করেন, পাশাপাশি গড়ে তোলেন আত্মবিশ্বাস, সহমর্মিতা ও সুন্দর মূল্যবোধ।',
+    badgeValue: '১০০%',
+    badgeLabel: 'ভালোবাসা ও যত্ন',
+    missionTitle: '🎯 আমাদের লক্ষ্য',
+    mission: 'আনন্দময় শিক্ষার মাধ্যমে কৌতূহলী, আত্মবিশ্বাসী ও যত্নশীল শিশু গড়ে তোলা।',
+    visionTitle: '🌟 আমাদের স্বপ্ন',
+    vision: 'শেখার প্রতি ভালোবাসা নিয়ে প্রতিটি শিশু হবে স্কুলের জন্য প্রস্তুত, জীবনের জন্যও প্রস্তুত।',
+  },
+  programs: {
+    eyebrow: 'আমাদের শ্রেণিসমূহ',
+    title: 'প্রতিটি ছোট্ট শিক্ষার্থীর জন্য উপযুক্ত শ্রেণি',
+    subtitle: 'বয়স অনুযায়ী সাজানো পাঠক্রম, যাতে প্রতিটি শিশু নিজের গতিতে বেড়ে উঠতে পারে।',
+    items: [
+      {
+        emoji: '🧸',
+        title: 'প্লে গ্রুপ',
+        age: 'বয়স ৩ – ৪ বছর',
+        color: 'bg-coral',
+        description: 'খেলা, গান, গল্প আর নতুন বন্ধুদের সাথে স্কুলজীবনের প্রথম কোমল পদক্ষেপ।',
+      },
+      {
+        emoji: '🎨',
+        title: 'নার্সারি',
+        age: 'বয়স ৪ – ৫ বছর',
+        color: 'bg-sky',
+        description: 'হাতে-কলমে কাজের মাধ্যমে বর্ণ, সংখ্যা, রং ও আকৃতির সাথে প্রথম পরিচয়।',
+      },
+      {
+        emoji: '📚',
+        title: 'কিন্ডারগার্টেন',
+        age: 'বয়স ৫ – ৬ বছর',
+        color: 'bg-leaf',
+        description: 'পড়া, লেখা ও প্রাথমিক গণিতের মাধ্যমে শিশুকে প্রাথমিক বিদ্যালয়ের জন্য আত্মবিশ্বাসী করে তোলা।',
+      },
+    ],
+  },
+  features: {
+    eyebrow: 'কেন আমাদের বেছে নেবেন',
+    title: 'আপনার সন্তানের বিকাশে যা যা প্রয়োজন',
+    items: [
+      { emoji: '🛡️', title: 'নিরাপদ পরিবেশ', text: 'সিসিটিভি নিয়ন্ত্রিত ক্যাম্পাস এবং প্রতি পদে যত্নশীল কর্মী।' },
+      { emoji: '👩‍🏫', title: 'স্নেহশীল শিক্ষক', text: 'অভিজ্ঞ ও প্রশিক্ষিত শিক্ষক, যাঁরা প্রতিটি শিশুকে নামে চেনেন।' },
+      { emoji: '🌱', title: 'খেলায় খেলায় শেখা', text: 'কার্যক্রমভিত্তিক পাঠ, যা শেখাকে করে আনন্দময় ও দীর্ঘস্থায়ী।' },
+      { emoji: '🎵', title: 'চিত্রাঙ্কন ও সংগীত', text: 'ছবি আঁকা, হাতের কাজ, ছড়া ও নাচে সৃজনশীলতার বিকাশ।' },
+      { emoji: '🍎', title: 'সুস্থ অভ্যাস', text: 'প্রতিদিন পরিচ্ছন্নতা, শিষ্টাচার ও স্বাস্থ্যকর রুটিনের চর্চা।' },
+      { emoji: '🤝', title: 'অভিভাবকদের সাথে অংশীদারত্ব', text: 'নিয়মিত তথ্য ও অভিভাবক সভার মাধ্যমে পরিবারকে সম্পৃক্ত রাখা।' },
+    ],
+  },
+  admission: {
+    eyebrow: 'ভর্তি',
+    title: 'আমাদের পরিবারে যুক্ত হওয়া খুব সহজ',
+    subtitle: 'মাত্র চারটি সহজ ধাপে শুরু করুন আপনার সন্তানের শেখার যাত্রা।',
+    steps: [
+      { step: '১', title: 'আসুন বা স্ক্যান করুন', text: 'ভর্তি ফরম পেতে স্কুল অফিসে আসুন অথবা কিউআর কোড স্ক্যান করুন।' },
+      { step: '২', title: 'ফরম জমা দিন', text: 'সন্তানের তথ্য পূরণ করে প্রয়োজনীয় কাগজপত্রসহ ফরম জমা দিন।' },
+      { step: '৩', title: 'পরিচয় পর্ব', text: 'আপনার সন্তান ও আমাদের শিক্ষকদের সাথে একটি আন্তরিক সাক্ষাৎ।' },
+      { step: '৪', title: 'স্বাগতম!', text: 'ভর্তি সম্পন্ন করুন এবং প্রথম দিনের জন্য তৈরি হয়ে যান।' },
+    ],
+    qrAlt: 'অনলাইন ভর্তি ফরমের কিউআর কোড',
+    qrTitle: 'স্ক্যান করে আবেদন করুন',
+    qrText: 'ভর্তি ফরম খুলতে মোবাইলের ক্যামেরা দিয়ে স্ক্যান করুন।',
+  },
+  contact: {
+    eyebrow: 'যোগাযোগ',
+    title: 'আপনার কথা শুনতে আমরা আগ্রহী',
+    subtitle: 'কোনো প্রশ্ন আছে বা স্কুল ঘুরে দেখতে চান? আমাদের বার্তা পাঠান।',
+    info: [
+      { icon: '📍', label: 'ঠিকানা', value: 'আপনার স্কুলের ঠিকানা, শহর' },
+      { icon: '📞', label: 'ফোন', value: '+৮৮০ ১XXX-XXXXXX' },
+      { icon: '✉️', label: 'ইমেইল', value: 'info@idealkindergarten.edu' },
+      { icon: '🕗', label: 'স্কুলের সময়', value: 'রবি – বৃহস্পতি · সকাল ৮টা – দুপুর ১টা' },
+    ],
+    form: {
+      name: 'অভিভাবকের নাম',
+      phone: 'ফোন নম্বর',
+      email: 'ইমেইল',
+      message: 'বার্তা',
+      submit: 'বার্তা পাঠান',
+      thanks: 'ধন্যবাদ! আমরা শিগগিরই আপনার সাথে যোগাযোগ করব। 🎈',
+    },
+  },
+  admissionPage: {
+    badge: 'শিগগিরই আসছে',
+    title: 'অনলাইন ভর্তি শিগগিরই আসছে!',
+    text: 'ঘরে বসেই যেন আবেদন করতে পারেন, সেজন্য আমরা একটি সহজ অনলাইন ভর্তি ব্যবস্থা তৈরি করছি। খুব শিগগিরই এটি চালু হবে।',
+    meanwhile: 'এর মধ্যে ভর্তির কিউআর কোড স্ক্যান করে অথবা সরাসরি স্কুল অফিসে এসে আবেদন করতে পারেন।',
+    seeSteps: 'ভর্তির ধাপগুলো দেখুন',
+    contact: 'যোগাযোগ করুন',
+    back: '← হোমে ফিরে যান',
+  },
+  footer: {
+    rights: 'সর্বস্বত্ব সংরক্ষিত।',
+  },
+}
+
+export const content: Record<Lang, Content> = { en, bn }
