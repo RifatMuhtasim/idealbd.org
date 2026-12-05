@@ -52,7 +52,8 @@
 	// Public, non-secret settings. Secrets (OPENAI_API_KEY, TURNSTILE_SECRET_KEY, IP_HASH_SALT)
 	// are set with `npx wrangler secret put <NAME>` and locally in .dev.vars.
 	"vars": {
-		"OPENAI_TEXT_MODEL": "gpt-6.1-terra",
+		"OPENAI_TEXT_MODEL": "gpt-6-luna",
+		// gpt-6-luna writes a 12-month Bangla roadmap in ~11 s (gpt-6.1-terra took ~27 s, past the 20 s limit).
 		// Sent as reasoning.effort; set to "" for models that do not take it.
 		"OPENAI_TEXT_REASONING_EFFORT": "none",
 		"OPENAI_IMAGE_MODEL": "gpt-image-2.5-sunburst",
