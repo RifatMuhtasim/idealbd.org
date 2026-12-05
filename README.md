@@ -7,3 +7,119 @@ cd frontend
 npm install
 npm run dev
 ```
+
+## Online admission (`/admission`)
+
+Parents reach `/admission` by scanning `frontend/public/admission-qr.png`. The flow has 6 steps:
+
+1. **Student details:** name, class (Play to Class 5), parent's mobile, optional photo.
+2. **Hand-off:** "Please give the phone to your child", then a 3-2-1 countdown.
+3. **Activity:** a silent 2-minute picture activity (8–10 questions, tap to answer, swipe up to skip).
+4. **Results:** strengths, an AI 12-month learning roadmap and, if there is a photo, an AI "future poster". Both are rendered to shareable PNGs.
+5. **Admission form:** prefilled, protected by Turnstile.
+6. **Success:** a reference number such as `IKS-2026-00123`.
+
+The browser never talks to OpenAI. A Cloudflare Worker in the same project serves `/api/*` and keeps the key server-side.
+
+### Folder structure
+
+```
+frontend/
+  wrangler.jsonc          Worker + static assets, D1 / R2 / Queue bindings, public vars
+  migrations/             D1 schema (applied by CI before each deploy)
+  shared/                 Code used by both browser and Worker: zod schemas, classes, skills,
+                          BD phone normalizer, fallback roadmap template
+  worker/                 Hono API
+    index.ts              routes + queue consumer export
+    routes/               session, photo, results, roadmap, poster, media, applications, config
+    services/             openai, rate limits, Turnstile, reference numbers, IP hashing
+    jobs/poster.ts        queue consumer that paints the poster
+    config/professions.ts skill → profession mapping, labels, image prompt
+  src/admission/
+    AdmissionPage.tsx     stepper + steps (later steps are lazy-loaded)
+    api.ts                typed API client (timeouts, retries, zod-validated responses)
+    config/classes.ts     the 7 classes (id, emoji, colour, typical age, activity mode)
+    state/                reducer + context, persisted to sessionStorage
+    steps/                one component per step, plus the cards they use
+    test/                 activity runner, question bank, selection and scoring
+    render/               canvas images (lazy): poster, roadmap, combined
+  src/data/content.ts     all visible text (admissionFlow.*, districts), English and Bangla
+  src/brand.ts            LOGO_URL (one place for the logo path)
+  public/logo.png         placeholder logo
+```
+
+### Local development
+
+One-time setup:
+
+```bash
+cd frontend
+npm install
+cp .dev.vars.example .dev.vars        # local secrets (Turnstile test keys are already filled in)
+npm run db:migrate:local              # creates the local D1 database in .wrangler/
+```
+
+Run the whole app (built site + API, with local D1, R2 and Queue simulated by `wrangler dev`):
+
+```bash
+npm run preview:worker                # builds, then serves http://localhost:8787
+```
+
+For hot reload while editing the UI, run the API and Vite side by side. Vite proxies `/api` to port 8787:
+
+```bash
+npm run build && npm run dev:api      # terminal 1: Worker on :8787 (needs ./dist to exist once)
+npm run dev                           # terminal 2: Vite on :5173
+```
+
+Without `OPENAI_API_KEY` in `.dev.vars`, the roadmap uses the class template and the poster shows its friendly "try again" state. Add a key to test the AI paths.
+
+After changing `wrangler.jsonc`, regenerate the Worker types with `npm run cf-typegen`.
+
+### Cloudflare resources, secrets and bindings
+
+Create these once (names must match `wrangler.jsonc`), then paste the D1 `database_id` into `wrangler.jsonc`:
+
+```bash
+npx wrangler d1 create iks-admissions
+npx wrangler r2 bucket create iks-admission-media     # keep it private: no public bucket access
+npx wrangler queues create iks-poster-jobs
+```
+
+| Binding / name | Kind | Purpose |
+| --- | --- | --- |
+| `ADMISSIONS_DB` | D1 | applications, rate-limit counters, reference counter |
+| `ADMISSION_MEDIA` | R2 (private) | `photos/{id}.jpg`, `posters/{id}.jpg`, served only via `/api/media/...` |
+| `POSTER_QUEUE` | Queue | poster jobs (consumer runs up to 15 min, unlike `waitUntil`'s 30 s) |
+| `OPENAI_API_KEY` | secret | OpenAI key, Worker only |
+| `TURNSTILE_SECRET_KEY` | secret | Turnstile server secret |
+| `IP_HASH_SALT` | secret | any long random string; IPs are stored only as salted hashes |
+| `TURNSTILE_SITE_KEY` | var | Turnstile site key (public), sent to the browser by `GET /api/config` |
+| `OPENAI_TEXT_MODEL`, `OPENAI_TEXT_REASONING_EFFORT` | var | roadmap model (default `gpt-6.1-terra`, effort `none`) |
+| `OPENAI_IMAGE_MODEL`, `OPENAI_IMAGE_QUALITY` | var | poster model (default `gpt-image-2.5-sunburst`, quality `high`) |
+| `POSTER_DAILY_LIMIT` | var | cost guard: posters started per day across everyone (default 300) |
+
+```bash
+npx wrangler secret put OPENAI_API_KEY
+npx wrangler secret put TURNSTILE_SECRET_KEY
+npx wrangler secret put IP_HASH_SALT
+```
+
+The GitHub Actions token (`CLOUDFLARE_API_TOKEN`) needs Workers Scripts, D1, R2 and Queues edit permissions. `deploy.yml` runs lint and build, applies D1 migrations, then deploys.
+
+**Reading applications** (no admin page yet):
+
+```bash
+npx wrangler d1 execute iks-admissions --remote --command \
+  "SELECT reference_no, submitted_at, student_name, class_id, phone, father_name, mother_name, address_area, address_district FROM applications WHERE status = 'requested' ORDER BY submitted_at DESC LIMIT 50"
+```
+
+### How to change things
+
+- **Logo:** replace `frontend/public/logo.png` (square PNG, transparent background, at least 512×512). The path is set once in `src/brand.ts` and is used on the admission pages and on every generated image.
+- **School name, website, phone on the images:** `school.name`, `school.website` and `school.phone` in `src/data/content.ts` (both `en` and `bn`).
+- **Any text:** `src/data/content.ts` → `admissionFlow`. Every key exists in `en` and `bn`, and TypeScript fails the build if one is missing.
+- **Question banks:** `src/admission/test/questionBank.ts`. One list per class. Option `a` is always the expected answer (options are shuffled per session). Each item needs a `skill` and English + Bangla text. The number of questions per session is `QUESTIONS_PER_SESSION` in `test/selectQuestions.ts`.
+- **Skill → profession mapping:** `worker/config/professions.ts` (`SKILL_PROFESSIONS`, labels, and the attire used in the image prompt).
+- **Fallback roadmap:** `shared/roadmapTemplate.ts` (three stages: Play/Nursery, Class 1–2, Class 3–5).
+- **Limits:** sessions per IP per hour (`worker/routes/session.ts`), roadmap and poster attempts (`worker/routes/roadmap.ts`, `worker/routes/poster.ts`), activity length (`test/scoring.ts`).

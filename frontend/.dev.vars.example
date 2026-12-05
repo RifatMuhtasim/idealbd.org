@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit .dev.vars.
+# Leave OPENAI_API_KEY empty to test the fallback roadmap and the poster failure path.
+OPENAI_API_KEY=
+# Cloudflare's always-pass Turnstile test secret (pairs with the test site key in wrangler.jsonc).
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Any long random string; used to hash IP addresses for rate limits.
+IP_HASH_SALT=change-me-local-salt

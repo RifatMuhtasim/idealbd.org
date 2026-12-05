@@ -1,50 +1,61 @@
-import { Link } from 'react-router'
-import { useLang } from '../lang-context'
+import { lazy, Suspense } from 'react'
+import Stepper from './components/Stepper'
+import { usePosterPolling } from './hooks/usePosterPolling'
+import { AdmissionProvider } from './state/AdmissionProvider'
+import { useAdmission } from './state/admission-context'
+import HandoffStep from './steps/HandoffStep'
+import StudentStep from './steps/StudentStep'
 
-export default function AdmissionPage() {
-  const { t } = useLang()
-  const p = t.admissionPage
+// Later steps load on demand so the first screen after scanning the QR code stays small.
+const TestStep = lazy(() => import('./test/TestStep'))
+const ResultStep = lazy(() => import('./steps/ResultStep'))
+const ApplicationFormStep = lazy(() => import('./steps/ApplicationFormStep'))
+const SuccessStep = lazy(() => import('./steps/SuccessStep'))
+
+function StepSkeleton() {
+  return (
+    <div className="space-y-4" aria-hidden>
+      <div className="skeleton h-10 w-2/3 animate-shimmer rounded-2xl" />
+      <div className="skeleton h-5 w-full animate-shimmer rounded-xl" />
+      <div className="skeleton h-48 w-full animate-shimmer rounded-3xl" />
+    </div>
+  )
+}
+
+function AdmissionFlow() {
+  const { state } = useAdmission()
+  const { step } = state
+  // Keeps checking on the poster even while the parent fills in the form.
+  usePosterPolling()
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-x-clip">
       {/* playful background shapes */}
-      <div className="pointer-events-none absolute -top-10 -left-16 h-56 w-56 rounded-full bg-sun/40 blur-2xl" />
-      <div className="pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-grape/20 blur-2xl" />
+      <div className="pointer-events-none absolute -top-16 -left-24 h-64 w-64 rounded-full bg-sun/30 blur-3xl" />
+      <div className="pointer-events-none absolute top-1/3 -right-24 h-72 w-72 rounded-full bg-grape/15 blur-3xl" />
 
-      <div className="relative mx-auto flex min-h-[calc(100vh-4.5rem)] max-w-3xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
-        <div className="relative mb-8">
-          <div className="grid h-32 w-32 rotate-3 place-items-center rounded-[2rem] bg-coral text-6xl shadow-xl">
-            🚧
+      <div className="relative mx-auto min-h-[calc(100svh-4.5rem)] max-w-2xl px-4 pt-6 pb-[max(3rem,env(safe-area-inset-bottom))] sm:px-6">
+        {step !== 'test' && <Stepper current={step} />}
+        <Suspense fallback={<StepSkeleton />}>
+          <div key={step} className="motion-safe:animate-fade-up">
+            {step === 'student' && <StudentStep />}
+            {step === 'handoff' && <HandoffStep />}
+            {step === 'test' && <TestStep />}
+            {step === 'result' && <ResultStep />}
+            {step === 'form' && <ApplicationFormStep />}
+            {step === 'success' && <SuccessStep />}
           </div>
-          <span className="absolute -top-3 -right-6 animate-bounce text-4xl">🎈</span>
-          <span className="absolute -bottom-4 -left-6 text-4xl">✏️</span>
-        </div>
-
-        <span className="inline-block rounded-full bg-sun px-5 py-1.5 font-bold">{p.badge}</span>
-
-        <h1 className="mt-5 font-display text-4xl font-extrabold sm:text-5xl">{p.title}</h1>
-        <p className="mt-5 max-w-xl text-lg text-ink/70">{p.text}</p>
-        <p className="mt-3 max-w-xl text-ink/60">{p.meanwhile}</p>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Link
-            to="/#admission"
-            className="rounded-full bg-coral px-7 py-3 font-bold text-white shadow-lg shadow-coral/30 transition hover:-translate-y-0.5"
-          >
-            {p.seeSteps}
-          </Link>
-          <Link
-            to="/#contact"
-            className="rounded-full border-2 border-ink/15 px-7 py-3 font-bold transition hover:border-grape hover:text-grape"
-          >
-            {p.contact}
-          </Link>
-        </div>
-
-        <Link to="/" className="mt-8 font-semibold text-grape hover:underline">
-          {p.back}
-        </Link>
+        </Suspense>
       </div>
     </section>
+  )
+}
+
+/** /admission: the QR-code admission flow (6 steps, state kept in sessionStorage). */
+export default function AdmissionPage() {
+  return (
+    <AdmissionProvider>
+      <AdmissionFlow />
+    </AdmissionProvider>
   )
 }

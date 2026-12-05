@@ -19,13 +19,13 @@ export default function LangToggle({ className = '' }: { className?: string }) {
         }`}
       />
       <span
-        className={`relative z-10 w-14 py-1 text-center transition-colors ${lang === 'en' ? 'text-white' : 'text-ink/70'}`}
+        className={`relative z-10 w-12 py-1 sm:w-14 text-center transition-colors ${lang === 'en' ? 'text-white' : 'text-ink/70'}`}
         style={{ fontFamily: 'Nunito, sans-serif' }}
       >
         EN
       </span>
       <span
-        className={`relative z-10 w-14 py-1 text-center transition-colors ${lang === 'bn' ? 'text-white' : 'text-ink/70'}`}
+        className={`relative z-10 w-12 py-1 sm:w-14 text-center transition-colors ${lang === 'bn' ? 'text-white' : 'text-ink/70'}`}
         style={{ fontFamily: '"Hind Siliguri", sans-serif' }}
       >
         বাংলা
