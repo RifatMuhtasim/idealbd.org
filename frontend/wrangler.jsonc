@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  // Must match the application name in Cloudflare > Workers & Pages.
+  "name": "idealbd-org",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Serves index.html for routes like /admission, so refresh and direct links work.
+    "not_found_handling": "single-page-application"
+  }
+}
