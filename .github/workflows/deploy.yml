@@ -43,6 +43,17 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Runs before the deploy so the new Worker code never sees an old database schema.
+      # Already-applied migrations are skipped.
+      - name: Apply D1 migrations
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: frontend
+          wranglerVersion: '4'
+          command: d1 migrations apply ADMISSIONS_DB --remote
+
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:

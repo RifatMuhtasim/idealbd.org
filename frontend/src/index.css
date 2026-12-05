@@ -10,6 +10,73 @@
   --color-grape: #7b5cd6;
   --color-ink: #1f2a44;
   --color-cream: #fffaf0;
+
+  /* Admission flow animations (always used with motion-safe: or the useReducedMotion hook). */
+  --animate-fade-up: fade-up 0.35s ease-out backwards;
+  --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-burst: burst 0.7s ease-out both;
+  --animate-count: count 0.8s ease-out both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.12);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes burst {
+    from {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(var(--r, 0deg)) translateY(0) scale(0.6);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(var(--r, 0deg)) translateY(-70px) scale(1.2);
+    }
+  }
+  @keyframes count {
+    from {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
 }
 
 html {
@@ -37,6 +104,29 @@ html[lang="bn"] h3 {
 
 html[lang="bn"] .tracking-widest {
   letter-spacing: 0;
+}
+
+/* While the child's activity is on screen: no pull-to-refresh, no page scroll behind it. */
+html.test-active,
+html.test-active body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Memory questions: the "look carefully" bar shrinks while items are shown. */
+@keyframes iks-shrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Skeleton shimmer for loading states. */
+.skeleton {
+  background: linear-gradient(90deg, rgb(31 42 68 / 0.06) 25%, rgb(31 42 68 / 0.12) 50%, rgb(31 42 68 / 0.06) 75%);
+  background-size: 200% 100%;
 }
 
 /* Keep section headings clear of the sticky header when jumping to #anchors. */

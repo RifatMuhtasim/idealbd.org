@@ -1,11 +1,65 @@
 {
-  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
-  // Must match the application name in Cloudflare > Workers & Pages.
-  "name": "idealbd-org",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./dist",
-    // Serves index.html for routes like /admission, so refresh and direct links work.
-    "not_found_handling": "single-page-application"
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Must match the application name in Cloudflare > Workers & Pages.
+	"name": "idealbd-org",
+	// The Worker only handles /api/*; everything else is served from ./dist.
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-12-01",
+	"observability": {
+		"enabled": true
+	},
+	"assets": {
+		"directory": "./dist",
+		// Serves index.html for routes like /admission, so refresh and direct links work.
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	// Created with: npx wrangler d1 create iks-admissions
+	"d1_databases": [
+		{
+			"binding": "ADMISSIONS_DB",
+			"database_name": "iks-admissions",
+			"database_id": "feb84058-5baf-4d8f-873e-d082148291f8",
+			"migrations_dir": "migrations"
+		}
+	],
+	// Create with: npx wrangler r2 bucket create iks-admission-media  (keep it private: no public access)
+	"r2_buckets": [
+		{
+			"binding": "ADMISSION_MEDIA",
+			"bucket_name": "iks-admission-media"
+		}
+	],
+	// Create with: npx wrangler queues create iks-poster-jobs
+	// Poster generation runs in the queue consumer (up to 15 min), not in ctx.waitUntil (30 s cap).
+	"queues": {
+		"producers": [
+			{
+				"binding": "POSTER_QUEUE",
+				"queue": "iks-poster-jobs"
+			}
+		],
+		"consumers": [
+			{
+				"queue": "iks-poster-jobs",
+				"max_batch_size": 1,
+				"max_retries": 1
+			}
+		]
+	},
+	// Public, non-secret settings. Secrets (OPENAI_API_KEY, TURNSTILE_SECRET_KEY, IP_HASH_SALT)
+	// are set with `npx wrangler secret put <NAME>` and locally in .dev.vars.
+	"vars": {
+		"OPENAI_TEXT_MODEL": "gpt-6.1-terra",
+		// Sent as reasoning.effort; set to "" for models that do not take it.
+		"OPENAI_TEXT_REASONING_EFFORT": "none",
+		"OPENAI_IMAGE_MODEL": "gpt-image-2.5-sunburst",
+		"OPENAI_IMAGE_QUALITY": "high",
+		// Real Turnstile site key (public). Local runs override it with the test key in .dev.vars.
+		"TURNSTILE_SITE_KEY": "0x4AAAAAAGhIwcuxbjncA9TO",
+		// Cost guard: total posters started per day across all applications.
+		"POSTER_DAILY_LIMIT": "300"
+	}
 }
