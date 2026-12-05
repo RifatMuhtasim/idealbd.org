@@ -5,3 +5,5 @@ OPENAI_API_KEY=
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 # Any long random string; used to hash IP addresses for rate limits.
 IP_HASH_SALT=change-me-local-salt
+# Local runs use the always-pass test site key (the real key in wrangler.jsonc only works on idealbd.org).
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
