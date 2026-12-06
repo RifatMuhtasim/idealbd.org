@@ -1,35 +1,45 @@
+import type { Lang } from '../data/content'
 import { useLang } from '../lang-context'
+import { cx } from './ui/cx'
 
-/** Pill switch showing both languages; the active one is highlighted. */
-export default function LangToggle({ className = '' }: { className?: string }) {
-  const { lang, t, toggleLang } = useLang()
+const OPTIONS: { lang: Lang; label: string }[] = [
+  { lang: 'en', label: 'EN' },
+  { lang: 'bn', label: 'বাংলা' },
+]
+
+/** Compact segmented control for the site language. */
+export default function LangToggle({ className }: { className?: string }) {
+  const { lang, setLang, t } = useLang()
 
   return (
-    <button
-      type="button"
-      onClick={toggleLang}
-      aria-label={t.nav.switchLabel}
-      title={t.nav.switchLabel}
-      className={`relative inline-flex shrink-0 items-center rounded-full bg-ink/5 p-1 text-sm font-bold ring-1 ring-ink/10 transition hover:ring-brand ${className}`}
+    <div
+      role="group"
+      aria-label={t.nav.language}
+      className={cx('inline-flex shrink-0 rounded-xl bg-white p-0.5 ring-1 ring-brand-200', className)}
     >
-      <span
-        aria-hidden
-        className={`absolute top-1 bottom-1 w-[calc(50%-0.25rem)] rounded-full bg-brand-dark shadow transition-all duration-300 ${
-          lang === 'en' ? 'left-1' : 'left-1/2'
-        }`}
-      />
-      <span
-        className={`relative z-10 w-12 py-1 sm:w-14 text-center transition-colors ${lang === 'en' ? 'text-white' : 'text-ink/70'}`}
-        style={{ fontFamily: 'Nunito, sans-serif' }}
-      >
-        EN
-      </span>
-      <span
-        className={`relative z-10 w-12 py-1 sm:w-14 text-center transition-colors ${lang === 'bn' ? 'text-white' : 'text-ink/70'}`}
-        style={{ fontFamily: '"Hind Siliguri", sans-serif' }}
-      >
-        বাংলা
-      </span>
-    </button>
+      {OPTIONS.map((o) => {
+        const active = lang === o.lang
+        return (
+          <button
+            key={o.lang}
+            type="button"
+            lang={o.lang}
+            aria-pressed={active}
+            title={o.lang === 'en' ? t.nav.english : t.nav.bangla}
+            onClick={() => setLang(o.lang)}
+            className={cx(
+              // The font stacks fall back to the right script on their own (Inter → Hind Siliguri and back).
+              'min-h-10 min-w-11 rounded-[0.625rem] px-2.5 text-sm font-semibold transition-colors',
+              'focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-brand-500',
+              active ? 'bg-brand-700 text-white shadow-sm' : 'text-brand-800 hover:bg-brand-50',
+              // On English pages, draw "বাংলা" with the system font so the page doesn't download a Bangla web font for one word.
+              o.lang === 'bn' && lang === 'en' && 'font-[system-ui,sans-serif]',
+            )}
+          >
+            {o.label}
+          </button>
+        )
+      })}
+    </div>
   )
 }
