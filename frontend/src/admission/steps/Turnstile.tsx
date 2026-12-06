@@ -1,3 +1,4 @@
+import { CircleAlert } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import Spinner from '../components/Spinner'
 
@@ -99,13 +100,14 @@ export default function Turnstile({ siteKey, label, errorText, resetKey, onToken
   return (
     <div aria-label={label} role="group">
       {state === 'loading' && (
-        <p className="flex min-h-16 items-center gap-2 text-sm text-ink/60">
+        <p className="flex min-h-16 items-center gap-2 text-sm text-ink/70">
           <Spinner className="h-4 w-4" /> {label}
         </p>
       )}
       {state === 'error' && (
-        <p role="alert" className="text-sm font-semibold text-coral">
-          ⚠️ {errorText}
+        <p role="alert" className="flex items-start gap-1.5 text-sm font-semibold text-danger">
+          <CircleAlert aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
+          {errorText}
         </p>
       )}
       <div ref={box} className="min-h-0" />

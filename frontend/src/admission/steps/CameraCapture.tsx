@@ -1,3 +1,4 @@
+import { SwitchCamera } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLang } from '../../lang-context'
@@ -87,7 +88,7 @@ export default function CameraCapture({ onCapture, onCancel, onUnavailable }: Pr
         <h2 id="camera-title" className="font-display text-xl font-bold">
           {c.title}
         </h2>
-        <button type="button" onClick={onCancel} className="min-h-12 rounded-full px-4 font-bold hover:bg-white/10">
+        <button type="button" onClick={onCancel} className="min-h-12 rounded-xl px-4 font-semibold hover:bg-white/10">
           {c.cancel}
         </button>
       </div>
@@ -138,9 +139,10 @@ export default function CameraCapture({ onCapture, onCancel, onUnavailable }: Pr
                 setStatus('starting')
                 setFacing((f) => (f === 'user' ? 'environment' : 'user'))
               }}
-              className="min-h-12 rounded-full bg-white/10 px-3 text-sm font-bold hover:bg-white/20"
+              className="inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-white/10 px-3 text-sm font-semibold hover:bg-white/20"
             >
-              🔄 {c.switch}
+              <SwitchCamera aria-hidden className="h-4 w-4" />
+              {c.switch}
             </button>
           )}
         </span>

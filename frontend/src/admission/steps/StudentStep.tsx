@@ -1,7 +1,9 @@
+import { ArrowRight, Lock } from 'lucide-react'
+import { useSearchParams } from 'react-router'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { ClassId } from '../../../shared/classes'
 import { normalizeBdPhone } from '../../../shared/phone'
-import { personNameSchema } from '../../../shared/schemas'
+import { classIdSchema, personNameSchema } from '../../../shared/schemas'
 import { useLang } from '../../lang-context'
 import { api, errorMessage } from '../api'
 import Button from '../components/Button'
@@ -38,7 +40,13 @@ export default function StudentStep() {
   usePrefetchActivity()
 
   const [name, setName] = useState(state.student?.name ?? '')
-  const [classId, setClassId] = useState<ClassId | null>(state.student?.classId ?? null)
+  // "Apply for this class" links on the home page arrive as /admission?class=class3.
+  const [params] = useSearchParams()
+  const [classId, setClassId] = useState<ClassId | null>(() => {
+    if (state.student?.classId) return state.student.classId
+    const fromLink = classIdSchema.safeParse(params.get('class'))
+    return fromLink.success ? fromLink.data : null
+  })
   const [phone, setPhone] = useState(state.student?.phone ?? '')
   const [photo, setPhoto] = useState<PhotoChoice>(
     state.photoUrl ? { kind: 'existing', url: state.photoUrl } : { kind: 'none' },
@@ -135,7 +143,7 @@ export default function StudentStep() {
     <form onSubmit={submit} noValidate className="space-y-6">
       <StepHeader headingRef={headingRef} eyebrow={s.eyebrow} title={s.title} subtitle={s.subtitle} />
 
-      <div className="space-y-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ink/5 sm:p-6">
+      <div className="space-y-6 rounded-2xl bg-white p-5 ring-1 ring-brand-100 sm:p-6">
         <Field id="student-name" label={s.nameLabel} error={shown('name')}>
           <input
             id="student-name"
@@ -211,10 +219,13 @@ export default function StudentStep() {
       )}
 
       <div className="space-y-3">
-        <Button type="submit" block loading={busy} className="min-h-14 text-lg">
-          {busy ? s.submitting : `${s.submit} 🚀`}
+        <Button type="submit" block loading={busy} className="min-h-14 text-lg" icon={<ArrowRight aria-hidden className="order-last h-5 w-5" />}>
+          {busy ? s.submitting : s.submit}
         </Button>
-        <p className="text-center text-sm text-ink/50">🔒 {s.privacy}</p>
+        <p className="text-center text-sm text-ink/70">
+          <Lock aria-hidden className="mr-1.5 inline h-4 w-4 align-[-0.2em]" />
+          {s.privacy}
+        </p>
       </div>
     </form>
   )

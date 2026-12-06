@@ -1,3 +1,4 @@
+import { Camera, CircleAlert, ImageUp, Info, RotateCcw, Trash2 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useLang } from '../../lang-context'
 import Button from '../components/Button'
@@ -57,12 +58,12 @@ export default function PhotoPicker({ value, onChange, disabled }: Props) {
   const previewUrl = value.kind === 'new' ? value.previewUrl : value.kind === 'existing' ? value.url : null
 
   return (
-    <section aria-labelledby="photo-title" className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ink/5">
-      <h2 id="photo-title" className="font-bold">
+    <section aria-labelledby="photo-title" className="rounded-2xl bg-white p-5 ring-1 ring-brand-100">
+      <h2 id="photo-title" className="font-semibold text-ink">
         {p.title}
-        <span className="ml-1.5 text-sm font-semibold text-ink/50">({t.admissionFlow.common.optional})</span>
+        <span className="ml-1.5 text-sm font-semibold text-ink/70">({t.admissionFlow.common.optional})</span>
       </h2>
-      <p className="mt-1 text-sm text-ink/60">{p.hint}</p>
+      <p className="mt-1 text-sm text-ink/70">{p.hint}</p>
 
       <input
         ref={galleryRef}
@@ -102,23 +103,28 @@ export default function PhotoPicker({ value, onChange, disabled }: Props) {
               alt={p.previewAlt}
               width={128}
               height={128}
-              className="h-32 w-32 rounded-3xl object-cover shadow-md ring-4 ring-sun/60"
+              className="h-32 w-32 rounded-2xl object-cover ring-4 ring-brand-200"
             />
             <div className="flex flex-col gap-2">
-              <Button variant="secondary" disabled={disabled} onClick={lastSource === 'camera' ? openCamera : openGallery}>
-                🔁 {p.retake}
+              <Button
+                variant="secondary"
+                disabled={disabled}
+                onClick={lastSource === 'camera' ? openCamera : openGallery}
+                icon={<RotateCcw aria-hidden className="h-4 w-4" />}
+              >
+                {p.retake}
               </Button>
-              <Button variant="ghost" disabled={disabled} onClick={() => onChange({ kind: 'none' })}>
-                🗑️ {p.remove}
+              <Button variant="ghost" disabled={disabled} onClick={() => onChange({ kind: 'none' })} icon={<Trash2 aria-hidden className="h-4 w-4" />}>
+                {p.remove}
               </Button>
             </div>
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
-            <Button variant="secondary" disabled={disabled} onClick={openGallery} icon={<span aria-hidden>🖼️</span>}>
+            <Button variant="secondary" disabled={disabled} onClick={openGallery} icon={<ImageUp aria-hidden className="h-5 w-5" />}>
               {p.upload}
             </Button>
-            <Button variant="secondary" disabled={disabled} onClick={openCamera} icon={<span aria-hidden>📷</span>}>
+            <Button variant="secondary" disabled={disabled} onClick={openCamera} icon={<Camera aria-hidden className="h-5 w-5" />}>
               {p.camera}
             </Button>
           </div>
@@ -126,11 +132,17 @@ export default function PhotoPicker({ value, onChange, disabled }: Props) {
       </div>
 
       {error && (
-        <p role="alert" className="mt-3 text-sm font-semibold text-coral">
-          ⚠️ {error}
+        <p role="alert" className="mt-3 flex items-start gap-1.5 text-sm font-semibold text-danger">
+          <CircleAlert aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
+          {error}
         </p>
       )}
-      {value.kind === 'none' && !processing && <p className="mt-3 text-sm text-ink/60">💡 {p.noPhotoNote}</p>}
+      {value.kind === 'none' && !processing && (
+        <p className="mt-3 flex items-start gap-1.5 text-sm text-ink/70">
+          <Info aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" />
+          {p.noPhotoNote}
+        </p>
+      )}
 
       {cameraOpen && (
         <CameraCapture

@@ -57,7 +57,7 @@ export default function QuestionCard(props: Props) {
   if (phase === 'memorize' && question.memorize) {
     return (
       <div className="flex min-h-full flex-col items-center justify-center gap-6 py-6 text-center">
-        <p className="font-display text-3xl font-extrabold text-grape">👀 {lookCarefully}</p>
+        <p className="font-display text-3xl font-extrabold text-brand">👀 {lookCarefully}</p>
         <div className="flex flex-wrap justify-center gap-3 rounded-[2rem] bg-white p-6 shadow-lg">
           {question.memorize.map((m, i) => (
             <span key={i} className="grid h-20 w-20 place-items-center rounded-2xl bg-sun/20 font-display text-5xl font-bold">
@@ -67,7 +67,7 @@ export default function QuestionCard(props: Props) {
         </div>
         <div className="h-2 w-48 overflow-hidden rounded-full bg-ink/10" aria-hidden>
           <div
-            className="h-full origin-left bg-grape"
+            className="h-full origin-left bg-brand"
             style={{
               animation: reducedMotion ? undefined : `iks-shrink ${memorizeMs}ms linear forwards`,
             }}

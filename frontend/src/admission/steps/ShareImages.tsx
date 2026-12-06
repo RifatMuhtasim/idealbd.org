@@ -1,3 +1,4 @@
+import { Download, Images, Share2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { firstNameOf } from '../../../shared/roadmapTemplate'
 import { formatNumber } from '../../format'
@@ -118,15 +119,19 @@ export default function ShareImages({ title }: { title: string }) {
   const best = available[0]
 
   return (
-    <section aria-labelledby="share-title" className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ink/5 sm:p-6">
-      <h2 id="share-title" className="font-display text-2xl font-bold">
-        📤 {title}
+    <section aria-labelledby="share-title" className="rounded-2xl bg-white p-5 ring-1 ring-brand-100 sm:p-6">
+      <h2 id="share-title" className="flex items-center gap-2 font-display text-2xl font-bold text-ink">
+        <Share2 aria-hidden className="h-6 w-6 text-brand-700" />
+        {title}
       </h2>
-      <p className="mt-1 text-ink/60">{im.subtitle}</p>
+      <p className="mt-1 text-ink/70">{im.subtitle}</p>
 
       {status === 'rendering' && (
         <div className="mt-5" role="status" aria-live="polite">
-          <p className="mb-3 font-semibold text-ink/70">🖼️ {im.rendering}</p>
+          <p className="mb-3 flex items-center gap-2 font-semibold text-ink/70">
+            <Images aria-hidden className="h-5 w-5 text-brand-700" />
+            {im.rendering}
+          </p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="skeleton aspect-[9/16] animate-shimmer rounded-2xl" />
             <div className="skeleton aspect-[9/16] animate-shimmer rounded-2xl" />
@@ -150,8 +155,8 @@ export default function ShareImages({ title }: { title: string }) {
 
       {status === 'ready' && best && (
         <>
-          <Button block onClick={() => share(best)} className="mt-5 min-h-14 text-lg">
-            📲 {im.share}
+          <Button block onClick={() => share(best)} className="mt-5 min-h-14 text-lg" icon={<Share2 aria-hidden className="h-5 w-5" />}>
+            {im.share}
           </Button>
           <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
             {available.map((kind) => (
@@ -159,24 +164,25 @@ export default function ShareImages({ title }: { title: string }) {
                 <img
                   src={images[kind]?.url}
                   alt={labels[kind]}
-                  className={`${ASPECT[kind]} w-full rounded-2xl bg-cream object-cover shadow ring-1 ring-ink/10`}
+                  className={`${ASPECT[kind]} w-full rounded-xl bg-brand-50 object-cover ring-1 ring-brand-200`}
                 />
-                <p className="text-center text-sm font-bold">{labels[kind]}</p>
+                <p className="text-center text-sm font-semibold text-ink">{labels[kind]}</p>
                 <div className="flex gap-2">
                   <button
                     type="button"
                     onClick={() => download(kind)}
-                    className="min-h-12 flex-1 rounded-full border-2 border-ink/10 text-sm font-bold hover:border-grape hover:text-grape"
+                    className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-brand-300 text-sm font-semibold text-brand-800 hover:bg-brand-50 focus-visible:outline-3 focus-visible:outline-brand-500"
                   >
-                    <span aria-hidden>⬇️</span> {im.download}
+                    <Download aria-hidden className="h-4 w-4" />
+                    {im.download}
                   </button>
                   <button
                     type="button"
                     onClick={() => share(kind)}
                     aria-label={`${im.share}: ${labels[kind]}`}
-                    className="grid min-h-12 min-w-12 place-items-center rounded-full bg-grape/10 text-grape hover:bg-grape/20"
+                    className="grid min-h-12 min-w-12 place-items-center rounded-xl bg-brand-50 text-brand-800 hover:bg-brand-100 focus-visible:outline-3 focus-visible:outline-brand-500"
                   >
-                    📲
+                    <Share2 aria-hidden className="h-5 w-5" />
                   </button>
                 </div>
               </li>

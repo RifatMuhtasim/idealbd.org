@@ -4,7 +4,7 @@ import { fonts } from './theme'
 export function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image()
-    // Same-origin URLs (/logo.png, /api/media/...) keep the canvas exportable; this also covers CORS-enabled hosts.
+    // Same-origin URLs (the logo, /api/media/...) keep the canvas exportable; this also covers CORS-enabled hosts.
     img.crossOrigin = 'anonymous'
     img.decoding = 'async'
     img.onload = () => resolve(img)

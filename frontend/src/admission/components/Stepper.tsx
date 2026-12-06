@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import { formatNumber } from '../../format'
 import { useLang } from '../../lang-context'
 import { fill } from '../lib/text'
@@ -12,17 +13,17 @@ export default function Stepper({ current }: { current: StepId }) {
 
   return (
     <nav aria-label={fill(t.admissionFlow.stepProgress, { current: index + 1, total: STEPS.length })} className="mb-6">
-      <p className="mb-2 text-sm font-bold text-ink/60" aria-hidden>
+      <p className="mb-2 text-sm font-semibold text-ink/70" aria-hidden>
         {fill(t.admissionFlow.stepProgress, {
           current: formatNumber(index + 1, lang),
           total: formatNumber(STEPS.length, lang),
         })}
         <span className="mx-1.5">·</span>
-        <span className="text-grape">{labels[index]}</span>
+        <span className="text-brand-700">{labels[index]}</span>
       </p>
-      <div className="h-2.5 overflow-hidden rounded-full bg-ink/10">
+      <div className="h-2 overflow-hidden rounded-full bg-brand-100">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-sun via-coral to-grape transition-[width] duration-500 ease-out"
+          className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-700 transition-[width] duration-500 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -31,14 +32,14 @@ export default function Stepper({ current }: { current: StepId }) {
           <li
             key={step}
             aria-current={i === index ? 'step' : undefined}
-            className={`flex items-center gap-1.5 text-xs font-bold ${i <= index ? 'text-ink' : 'text-ink/40'}`}
+            className={`flex items-center gap-1.5 text-xs font-semibold ${i <= index ? 'text-ink' : 'text-ink/70'}`}
           >
             <span
               className={`grid h-6 w-6 place-items-center rounded-full text-[0.7rem] ${
-                i < index ? 'bg-leaf text-white' : i === index ? 'bg-grape text-white' : 'bg-ink/10'
+                i < index ? 'bg-leaf-700 text-white' : i === index ? 'bg-brand-700 text-white' : 'bg-brand-100 text-ink/70'
               }`}
             >
-              {i < index ? '✓' : formatNumber(i + 1, lang)}
+              {i < index ? <Check aria-hidden className="h-3.5 w-3.5" strokeWidth={3} /> : formatNumber(i + 1, lang)}
             </span>
             {labels[i]}
           </li>
