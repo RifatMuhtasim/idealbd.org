@@ -1,12 +1,49 @@
 # idealbd.org
 
-Website for Ideal Kindergarten School (English and Bangla), built with React, Vite, TypeScript and Tailwind CSS.
+Website for Ideal Kindergarten School (English and Bangla), built with React, Vite, TypeScript and Tailwind CSS, served by a Cloudflare Worker.
 
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+
+## Public website (`/`)
+
+One page: Hero → About → Programs → Why us → Facilities → Daily routine → Gallery → Testimonials → Admission → FAQ → Contact. Every section lives in `frontend/src/components/` and reads its text from `frontend/src/data/content.ts`.
+
+### Editing content
+
+- **All visible text** is in `src/data/content.ts`, once in `en` and once in `bn`. TypeScript fails the build if a key is missing in either language.
+- **School facts shared by both languages** (phone link, WhatsApp, Facebook, map pin, email) are in `SCHOOL` at the top of the same file.
+- **TODO convention:** anything the school hasn't provided yet is an empty string, empty list or `null`, marked `TODO(school)`. The block that shows it stays hidden until it is filled in, so nothing made-up ever appears. Search for `TODO(school)` to find them all, or see the checklist in `CHANGES.md`.
+- **Language:** `?lang=bn` or `?lang=en` in a link picks the language (used for search engines and sharing); otherwise the visitor's last choice, then their browser language.
+
+### Photos
+
+Put photos in `frontend/public/images/` (for example `public/images/gallery/sports-day.jpg`), resized to about 1600 px on the long side and compressed (WebP or JPEG). Then add them in `content.ts` with their real size and alt text in each language:
+
+```ts
+heroImage: { src: '/images/school-front.jpg', width: 1600, height: 1200, alt: 'The front of the school building' },
+gallery: { …, items: [{ src: '/images/gallery/sports-day.jpg', width: 1600, height: 1067, alt: 'Children at sports day' }] },
+```
+
+Until a photo is added, the hero and facility cards show the built-in illustrations. Only use photos the school owns and has permission to publish; never stock photos of other children.
+
+### Logo and icons
+
+The master logo is `frontend/brand/logo-source.svg`. After replacing it, rebuild every derived file (optimised `logo.svg`, the round `logo-mark` for the header, favicons, app icons):
+
+```bash
+cd frontend
+node scripts/build-brand-assets.mjs
+```
+
+`public/og-image.png` (the link preview on Facebook and WhatsApp) is rendered from `scripts/og-image.html`; the command is at the top of that file.
+
+### Design tokens
+
+Colours, fonts and the type scale are in `src/index.css` (`@theme`). The brand colour `#8a8b9c` is `brand-500`; use `brand-700` or darker for text and for buttons with white text (AA contrast). Shared building blocks (`Section`, `SectionHeading`, `Button`, `Card`, `IconBadge`, `Badge`, `Reveal`) are in `src/components/ui/`. Icons come from `lucide-react`; fonts are self-hosted with `@fontsource` (Plus Jakarta Sans + Inter for English, Anek Bangla + Hind Siliguri for Bangla).
 
 ## Online admission (`/admission`)
 
@@ -38,14 +75,17 @@ frontend/
   src/admission/
     AdmissionPage.tsx     stepper + steps (later steps are lazy-loaded)
     api.ts                typed API client (timeouts, retries, zod-validated responses)
-    config/classes.ts     the 7 classes (id, emoji, colour, typical age, activity mode)
+    config/classes.ts     the 7 classes (id, icon, tint, typical age, activity mode), also used by the home page
     state/                reducer + context, persisted to sessionStorage
     steps/                one component per step, plus the cards they use
     test/                 activity runner, question bank, selection and scoring
     render/               canvas images (lazy): poster, roadmap, combined
-  src/data/content.ts     all visible text (admissionFlow.*, districts), English and Bangla
-  src/brand.ts            LOGO_URL (one place for the logo path)
-  public/Ideal-Kindergarten-School-logo.svg   school logo (also the favicon)
+  src/components/         public site sections; ui/ holds the shared building blocks
+  src/pages/              HomePage, NotFound
+  src/data/content.ts     all visible text and school details, English and Bangla
+  src/brand.ts            logo file paths
+  brand/logo-source.svg   master logo; scripts/build-brand-assets.mjs builds public/logo*.svg, icons
+  public/                 logo, icons, og-image.png, admission-qr.png, robots.txt, sitemap.xml
 ```
 
 ### Local development
@@ -75,6 +115,14 @@ npm run dev                           # terminal 2: Vite on :5173
 Without `OPENAI_API_KEY` in `.dev.vars`, the roadmap uses the class template and the poster shows its friendly "try again" state. Add a key to test the AI paths.
 
 After changing `wrangler.jsonc`, regenerate the Worker types with `npm run cf-typegen`.
+
+### Deploying
+
+Production is deployed by GitHub Actions on every push to `main` (`.github/workflows/deploy.yml`: lint, build, D1 migrations, deploy). To deploy by hand from `frontend/`:
+
+```bash
+npm run build && npx wrangler d1 migrations apply ADMISSIONS_DB --remote && npx wrangler deploy
+```
 
 ### Cloudflare resources, secrets and bindings
 
@@ -116,9 +164,9 @@ npx wrangler d1 execute iks-admissions --remote --command \
 
 ### How to change things
 
-- **Logo:** replace `frontend/public/Ideal-Kindergarten-School-logo.svg`. The path and size are set once in `src/brand.ts`; the logo appears in the header, footer, About section and on every generated image. Also regenerate `public/apple-touch-icon.png` (180×180) for phone home screens.
+- **Logo:** replace `frontend/brand/logo-source.svg` and run `node scripts/build-brand-assets.mjs` (see "Logo and icons" above).
 - **School name, website, phone on the images:** `school.name`, `school.website` and `school.phone` in `src/data/content.ts` (both `en` and `bn`).
-- **Any text:** `src/data/content.ts` → `admissionFlow`. Every key exists in `en` and `bn`, and TypeScript fails the build if one is missing.
+- **Admission flow text:** `src/data/content.ts` → `admissionFlow`. Every key exists in `en` and `bn`, and TypeScript fails the build if one is missing.
 - **Question banks:** `src/admission/test/questionBank.ts`. One list per class. Option `a` is always the expected answer (options are shuffled per session). Each item needs a `skill` and English + Bangla text. The number of questions per session is `QUESTIONS_PER_SESSION` in `test/selectQuestions.ts`.
 - **Skill → profession mapping:** `worker/config/professions.ts` (`SKILL_PROFESSIONS`, labels, and the attire used in the image prompt).
 - **Fallback roadmap:** `shared/roadmapTemplate.ts` (three stages: Play/Nursery, Class 1–2, Class 3–5).
