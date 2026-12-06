@@ -38,8 +38,8 @@ export default function ClassCards({ value, onChange, error, legendId }: Props) 
                 className="peer sr-only"
               />
               <span
-                className={`flex min-h-24 items-center gap-3 rounded-3xl border-2 bg-white p-3 shadow-sm transition peer-focus-visible:ring-4 peer-focus-visible:ring-grape/40 group-hover:-translate-y-0.5 sm:flex-col sm:justify-center sm:text-center ${
-                  checked ? 'border-grape bg-grape/5 shadow-md' : error ? 'border-coral/50' : 'border-ink/10'
+                className={`flex min-h-24 items-center gap-3 rounded-3xl border-2 bg-white p-3 shadow-sm transition peer-focus-visible:ring-4 peer-focus-visible:ring-brand/40 group-hover:-translate-y-0.5 sm:flex-col sm:justify-center sm:text-center ${
+                  checked ? 'border-brand bg-brand/5 shadow-md' : error ? 'border-coral/50' : 'border-ink/10'
                 }`}
               >
                 <span
@@ -53,7 +53,7 @@ export default function ClassCards({ value, onChange, error, legendId }: Props) 
                   <span className="block text-sm text-ink/60">{label.age}</span>
                 </span>
                 {checked && (
-                  <span aria-hidden className="absolute top-2 right-2 grid h-6 w-6 place-items-center rounded-full bg-grape text-xs text-white">
+                  <span aria-hidden className="absolute top-2 right-2 grid h-6 w-6 place-items-center rounded-full bg-brand-dark text-xs text-white">
                     ✓
                   </span>
                 )}

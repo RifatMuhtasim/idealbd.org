@@ -6,13 +6,14 @@ export const C = {
   coral: '#ff6b6b',
   sky: '#4cc9f0',
   leaf: '#52b788',
-  grape: '#7b5cd6',
+  brand: '#8a8b9c',
+  brandDark: '#66677a',
   ink: '#1f2a44',
   cream: '#fffaf0',
   white: '#ffffff',
 } as const
 
-export const ACCENTS = [C.sun, C.coral, C.sky, C.leaf, C.grape]
+export const ACCENTS = [C.sun, C.coral, C.sky, C.leaf, C.brand]
 
 /** Font stacks that cover both scripts, with the current language's font first. */
 export function fonts(lang: Lang) {

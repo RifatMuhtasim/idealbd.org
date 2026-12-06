@@ -17,7 +17,7 @@ export default function Hero() {
           </span>
           <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
             {t.hero.titleStart} <span className="text-coral">{t.hero.titleIdeal}</span>{' '}
-            <span className="text-grape">{t.hero.titleKg}</span> {t.hero.titleEnd}
+            <span className="text-brand">{t.hero.titleKg}</span> {t.hero.titleEnd}
           </h1>
           <p className="mt-5 max-w-lg text-lg text-ink/70">
             {t.school.tagline}
@@ -32,7 +32,7 @@ export default function Hero() {
             </Link>
             <Link
               to="/#programs"
-              className="rounded-full border-2 border-ink/15 px-7 py-3 font-bold transition hover:border-grape hover:text-grape"
+              className="rounded-full border-2 border-ink/15 px-7 py-3 font-bold transition hover:border-brand hover:text-brand-dark"
             >
               {t.hero.programs}
             </Link>
@@ -63,7 +63,7 @@ export default function Hero() {
           {t.stats.map((s) => (
             <div key={s.label} className="flex flex-col text-center">
               <dt className="order-2 text-sm font-semibold text-ink/60">{s.label}</dt>
-              <dd className="font-display text-3xl font-extrabold text-grape">{s.value}</dd>
+              <dd className="font-display text-3xl font-extrabold text-brand">{s.value}</dd>
             </div>
           ))}
         </dl>

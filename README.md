@@ -45,7 +45,7 @@ frontend/
     render/               canvas images (lazy): poster, roadmap, combined
   src/data/content.ts     all visible text (admissionFlow.*, districts), English and Bangla
   src/brand.ts            LOGO_URL (one place for the logo path)
-  public/logo.png         placeholder logo
+  public/Ideal-Kindergarten-School-logo.svg   school logo (also the favicon)
 ```
 
 ### Local development
@@ -116,7 +116,7 @@ npx wrangler d1 execute iks-admissions --remote --command \
 
 ### How to change things
 
-- **Logo:** replace `frontend/public/logo.png` (square PNG, transparent background, at least 512×512). The path is set once in `src/brand.ts` and is used on the admission pages and on every generated image.
+- **Logo:** replace `frontend/public/Ideal-Kindergarten-School-logo.svg`. The path and size are set once in `src/brand.ts`; the logo appears in the header, footer, About section and on every generated image. Also regenerate `public/apple-touch-icon.png` (180×180) for phone home screens.
 - **School name, website, phone on the images:** `school.name`, `school.website` and `school.phone` in `src/data/content.ts` (both `en` and `bn`).
 - **Any text:** `src/data/content.ts` → `admissionFlow`. Every key exists in `en` and `bn`, and TypeScript fails the build if one is missing.
 - **Question banks:** `src/admission/test/questionBank.ts`. One list per class. Option `a` is always the expected answer (options are shuffled per session). Each item needs a `skill` and English + Bangla text. The number of questions per session is `QUESTIONS_PER_SESSION` in `test/selectQuestions.ts`.

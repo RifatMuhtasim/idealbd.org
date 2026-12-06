@@ -50,14 +50,16 @@ function background(ctx: CanvasRenderingContext2D, w: number, h: number) {
     ctx.globalAlpha = 1
   }
   blob(40, 40, 260, C.sun, 0.35)
-  blob(w - 20, h * 0.45, 240, C.grape, 0.12)
+  blob(w - 20, h * 0.45, 240, C.brand, 0.12)
   blob(w * 0.15, h * 0.8, 180, C.sky, 0.15)
 }
 
 function header(ctx: CanvasRenderingContext2D, d: RenderData, a: RenderAssets, y: number, logoSize: number, titleSize: number) {
   const x = 60
-  if (a.logo) ctx.drawImage(a.logo, x, y, logoSize, logoSize)
-  const tx = x + (a.logo ? logoSize + 24 : 0)
+  // logoSize is the logo's height; the width follows the image's own proportions.
+  const logoW = a.logo ? (logoSize * (a.logo.naturalWidth || 1)) / (a.logo.naturalHeight || 1) : 0
+  if (a.logo) ctx.drawImage(a.logo, x, y, logoW, logoSize)
+  const tx = x + (a.logo ? logoW + 24 : 0)
   const maxW = 1080 - tx - 60
   const size = fitSize(ctx, d.strings.schoolName, maxW, titleSize, 26, 800, d.fonts.display)
   ctx.fillStyle = C.ink
@@ -101,7 +103,7 @@ function portraitFrame(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: 
   ctx.restore()
 }
 
-/** Grape ribbon with "Future …" centred at (cx, cy). */
+/** Brand ribbon with "Future …" centred at (cx, cy). */
 function ribbon(ctx: CanvasRenderingContext2D, d: RenderData, cx: number, cy: number, maxW: number, size: number) {
   const fontSize = fitSize(ctx, d.strings.futureTitle, maxW - 100, size, 30, 800, d.fonts.display)
   setFont(ctx, 800, fontSize, d.fonts.display)
@@ -109,10 +111,10 @@ function ribbon(ctx: CanvasRenderingContext2D, d: RenderData, cx: number, cy: nu
   const w = Math.min(maxW, textW + 100)
   const h = fontSize * 1.75
   ctx.save()
-  ctx.shadowColor = 'rgba(123,92,214,0.35)'
+  ctx.shadowColor = 'rgba(102,103,122,0.35)'
   ctx.shadowBlur = 24
   ctx.shadowOffsetY = 10
-  ctx.fillStyle = C.grape
+  ctx.fillStyle = C.brandDark
   roundRect(ctx, cx - w / 2, cy - h / 2, w, h, h / 2)
   ctx.fill()
   ctx.restore()
@@ -131,7 +133,7 @@ function studentLines(ctx: CanvasRenderingContext2D, d: RenderData, y: number, n
   ctx.fillText(d.studentName, 540, y)
   let cy = y + nameFont * 1.3
   setFont(ctx, 700, Math.round(nameSize * 0.55), d.fonts.display)
-  ctx.fillStyle = C.grape
+  ctx.fillStyle = C.brandDark
   ctx.fillText(d.classLabel, 540, cy)
   cy += nameSize * 0.75
   if (withReason && d.strings.reason) {
@@ -238,7 +240,7 @@ function monthCard(
     maxWidth: w - pad * 2,
     lineHeight: lineH,
     maxLines: milestoneLines,
-    color: C.grape,
+    color: C.brandDark,
   })
 }
 
@@ -274,7 +276,7 @@ export function drawRoadmap(d: RenderData, a: RenderAssets): HTMLCanvasElement {
   const who = `${d.studentName} · ${d.classLabel}`
   const whoSize = fitSize(ctx, who, 960, 40, 24, 700, d.fonts.display)
   setFont(ctx, 700, whoSize, d.fonts.display)
-  ctx.fillStyle = C.grape
+  ctx.fillStyle = C.brandDark
   ctx.fillText(who, 540, 215 + titleSize * 1.3)
 
   const top = 380

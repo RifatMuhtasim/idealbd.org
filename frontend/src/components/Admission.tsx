@@ -28,7 +28,7 @@ export default function Admission() {
             ))}
           </ol>
 
-          <div className="mx-auto w-full max-w-xs rounded-3xl bg-gradient-to-br from-coral to-grape p-1 shadow-xl">
+          <div className="mx-auto w-full max-w-xs rounded-3xl bg-gradient-to-br from-coral to-brand p-1 shadow-xl">
             <div className="rounded-[1.4rem] bg-white p-6 text-center">
               <img
                 src="/admission-qr.png"

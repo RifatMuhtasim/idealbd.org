@@ -166,7 +166,7 @@ export default function ShareImages({ title }: { title: string }) {
                   <button
                     type="button"
                     onClick={() => download(kind)}
-                    className="min-h-12 flex-1 rounded-full border-2 border-ink/10 text-sm font-bold hover:border-grape hover:text-grape"
+                    className="min-h-12 flex-1 rounded-full border-2 border-ink/10 text-sm font-bold hover:border-brand hover:text-brand-dark"
                   >
                     <span aria-hidden>⬇️</span> {im.download}
                   </button>
@@ -174,7 +174,7 @@ export default function ShareImages({ title }: { title: string }) {
                     type="button"
                     onClick={() => share(kind)}
                     aria-label={`${im.share}: ${labels[kind]}`}
-                    className="grid min-h-12 min-w-12 place-items-center rounded-full bg-grape/10 text-grape hover:bg-grape/20"
+                    className="grid min-h-12 min-w-12 place-items-center rounded-full bg-brand/10 text-brand-dark hover:bg-brand/20"
                   >
                     📲
                   </button>

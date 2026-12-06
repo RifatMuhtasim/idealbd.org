@@ -49,7 +49,7 @@ function PosterWaiting() {
         aria-valuenow={Math.round(progress * 100)}
       >
         <div
-          className="h-full rounded-full bg-gradient-to-r from-sun via-coral to-grape transition-[width] duration-500"
+          className="h-full rounded-full bg-gradient-to-r from-sun via-coral to-brand transition-[width] duration-500"
           style={{ width: `${progress * 100}%` }}
         />
       </div>
@@ -87,7 +87,7 @@ export default function PosterCard() {
               height={1536}
               className="aspect-[2/3] w-full rounded-3xl object-cover shadow-lg ring-8 ring-sun/30"
             />
-            <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-grape px-5 py-2 font-display text-lg font-extrabold whitespace-nowrap text-white shadow-lg">
+            <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-brand-dark px-5 py-2 font-display text-lg font-extrabold whitespace-nowrap text-white shadow-lg">
               {fill(p.future, { profession })}
             </span>
           </div>

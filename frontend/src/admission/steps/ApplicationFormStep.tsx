@@ -78,7 +78,7 @@ function ChoiceGroup<T extends string>(props: {
               className="peer sr-only"
             />
             <span
-              className={`inline-flex min-h-12 items-center gap-2 rounded-full border-2 px-5 font-bold transition peer-checked:border-grape peer-checked:bg-grape peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-grape/30 ${
+              className={`inline-flex min-h-12 items-center gap-2 rounded-full border-2 px-5 font-bold transition peer-checked:border-brand-dark peer-checked:bg-brand-dark peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-brand/30 ${
                 error ? 'border-coral/60' : 'border-ink/10 bg-white'
               }`}
             >

@@ -7,7 +7,9 @@
   --color-coral: #ff6b6b;
   --color-sky: #4cc9f0;
   --color-leaf: #52b788;
-  --color-grape: #7b5cd6;
+  /* School brand colour. brand-dark is the same hue, dark enough for small text and white-on-fill (WCAG AA). */
+  --color-brand: #8a8b9c;
+  --color-brand-dark: #66677a;
   --color-ink: #1f2a44;
   --color-cream: #fffaf0;
 

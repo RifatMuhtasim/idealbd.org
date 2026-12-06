@@ -25,7 +25,7 @@ export default function Programs() {
                 {p.emoji}
               </div>
               <h3 className="mt-6 font-display text-2xl font-bold">{p.title}</h3>
-              <p className="mt-1 text-sm font-bold text-grape">{p.age}</p>
+              <p className="mt-1 text-sm font-bold text-brand-dark">{p.age}</p>
               <p className="mt-3 text-ink/70">{p.description}</p>
             </article>
           ))}

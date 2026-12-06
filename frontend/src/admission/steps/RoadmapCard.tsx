@@ -4,7 +4,7 @@ import { useLang } from '../../lang-context'
 import { useDisplayedRoadmap } from '../hooks/useDisplayedRoadmap'
 import { fill } from '../lib/text'
 
-const ACCENTS = ['bg-sun', 'bg-coral', 'bg-sky', 'bg-leaf', 'bg-grape']
+const ACCENTS = ['bg-sun', 'bg-coral', 'bg-sky', 'bg-leaf', 'bg-brand']
 const INITIAL_MONTHS = 3
 
 function RoadmapSkeleton({ label }: { label: string }) {
@@ -46,7 +46,7 @@ export default function RoadmapCard() {
               {roadmap.months.slice(0, expanded ? 12 : INITIAL_MONTHS).map((m, i) => (
                 <li key={m.month} className="relative overflow-hidden rounded-2xl p-4 pl-6 ring-1 ring-ink/10">
                   <span aria-hidden className={`absolute inset-y-0 left-0 w-2 ${ACCENTS[i % ACCENTS.length]}`} />
-                  <p className="text-sm font-bold text-grape">{fill(r.month, { n: formatNumber(m.month, lang) })}</p>
+                  <p className="text-sm font-bold text-brand-dark">{fill(r.month, { n: formatNumber(m.month, lang) })}</p>
                   <h3 className="font-display text-lg leading-snug font-bold">{m.theme}</h3>
                   <p className="mt-2 text-sm font-bold text-ink/60">{r.inClass}</p>
                   <ul className="mt-1 list-disc space-y-0.5 pl-5">
@@ -69,7 +69,7 @@ export default function RoadmapCard() {
               type="button"
               aria-expanded={expanded}
               onClick={() => setExpanded((v) => !v)}
-              className="mt-4 min-h-12 w-full rounded-full border-2 border-grape/20 font-bold text-grape hover:bg-grape/5"
+              className="mt-4 min-h-12 w-full rounded-full border-2 border-brand/20 font-bold text-brand-dark hover:bg-brand/5"
             >
               {expanded ? r.showLess : r.showAll}
             </button>

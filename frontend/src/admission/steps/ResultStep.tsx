@@ -88,7 +88,7 @@ function ParentResults() {
       <RoadmapCard />
       <ShareImages title={r.images.title} />
 
-      <section className="rounded-3xl bg-gradient-to-br from-coral to-grape p-1 shadow-xl">
+      <section className="rounded-3xl bg-gradient-to-br from-coral to-brand p-1 shadow-xl">
         <div className="rounded-[1.4rem] bg-white p-6 text-center">
           <p className="font-display text-2xl font-bold">🏫 {r.admitTitle}</p>
           <p className="mt-1 text-ink/70">{r.admitText}</p>

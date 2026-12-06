@@ -18,11 +18,11 @@ export default function Stepper({ current }: { current: StepId }) {
           total: formatNumber(STEPS.length, lang),
         })}
         <span className="mx-1.5">·</span>
-        <span className="text-grape">{labels[index]}</span>
+        <span className="text-brand-dark">{labels[index]}</span>
       </p>
       <div className="h-2.5 overflow-hidden rounded-full bg-ink/10">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-sun via-coral to-grape transition-[width] duration-500 ease-out"
+          className="h-full rounded-full bg-gradient-to-r from-sun via-coral to-brand transition-[width] duration-500 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -35,7 +35,7 @@ export default function Stepper({ current }: { current: StepId }) {
           >
             <span
               className={`grid h-6 w-6 place-items-center rounded-full text-[0.7rem] ${
-                i < index ? 'bg-leaf text-white' : i === index ? 'bg-grape text-white' : 'bg-ink/10'
+                i < index ? 'bg-leaf text-white' : i === index ? 'bg-brand-dark text-white' : 'bg-ink/10'
               }`}
             >
               {i < index ? '✓' : formatNumber(i + 1, lang)}

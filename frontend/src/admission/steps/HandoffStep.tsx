@@ -74,7 +74,7 @@ export default function HandoffStep() {
       <button
         type="button"
         onClick={() => dispatch({ type: 'step/set', step: 'student' })}
-        className="mt-4 min-h-12 rounded-full px-5 font-semibold text-grape hover:underline"
+        className="mt-4 min-h-12 rounded-full px-5 font-semibold text-brand-dark hover:underline"
       >
         ← {h.back}
       </button>

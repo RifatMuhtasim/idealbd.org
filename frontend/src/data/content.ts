@@ -1,15 +1,27 @@
 // All site text, in English and Bangla. Update wording here without touching layout code.
-// NOTE: contact details and stats are placeholders — replace with the school's real info.
+// NOTE: the student / teacher stats and school hours are still placeholders.
 import type { ClassId } from '../../shared/classes'
 import type { DistrictId } from '../../shared/districts'
 import type { Lang } from '../../shared/i18n'
 import type { Skill } from '../../shared/skills'
+import { formatNumber } from '../format'
 
 export type { Lang }
+
+/** School details and links that are the same in both languages. */
+export const SCHOOL = {
+  established: 1997,
+  phoneHref: 'tel:+8801728112030',
+  mapsUrl: 'https://maps.app.goo.gl/KH61Q5RTuHHZ7yhf9',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=100064254477050',
+} as const
+
+const yearsOfCaring = `${new Date().getFullYear() - SCHOOL.established}+`
 
 type ClassLabels = Record<ClassId, { label: string; age: string }>
 type SkillLabels = Record<Skill, string>
 type DistrictLabels = Record<DistrictId, string>
+type ContactItem = { icon: string; label: string; value: string; href?: string }
 
 const en = {
   school: {
@@ -17,9 +29,11 @@ const en = {
     shortName: 'Ideal KG',
     shortSub: 'School',
     tagline: 'Where little minds grow big dreams',
-    // Printed on the shareable admission images. Replace with the real details.
+    // Printed on the shareable admission images.
     website: 'www.idealbd.org',
-    phone: '+880 1XXX-XXXXXX',
+    phone: '01728-112-030',
+    address: 'Ratan Mansion, Tajpur Bazar, Osmaninagar, Sylhet',
+    established: 'Est. 1997',
   },
   nav: {
     links: [
@@ -46,7 +60,7 @@ const en = {
     programs: 'Our Programs',
   },
   stats: [
-    { value: '15+', label: 'Years of caring' },
+    { value: yearsOfCaring, label: 'Years of caring' },
     { value: '300+', label: 'Happy students' },
     { value: '1:12', label: 'Teacher ratio' },
     { value: '25+', label: 'Trained teachers' },
@@ -54,9 +68,10 @@ const en = {
   about: {
     eyebrow: 'About Us',
     title: 'A happy second home for your little one',
-    text: 'At Ideal Kindergarten School, we believe every child is unique. Our warm, child-friendly classrooms and caring teachers help children discover the joy of learning while building confidence, kindness, and good values.',
-    badgeValue: '100%',
-    badgeLabel: 'Love & care',
+    text: 'Since 1997, Ideal Kindergarten School has been a second home for the children of Osmaninagar, Sylhet. We believe every child is unique. Our warm, child-friendly classrooms and caring teachers help children discover the joy of learning while building confidence, kindness, and good values.',
+    badgeValue: '1997',
+    badgeLabel: 'Established',
+    logoAlt: 'Ideal Kindergarten School logo, established 1997, Tajpur, Osmaninagar, Sylhet',
     missionTitle: '🎯 Our Mission',
     mission: 'To nurture curious, confident, and caring children through joyful learning.',
     visionTitle: '🌟 Our Vision',
@@ -121,11 +136,11 @@ const en = {
     title: "We'd love to hear from you",
     subtitle: 'Have a question or want to visit? Send us a message.',
     info: [
-      { icon: '📍', label: 'Address', value: 'Your school address, City' },
-      { icon: '📞', label: 'Phone', value: '+880 1XXX-XXXXXX' },
-      { icon: '✉️', label: 'Email', value: 'info@idealkindergarten.edu' },
+      { icon: '📍', label: 'Address', value: 'Ratan Mansion, Tajpur Bazar, Osmaninagar, Sylhet', href: SCHOOL.mapsUrl },
+      { icon: '📞', label: 'Phone', value: '01728-112-030', href: SCHOOL.phoneHref },
+      { icon: '💬', label: 'Facebook', value: 'Visit our Facebook page', href: SCHOOL.facebookUrl },
       { icon: '🕗', label: 'School Hours', value: 'Sun – Thu · 8:00 AM – 1:00 PM' },
-    ],
+    ] as ContactItem[],
     form: {
       name: "Parent's Name",
       phone: 'Phone',
@@ -368,6 +383,7 @@ const en = {
   } satisfies DistrictLabels as DistrictLabels,
   footer: {
     rights: 'All rights reserved.',
+    facebook: 'Facebook',
   },
 }
 
@@ -380,7 +396,9 @@ const bn: Content = {
     shortSub: 'স্কুল',
     tagline: 'যেখানে ছোট্ট মনে বড় স্বপ্ন জাগে',
     website: 'www.idealbd.org',
-    phone: '+৮৮০ ১XXX-XXXXXX',
+    phone: '০১৭২৮-১১২-০৩০',
+    address: 'রতন ম্যানশন, তাজপুর বাজার, ওসমানীনগর, সিলেট',
+    established: 'প্রতিষ্ঠিত ১৯৯৭',
   },
   nav: {
     links: [
@@ -407,7 +425,7 @@ const bn: Content = {
     programs: 'আমাদের শ্রেণিসমূহ',
   },
   stats: [
-    { value: '১৫+', label: 'বছরের পথচলা' },
+    { value: formatNumber(yearsOfCaring, 'bn'), label: 'বছরের পথচলা' },
     { value: '৩০০+', label: 'হাসিখুশি শিক্ষার্থী' },
     { value: '১:১২', label: 'শিক্ষক-শিক্ষার্থী অনুপাত' },
     { value: '২৫+', label: 'প্রশিক্ষিত শিক্ষক' },
@@ -415,9 +433,10 @@ const bn: Content = {
   about: {
     eyebrow: 'আমাদের সম্পর্কে',
     title: 'আপনার সোনামণির আনন্দময় দ্বিতীয় বাড়ি',
-    text: 'আইডিয়াল কিন্ডারগার্টেন স্কুলে আমরা বিশ্বাস করি, প্রতিটি শিশুই অনন্য। আমাদের শিশুবান্ধব শ্রেণিকক্ষ ও যত্নশীল শিক্ষকেরা শিশুদের শেখার আনন্দ খুঁজে পেতে সাহায্য করেন, পাশাপাশি গড়ে তোলেন আত্মবিশ্বাস, সহমর্মিতা ও সুন্দর মূল্যবোধ।',
-    badgeValue: '১০০%',
-    badgeLabel: 'ভালোবাসা ও যত্ন',
+    text: '১৯৯৭ সাল থেকে আইডিয়াল কিন্ডারগার্টেন স্কুল সিলেটের ওসমানীনগরের শিশুদের দ্বিতীয় বাড়ি। আমরা বিশ্বাস করি, প্রতিটি শিশুই অনন্য। আমাদের শিশুবান্ধব শ্রেণিকক্ষ ও যত্নশীল শিক্ষকেরা শিশুদের শেখার আনন্দ খুঁজে পেতে সাহায্য করেন, পাশাপাশি গড়ে তোলেন আত্মবিশ্বাস, সহমর্মিতা ও সুন্দর মূল্যবোধ।',
+    badgeValue: '১৯৯৭',
+    badgeLabel: 'প্রতিষ্ঠাকাল',
+    logoAlt: 'আইডিয়াল কিন্ডারগার্টেন স্কুলের লোগো, স্থাপিত ১৯৯৭, তাজপুর, ওসমানীনগর, সিলেট',
     missionTitle: '🎯 আমাদের লক্ষ্য',
     mission: 'আনন্দময় শিক্ষার মাধ্যমে কৌতূহলী, আত্মবিশ্বাসী ও যত্নশীল শিশু গড়ে তোলা।',
     visionTitle: '🌟 আমাদের স্বপ্ন',
@@ -482,9 +501,9 @@ const bn: Content = {
     title: 'আপনার কথা শুনতে আমরা আগ্রহী',
     subtitle: 'কোনো প্রশ্ন আছে বা স্কুল ঘুরে দেখতে চান? আমাদের বার্তা পাঠান।',
     info: [
-      { icon: '📍', label: 'ঠিকানা', value: 'আপনার স্কুলের ঠিকানা, শহর' },
-      { icon: '📞', label: 'ফোন', value: '+৮৮০ ১XXX-XXXXXX' },
-      { icon: '✉️', label: 'ইমেইল', value: 'info@idealkindergarten.edu' },
+      { icon: '📍', label: 'ঠিকানা', value: 'রতন ম্যানশন, তাজপুর বাজার, ওসমানীনগর, সিলেট', href: SCHOOL.mapsUrl },
+      { icon: '📞', label: 'ফোন', value: '০১৭২৮-১১২-০৩০', href: SCHOOL.phoneHref },
+      { icon: '💬', label: 'ফেসবুক', value: 'আমাদের ফেসবুক পেজ দেখুন', href: SCHOOL.facebookUrl },
       { icon: '🕗', label: 'স্কুলের সময়', value: 'রবি – বৃহস্পতি · সকাল ৮টা – দুপুর ১টা' },
     ],
     form: {
@@ -729,6 +748,7 @@ const bn: Content = {
   },
   footer: {
     rights: 'সর্বস্বত্ব সংরক্ষিত।',
+    facebook: 'ফেসবুক',
   },
 }
 

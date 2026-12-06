@@ -43,13 +43,13 @@ export default function SuccessStep() {
       <div className="rounded-3xl bg-gradient-to-br from-sun to-coral p-1 shadow-lg">
         <div className="rounded-[1.4rem] bg-white p-6 text-center">
           <p className="text-sm font-bold text-ink/60">{s.refLabel}</p>
-          <p className="mt-1 font-display text-3xl font-extrabold tracking-wider text-grape select-all sm:text-4xl" style={{ fontFamily: '"Baloo 2", sans-serif' }}>
+          <p className="mt-1 font-display text-3xl font-extrabold tracking-wider text-brand-dark select-all sm:text-4xl" style={{ fontFamily: '"Baloo 2", sans-serif' }}>
             {state.referenceNo}
           </p>
           <button
             type="button"
             onClick={() => void copy()}
-            className="mt-3 min-h-12 rounded-full px-5 text-sm font-bold text-grape hover:bg-grape/10"
+            className="mt-3 min-h-12 rounded-full px-5 text-sm font-bold text-brand-dark hover:bg-brand/10"
             aria-live="polite"
           >
             {copied ? `✓ ${s.copied}` : `📋 ${s.copy}`}

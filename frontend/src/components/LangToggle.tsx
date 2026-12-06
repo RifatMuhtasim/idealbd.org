@@ -10,11 +10,11 @@ export default function LangToggle({ className = '' }: { className?: string }) {
       onClick={toggleLang}
       aria-label={t.nav.switchLabel}
       title={t.nav.switchLabel}
-      className={`relative inline-flex shrink-0 items-center rounded-full bg-ink/5 p-1 text-sm font-bold ring-1 ring-ink/10 transition hover:ring-grape ${className}`}
+      className={`relative inline-flex shrink-0 items-center rounded-full bg-ink/5 p-1 text-sm font-bold ring-1 ring-ink/10 transition hover:ring-brand ${className}`}
     >
       <span
         aria-hidden
-        className={`absolute top-1 bottom-1 w-[calc(50%-0.25rem)] rounded-full bg-grape shadow transition-all duration-300 ${
+        className={`absolute top-1 bottom-1 w-[calc(50%-0.25rem)] rounded-full bg-brand-dark shadow transition-all duration-300 ${
           lang === 'en' ? 'left-1' : 'left-1/2'
         }`}
       />

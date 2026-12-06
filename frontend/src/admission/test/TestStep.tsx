@@ -203,7 +203,7 @@ function TestRunner({ test, classId }: { test: TestSession; classId: ClassId }) 
             {questions.map((q, i) => (
               <li
                 key={q.id}
-                className={`h-2 rounded-full transition-all ${i < test.index ? 'w-2 bg-grape' : i === test.index ? 'w-5 bg-coral' : 'w-2 bg-ink/15'}`}
+                className={`h-2 rounded-full transition-all ${i < test.index ? 'w-2 bg-brand' : i === test.index ? 'w-5 bg-coral' : 'w-2 bg-ink/15'}`}
               />
             ))}
           </ol>
@@ -247,7 +247,7 @@ function TestRunner({ test, classId }: { test: TestSession; classId: ClassId }) 
           <button
             type="button"
             onClick={skip}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-sm font-bold text-ink/50 hover:text-grape"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-sm font-bold text-ink/50 hover:text-brand-dark"
           >
             <span aria-hidden className="motion-safe:animate-float">
               ⌃

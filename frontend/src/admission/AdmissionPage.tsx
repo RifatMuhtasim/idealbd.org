@@ -32,7 +32,7 @@ function AdmissionFlow() {
     <section className="relative overflow-x-clip">
       {/* playful background shapes */}
       <div className="pointer-events-none absolute -top-16 -left-24 h-64 w-64 rounded-full bg-sun/30 blur-3xl" />
-      <div className="pointer-events-none absolute top-1/3 -right-24 h-72 w-72 rounded-full bg-grape/15 blur-3xl" />
+      <div className="pointer-events-none absolute top-1/3 -right-24 h-72 w-72 rounded-full bg-brand/15 blur-3xl" />
 
       <div className="relative mx-auto min-h-[calc(100svh-4.5rem)] max-w-2xl px-4 pt-6 pb-[max(3rem,env(safe-area-inset-bottom))] sm:px-6">
         {step !== 'test' && <Stepper current={step} />}

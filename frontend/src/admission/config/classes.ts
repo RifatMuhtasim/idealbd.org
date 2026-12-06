@@ -20,7 +20,7 @@ export const CLASSES: readonly ClassConfig[] = [
   { id: 'nursery', emoji: '🎨', color: 'bg-sky', typicalAge: 4, testMode: 'picture' },
   { id: 'class1', emoji: '✏️', color: 'bg-leaf', typicalAge: 6, testMode: 'mixed' },
   { id: 'class2', emoji: '📗', color: 'bg-sun', typicalAge: 7, testMode: 'mixed' },
-  { id: 'class3', emoji: '🔭', color: 'bg-grape', typicalAge: 8, testMode: 'text' },
+  { id: 'class3', emoji: '🔭', color: 'bg-brand', typicalAge: 8, testMode: 'text' },
   { id: 'class4', emoji: '🌍', color: 'bg-coral', typicalAge: 9, testMode: 'text' },
   { id: 'class5', emoji: '🚀', color: 'bg-sky', typicalAge: 10, testMode: 'text' },
 ]

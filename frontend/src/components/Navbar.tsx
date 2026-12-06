@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { LOGO_HEIGHT, LOGO_URL, LOGO_WIDTH } from '../brand'
 import { useLang } from '../lang-context'
 import LangToggle from './LangToggle'
 
@@ -11,10 +12,8 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-ink/5 bg-cream/90 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6">
         <Link to="/#home" className="flex shrink-0 items-center gap-2">
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-sun font-display text-lg font-extrabold">
-            IK
-          </span>
-          <span className="font-display text-xl font-bold leading-none">
+          <img src={LOGO_URL} width={LOGO_WIDTH} height={LOGO_HEIGHT} alt="" className="h-8 w-auto min-[380px]:h-9 sm:h-11" />
+          <span className="font-display text-base font-bold leading-none min-[380px]:text-lg sm:text-xl">
             {t.school.shortName}
             <span className="block text-xs font-semibold text-ink/60">{t.school.shortSub}</span>
           </span>
@@ -23,7 +22,7 @@ export default function Navbar() {
         <ul className="hidden items-center gap-5 lg:flex">
           {t.nav.links.map((link) => (
             <li key={link.href}>
-              <Link to={link.href} className="font-semibold whitespace-nowrap text-ink/80 transition hover:text-grape">
+              <Link to={link.href} className="font-semibold whitespace-nowrap text-ink/80 transition hover:text-brand-dark">
                 {link.label}
               </Link>
             </li>
