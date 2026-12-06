@@ -127,7 +127,6 @@ const en = {
     cardSinceLabel: 'Teaching children since',
     cardClassesValue: 'Play – Class 5',
     cardClassesLabel: 'Seven classes',
-    illustrationAlt: 'Illustration of a school building with books and building blocks',
   },
   /** TODO(school): a real photo of the school (public/images/…). Falls back to the illustration. */
   heroImage: null as Photo | null,
@@ -664,7 +663,6 @@ const bn: Content = {
     cardSinceLabel: 'প্রতিষ্ঠাকাল',
     cardClassesValue: 'প্লে – পঞ্চম শ্রেণি',
     cardClassesLabel: 'সাতটি শ্রেণি',
-    illustrationAlt: 'বই ও খেলনা ব্লকসহ একটি স্কুল ভবনের ছবি',
   },
   heroImage: null,
   stats: {

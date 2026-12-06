@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarDays, CircleCheck, GraduationCap, Phone } from 'lucide-react'
-import SchoolIllustration from '../assets/illustrations/SchoolIllustration'
+import { LOGO_HEIGHT, LOGO_URL, LOGO_WIDTH } from '../brand'
 import { SCHOOL } from '../data/content'
 import { formatNumber } from '../format'
 import { useLang } from '../lang-context'
@@ -70,7 +70,16 @@ export default function Hero() {
                 className="aspect-[4/3] w-full rounded-[1.5rem] object-cover"
               />
             ) : (
-              <SchoolIllustration title={h.illustrationAlt} className="aspect-[4/3] w-full rounded-[1.5rem]" />
+              <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[1.5rem] bg-brand-50 p-10 sm:p-14">
+                <img
+                  src={LOGO_URL}
+                  width={LOGO_WIDTH}
+                  height={LOGO_HEIGHT}
+                  alt={t.school.name}
+                  fetchPriority="high"
+                  className="h-full w-full object-contain"
+                />
+              </div>
             )}
           </div>
 
