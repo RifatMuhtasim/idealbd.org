@@ -4,6 +4,7 @@ import type { Content, Lang } from './data/content'
 export type LangContextValue = {
   lang: Lang
   t: Content
+  setLang: (lang: Lang) => void
   toggleLang: () => void
 }
 

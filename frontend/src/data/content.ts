@@ -1,6 +1,9 @@
 // All site text, in English and Bangla. Update wording here without touching layout code.
-// NOTE: the student / teacher stats and school hours are still placeholders.
-import type { ClassId } from '../../shared/classes'
+//
+// TODO convention: anything we don't know yet is an empty string, empty list or null, marked
+// `TODO(school)`. Components hide a block while its content is empty, so nothing fake is ever shown.
+// The full checklist of what the school needs to provide is in CHANGES.md.
+import { CLASS_IDS, type ClassId } from '../../shared/classes'
 import type { DistrictId } from '../../shared/districts'
 import type { Lang } from '../../shared/i18n'
 import type { Skill } from '../../shared/skills'
@@ -11,144 +14,357 @@ export type { Lang }
 /** School details and links that are the same in both languages. */
 export const SCHOOL = {
   established: 1997,
+  url: 'https://www.idealbd.org',
+  phoneE164: '+8801728112030',
   phoneHref: 'tel:+8801728112030',
+  whatsappUrl: 'https://wa.me/8801728112030',
   mapsUrl: 'https://maps.app.goo.gl/KH61Q5RTuHHZ7yhf9',
+  geo: { lat: 24.7082688, lng: 91.7328227 },
   facebookUrl: 'https://www.facebook.com/profile.php?id=100064254477050',
+  /** TODO(school): official email address. The Email row stays hidden while this is empty. */
+  email: '',
 } as const
 
-const yearsOfCaring = `${new Date().getFullYear() - SCHOOL.established}+`
+/** Google Maps embed for the school's pin (loaded only when a visitor asks for the map). */
+export const MAP_EMBED_URL = `https://www.google.com/maps?q=${SCHOOL.geo.lat},${SCHOOL.geo.lng}&z=17&output=embed`
+
+const years = new Date().getFullYear() - SCHOOL.established
+
+/** A photo in public/images/. `alt` is written per language. */
+export type Photo = { src: string; width: number; height: number; alt: string }
+
+/** Icons that content can ask for; mapped to Lucide icons in src/components/icons.ts. */
+export type IconId =
+  | 'shield'
+  | 'heart'
+  | 'sprout'
+  | 'book'
+  | 'palette'
+  | 'users'
+  | 'camera'
+  | 'trees'
+  | 'library'
+  | 'school'
+  | 'bus'
+  | 'apple'
+  | 'clock'
+  | 'star'
+
+export type Feature = { icon: IconId; title: string; text: string }
+export type Facility = Feature & { photo: Photo | null }
+export type RoutineItem = { time: string; title: string; text: string }
+export type Testimonial = { quote: string; name: string; relation: string }
+export type FaqItem = { q: string; a: string }
+export type ProgramClass = { age: string; description: string; bullets: string[] }
+export type Stat = { value: string; label: string }
 
 type ClassLabels = Record<ClassId, { label: string; age: string }>
 type SkillLabels = Record<Skill, string>
 type DistrictLabels = Record<DistrictId, string>
-type ContactItem = { icon: string; label: string; value: string; href?: string }
 
 const en = {
+  meta: {
+    title: 'Ideal Kindergarten School | Play to Class 5 in Osmaninagar, Sylhet',
+    description:
+      'Ideal Kindergarten School, Tajpur Bazar, Osmaninagar, Sylhet. Since 1997, teaching children from Play to Class 5. Apply online or call 01728-112-030.',
+    admissionTitle: 'Online admission | Ideal Kindergarten School',
+    notFoundTitle: 'Page not found | Ideal Kindergarten School',
+  },
   school: {
     name: 'Ideal Kindergarten School',
-    shortName: 'Ideal KG',
-    shortSub: 'School',
-    tagline: 'Where little minds grow big dreams',
+    shortName: 'Ideal KG School',
+    tagline: 'Nurturing young minds since 1997',
     // Printed on the shareable admission images.
     website: 'www.idealbd.org',
     phone: '01728-112-030',
     address: 'Ratan Mansion, Tajpur Bazar, Osmaninagar, Sylhet',
+    area: 'Osmaninagar, Sylhet',
     established: 'Est. 1997',
+    registration: 'Reg. No. 450',
+  },
+  common: {
+    skipToContent: 'Skip to main content',
+    applyOnline: 'Apply online',
+    callOffice: 'Call the office',
+    call: 'Call',
+    whatsapp: 'WhatsApp',
+    facebook: 'Facebook',
+    backToTop: 'Back to top',
+    opensInNewTab: '(opens in a new tab)',
   },
   nav: {
+    label: 'Main',
     links: [
-      { label: 'Home', href: '/#home' },
-      { label: 'About', href: '/#about' },
-      { label: 'Programs', href: '/#programs' },
-      { label: 'Why Us', href: '/#why-us' },
-      { label: 'Admission', href: '/#admission' },
-      { label: 'Contact', href: '/#contact' },
+      { id: 'home', label: 'Home', href: '/#home' },
+      { id: 'about', label: 'About', href: '/#about' },
+      { id: 'programs', label: 'Programs', href: '/#programs' },
+      { id: 'facilities', label: 'Facilities', href: '/#facilities' },
+      { id: 'admission', label: 'Admission', href: '/#admission' },
+      { id: 'contact', label: 'Contact', href: '/#contact' },
     ],
-    apply: 'Apply Now',
-    toggleMenu: 'Toggle menu',
-    switchTo: 'বাংলা',
-    switchLabel: 'Switch to Bangla',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    callLine: 'Call {phone}',
+    language: 'Language',
+    english: 'English',
+    bangla: 'Bangla',
+  },
+  notice: {
+    session: '2027',
+    /** TODO(school): last date to apply, e.g. "31 December 2026". Hidden while empty. */
+    deadline: '',
+    badge: 'Admissions open – Session {session}',
+    badgeNoSession: 'Admissions open',
+    deadlineText: 'Apply by {deadline}',
   },
   hero: {
-    badge: '🎉 Admissions open for the new session',
-    titleStart: 'Welcome to',
-    titleIdeal: 'Ideal',
-    titleKg: 'Kindergarten',
-    titleEnd: 'School',
-    text: 'A safe, joyful place where children learn through play, make friends, and build a strong foundation for life.',
-    enroll: 'Enroll Your Child',
-    programs: 'Our Programs',
+    titleBefore: 'Ideal ',
+    titleHighlight: 'Kindergarten',
+    titleAfter: ' School',
+    lead: 'A caring, disciplined start to school life, from Play to Class 5.',
+    text: `For ${years} years, families in Osmaninagar have trusted us with their children’s first years of school. We build strong foundations in Bangla, English and mathematics, in a safe place where every child is known and encouraged.`,
+    trust: ['Est. 1997', 'Tajpur Bazar, Osmaninagar, Sylhet', 'Reg. No. 450'],
+    cardSinceLabel: 'Teaching children since',
+    cardClassesValue: 'Play – Class 5',
+    cardClassesLabel: 'Seven classes',
+    illustrationAlt: 'Illustration of a school building with books and building blocks',
   },
-  stats: [
-    { value: yearsOfCaring, label: 'Years of caring' },
-    { value: '300+', label: 'Happy students' },
-    { value: '1:12', label: 'Teacher ratio' },
-    { value: '25+', label: 'Trained teachers' },
-  ],
+  /** TODO(school): a real photo of the school (public/images/…). Falls back to the illustration. */
+  heroImage: null as Photo | null,
+  stats: {
+    label: 'The school at a glance',
+    items: [
+      { value: `${years}+`, label: 'Years of teaching' },
+      { value: String(CLASS_IDS.length), label: 'Classes, Play to Class 5' },
+      // TODO(school): fill these in; each one stays hidden while its value is empty.
+      { value: '', label: 'Students' },
+      { value: '', label: 'Teachers' },
+      { value: '', label: 'Students per teacher' },
+    ] as Stat[],
+  },
   about: {
-    eyebrow: 'About Us',
-    title: 'A happy second home for your little one',
-    text: 'Since 1997, Ideal Kindergarten School has been a second home for the children of Osmaninagar, Sylhet. We believe every child is unique. Our warm, child-friendly classrooms and caring teachers help children discover the joy of learning while building confidence, kindness, and good values.',
-    badgeValue: '1997',
-    badgeLabel: 'Established',
-    logoAlt: 'Ideal Kindergarten School logo, established 1997, Tajpur, Osmaninagar, Sylhet',
-    missionTitle: '🎯 Our Mission',
-    mission: 'To nurture curious, confident, and caring children through joyful learning.',
-    visionTitle: '🌟 Our Vision',
-    vision: 'Every child ready for school, and ready for life, with a love of learning.',
+    eyebrow: 'About the school',
+    title: 'A trusted school in Osmaninagar since 1997',
+    story: [
+      `Ideal Kindergarten School was founded in 1997 at Tajpur Bazar, Osmaninagar. For more than ${years} years we have helped children in our community take their first, most important steps in education.`,
+      'We teach children from Play to Class 5. Our teachers combine warmth with good discipline, so that children feel safe, enjoy coming to school and make steady progress in reading, writing and mathematics.',
+    ],
+    registration: 'Registered school · Reg. No. 450',
+    principal: {
+      heading: 'Message from the principal',
+      // TODO(school): principal's name, title, photo and message. The card stays hidden until `message` is filled.
+      name: '',
+      title: '',
+      photo: null as Photo | null,
+      message: '',
+    },
+    missionTitle: 'Our mission',
+    mission: 'To give every child a caring, well-organised start to school, and the confidence, character and skills to keep learning.',
+    visionTitle: 'Our vision',
+    vision: 'Children who leave us ready for the next stage of school, and ready for life, with a lasting love of learning.',
   },
   programs: {
-    eyebrow: 'Our Programs',
-    title: 'Classes for every little learner',
-    subtitle: 'Age-appropriate programs designed to help each child grow at their own pace.',
-    items: [
+    eyebrow: 'Classes',
+    title: 'From Play to Class 5',
+    subtitle: 'Seven classes in two stages, each planned around what children need at that age.',
+    apply: 'Apply for this class',
+    groups: [
       {
-        emoji: '🧸',
-        title: 'Playgroup',
+        id: 'early',
+        title: 'Early Years',
+        range: 'Play – Nursery',
+        text: 'Learning through play, routine and friendship, with a gentle start to letters and numbers.',
+        classes: ['play', 'nursery'] as ClassId[],
+      },
+      {
+        id: 'primary',
+        title: 'Primary',
+        range: 'Class 1 – Class 5',
+        text: 'Steady progress in Bangla, English, mathematics and the world around us, step by step to secondary school.',
+        classes: ['class1', 'class2', 'class3', 'class4', 'class5'] as ClassId[],
+      },
+    ],
+    // TODO(school): confirm these descriptions match what is taught in each class.
+    classes: {
+      play: {
         age: 'Ages 3 – 4',
-        color: 'bg-coral',
-        description: 'A gentle first step into school life through play, songs, stories, and making new friends.',
+        description: 'A gentle first step into school life.',
+        bullets: ['Daily routines and making friends', 'Rhymes, stories and songs', 'Colours, shapes and early drawing'],
       },
-      {
-        emoji: '🎨',
-        title: 'Nursery',
+      nursery: {
         age: 'Ages 4 – 5',
-        color: 'bg-sky',
-        description: 'Early letters, numbers, colors, and shapes, building curiosity with hands-on activities.',
+        description: 'Getting ready to read, write and count.',
+        bullets: ['Letters and sounds in Bangla and English', 'Counting and early number sense', 'Hands-on activities and crafts'],
       },
-      {
-        emoji: '📚',
-        title: 'Kindergarten',
-        age: 'Ages 5 – 6',
-        color: 'bg-leaf',
-        description: 'Reading, writing, and early maths to get children confident and ready for primary school.',
+      class1: {
+        age: 'Around age 6',
+        description: 'The start of primary school.',
+        bullets: ['Reading and writing simple sentences', 'Adding and taking away', 'Family, home and nature'],
       },
-    ],
+      class2: {
+        age: 'Around age 7',
+        description: 'Building confident readers.',
+        bullets: ['Reading short stories with understanding', 'Number skills and simple measurement', 'Neat handwriting and spelling'],
+      },
+      class3: {
+        age: 'Around age 8',
+        description: 'Broader subjects, deeper understanding.',
+        bullets: ['Comprehension and writing in both languages', 'Multiplication, division and problem solving', 'Science and the world around us'],
+      },
+      class4: {
+        age: 'Around age 9',
+        description: 'Growing independence in learning.',
+        bullets: ['Longer reading and composition', 'Fractions and word problems', 'Bangladesh and global studies'],
+      },
+      class5: {
+        age: 'Around age 10',
+        description: 'Ready for the next stage.',
+        bullets: ['Confident reading and writing', 'Mathematics practice and revision', 'Preparation for secondary school'],
+      },
+    } satisfies Record<ClassId, ProgramClass> as Record<ClassId, ProgramClass>,
+    coaching: {
+      // TODO(school): details of the coaching / after-school support. Hidden while `title` is empty.
+      title: '',
+      text: '',
+      bullets: [] as string[],
+    },
   },
-  features: {
-    eyebrow: 'Why Choose Us',
-    title: 'Everything your child needs to shine',
+  whyUs: {
+    eyebrow: 'Why families choose us',
+    title: 'What makes Ideal Kindergarten different',
+    subtitle: 'The things parents tell us matter most, and what we work on every day.',
     items: [
-      { emoji: '🛡️', title: 'Safe & Secure', text: 'CCTV-monitored campus with caring staff at every step.' },
-      { emoji: '👩‍🏫', title: 'Loving Teachers', text: 'Experienced, trained teachers who know every child by name.' },
-      { emoji: '🌱', title: 'Learning by Play', text: 'Activity-based lessons that make learning fun and lasting.' },
-      { emoji: '🎵', title: 'Arts & Music', text: 'Drawing, crafts, rhymes, and dance to spark creativity.' },
-      { emoji: '🍎', title: 'Healthy Habits', text: 'Hygiene, good manners, and healthy routines every day.' },
-      { emoji: '🤝', title: 'Parent Partnership', text: 'Regular updates and meetings to keep families involved.' },
-    ],
+      { icon: 'shield', title: 'A safe, caring campus', text: 'Children are looked after at every step of the school day, from arrival to pick-up.' },
+      { icon: 'heart', title: 'Teachers who know each child', text: 'Caring teachers who get to know every child, how they learn and what they need.' },
+      { icon: 'sprout', title: 'Learning through play', text: 'Activity-based lessons in the early years make learning enjoyable and lasting.' },
+      { icon: 'book', title: 'Strong foundations', text: 'Careful attention to reading, writing and numbers prepares children for each next class.' },
+      { icon: 'palette', title: 'Creativity and confidence', text: 'Drawing, crafts and rhymes help children express themselves and speak up.' },
+      { icon: 'users', title: 'Partnership with parents', text: 'Regular contact with families, so parents always know how their child is doing.' },
+    ] as Feature[],
+  },
+  facilities: {
+    eyebrow: 'Facilities',
+    title: 'Our campus',
+    subtitle: 'Spaces designed for young children to learn, play and grow safely.',
+    // TODO(school): confirm and fill in, e.g.
+    // { icon: 'school', title: 'Bright classrooms', text: '…', photo: null },
+    // { icon: 'camera', title: 'CCTV on campus', text: '…', photo: null },
+    // { icon: 'trees', title: 'Play area', text: '…', photo: null },
+    // { icon: 'library', title: 'Reading corner', text: '…', photo: null },
+    items: [] as Facility[],
+  },
+  routine: {
+    eyebrow: 'A day at school',
+    title: 'The school day',
+    subtitle: 'A calm, predictable routine helps young children feel secure.',
+    // TODO(school): the daily timetable, e.g. { time: '8:00 AM', title: 'Assembly', text: '…' }.
+    items: [] as RoutineItem[],
+  },
+  gallery: {
+    eyebrow: 'Gallery',
+    title: 'Life at Ideal Kindergarten',
+    // TODO(school): photos in public/images/gallery/ (never stock photos of other children).
+    items: [] as Photo[],
+    open: 'Open photo {n} of {total}',
+    close: 'Close',
+    previous: 'Previous photo',
+    next: 'Next photo',
+    counter: '{n} of {total}',
+  },
+  testimonials: {
+    eyebrow: 'Parents',
+    title: 'What parents say',
+    // TODO(school): real quotes from parents, with their permission.
+    items: [] as Testimonial[],
   },
   admission: {
     eyebrow: 'Admission',
-    title: 'Joining our family is easy',
-    subtitle: "Four simple steps to start your child's learning journey with us.",
+    title: 'How to apply',
+    subtitle: 'Four simple steps to begin your child’s journey with us.',
     steps: [
-      { step: '1', title: 'Visit or Scan', text: 'Visit the school office or scan the QR code to get the admission form.' },
-      { step: '2', title: 'Submit the Form', text: "Fill in your child's details and submit with the required documents." },
-      { step: '3', title: 'Meet & Greet', text: 'A friendly meeting with your child and our teachers.' },
-      { step: '4', title: 'Welcome Aboard!', text: 'Complete enrollment and get ready for the first day.' },
+      { title: 'Apply online or visit', text: 'Fill in the online form on your phone, or collect a form from the school office.' },
+      { title: 'A short activity', text: 'Your child completes a short, friendly picture activity. There are no wrong answers.' },
+      { title: 'Meet the school', text: 'We invite you and your child to meet the teachers and see the school.' },
+      { title: 'Confirm enrolment', text: 'Complete the admission formalities and get ready for the first day.' },
     ],
-    qrAlt: 'QR code for the online admission form',
-    qrTitle: 'Scan to Apply',
-    qrText: 'Scan with your phone camera to open the admission form.',
+    qrAlt: 'QR code that opens the online admission form',
+    qrTitle: 'Scan to apply',
+    qrText: 'Point your phone camera at the code to open the admission form.',
+    onPhone: 'Already on your phone?',
+    onPhoneText: 'The online form takes about ten minutes, including a short picture activity for your child. Your progress is saved if you need to pause.',
+    startOnline: 'Start online admission',
+    documentsTitle: 'Documents to bring',
+    // TODO(school): the list of documents needed for admission. Hidden while empty.
+    documents: [] as string[],
+  },
+  faq: {
+    eyebrow: 'Questions',
+    title: 'Frequently asked questions',
+    items: [
+      {
+        q: 'Which ages do you admit?',
+        a: 'We admit children to Play (ages 3–4) and Nursery (ages 4–5), and to Class 1 to Class 5 (around ages 6–10). If you are not sure which class suits your child, the office will help you decide.',
+      },
+      {
+        q: 'How do I apply?',
+        a: 'Apply online from this website, which takes about ten minutes on a phone, or scan the QR code on our posters. You are also welcome to visit the school office at Tajpur Bazar.',
+      },
+      {
+        q: 'Which documents are needed?',
+        a: 'Please call the office on 01728-112-030 for the current list of documents needed for admission.',
+      },
+      {
+        q: 'What are the fees?',
+        a: 'Fees depend on the class. Please call the office on 01728-112-030 or message us on WhatsApp, and we will explain them in full.',
+      },
+      {
+        q: 'What about school hours, uniform and transport?',
+        a: 'The office can tell you the current timetable, uniform requirements and transport arrangements. Call 01728-112-030 or send us a WhatsApp message.',
+      },
+    ] as FaqItem[],
   },
   contact: {
-    eyebrow: 'Contact Us',
-    title: "We'd love to hear from you",
-    subtitle: 'Have a question or want to visit? Send us a message.',
-    info: [
-      { icon: '📍', label: 'Address', value: 'Ratan Mansion, Tajpur Bazar, Osmaninagar, Sylhet', href: SCHOOL.mapsUrl },
-      { icon: '📞', label: 'Phone', value: '01728-112-030', href: SCHOOL.phoneHref },
-      { icon: '💬', label: 'Facebook', value: 'Visit our Facebook page', href: SCHOOL.facebookUrl },
-      { icon: '🕗', label: 'School Hours', value: 'Sun – Thu · 8:00 AM – 1:00 PM' },
-    ] as ContactItem[],
-    form: {
-      name: "Parent's Name",
-      phone: 'Phone',
-      email: 'Email',
-      message: 'Message',
-      submit: 'Send Message',
-      thanks: "Thank you! We'll get back to you soon. 🎈",
-    },
+    eyebrow: 'Contact',
+    title: 'Visit or get in touch',
+    subtitle: 'We are happy to answer questions about admission, classes or anything else.',
+    addressLabel: 'Address',
+    phoneLabel: 'Phone',
+    whatsappLabel: 'WhatsApp',
+    facebookLabel: 'Facebook',
+    facebookValue: 'Ideal Kindergarten School',
+    hoursLabel: 'Office hours',
+    // TODO(school): office hours, e.g. "Sunday – Thursday, 8:00 AM – 2:00 PM". Hidden while empty.
+    hours: '',
+    emailLabel: 'Email',
+    callNow: 'Call now',
+    whatsappUs: 'WhatsApp us',
+    facebookUs: 'Message on Facebook',
+    mapTitle: 'Map showing the location of Ideal Kindergarten School',
+    showMap: 'Show map',
+    mapNote: 'The map loads from Google Maps when you press the button.',
+    openMap: 'Open in Google Maps',
+  },
+  footer: {
+    quickLinks: 'Quick links',
+    classes: 'Classes',
+    contact: 'Contact',
+    rights: 'All rights reserved.',
+  },
+  notFound: {
+    title: 'Page not found',
+    text: 'The page you were looking for does not exist or has moved.',
+    home: 'Go to the home page',
+    apply: 'Start online admission',
+  },
+  errorPage: {
+    title: 'Something went wrong',
+    text: 'Please reload the page. If the problem continues, call the office on 01728-112-030.',
+    reload: 'Reload the page',
+  },
+  mobileBar: {
+    label: 'Quick actions',
+    call: 'Call',
+    apply: 'Apply online',
   },
   admissionFlow: {
     steps: ['Details', 'Get ready', 'Activity', 'Results', 'Form', 'Done'],
@@ -294,7 +510,7 @@ const en = {
         rendering: 'Creating image…',
         renderError: "We couldn't create this image.",
         shareTitle: '{name} at {school}',
-        shareText: "{name}'s learning journey at {school} 🌟",
+        shareText: "{name}'s learning journey at {school}",
       },
       admitTitle: 'Ready to join us?',
       admitText: 'Complete a short form to request admission.',
@@ -381,139 +597,296 @@ const en = {
     shariatpur: 'Shariatpur', sherpur: 'Sherpur', sirajganj: 'Sirajganj', sunamganj: 'Sunamganj', sylhet: 'Sylhet',
     tangail: 'Tangail', thakurgaon: 'Thakurgaon',
   } satisfies DistrictLabels as DistrictLabels,
-  footer: {
-    rights: 'All rights reserved.',
-    facebook: 'Facebook',
-  },
 }
 
 export type Content = typeof en
 
 const bn: Content = {
+  meta: {
+    title: 'আইডিয়াল কিন্ডারগার্টেন স্কুল | প্লে থেকে পঞ্চম শ্রেণি, ওসমানীনগর, সিলেট',
+    description:
+      'আইডিয়াল কিন্ডারগার্টেন স্কুল, তাজপুর বাজার, ওসমানীনগর, সিলেট। ১৯৯৭ সাল থেকে প্লে থেকে পঞ্চম শ্রেণি পর্যন্ত পাঠদান। অনলাইনে আবেদন করুন অথবা ফোন করুন ০১৭২৮-১১২-০৩০।',
+    admissionTitle: 'অনলাইন ভর্তি | আইডিয়াল কিন্ডারগার্টেন স্কুল',
+    notFoundTitle: 'পৃষ্ঠাটি পাওয়া যায়নি | আইডিয়াল কিন্ডারগার্টেন স্কুল',
+  },
   school: {
     name: 'আইডিয়াল কিন্ডারগার্টেন স্কুল',
-    shortName: 'আইডিয়াল কেজি',
-    shortSub: 'স্কুল',
-    tagline: 'যেখানে ছোট্ট মনে বড় স্বপ্ন জাগে',
+    shortName: 'আইডিয়াল কেজি স্কুল',
+    tagline: '১৯৯৭ সাল থেকে শিশুদের যত্নে ও শিক্ষায়',
     website: 'www.idealbd.org',
     phone: '০১৭২৮-১১২-০৩০',
     address: 'রতন ম্যানশন, তাজপুর বাজার, ওসমানীনগর, সিলেট',
+    area: 'ওসমানীনগর, সিলেট',
     established: 'প্রতিষ্ঠিত ১৯৯৭',
+    registration: 'রেজি. নং ৪৫০',
+  },
+  common: {
+    skipToContent: 'মূল অংশে যান',
+    applyOnline: 'অনলাইনে আবেদন',
+    callOffice: 'অফিসে ফোন করুন',
+    call: 'ফোন',
+    whatsapp: 'হোয়াটসঅ্যাপ',
+    facebook: 'ফেসবুক',
+    backToTop: 'ওপরে যান',
+    opensInNewTab: '(নতুন ট্যাবে খুলবে)',
   },
   nav: {
+    label: 'প্রধান',
     links: [
-      { label: 'হোম', href: '/#home' },
-      { label: 'আমাদের সম্পর্কে', href: '/#about' },
-      { label: 'শ্রেণিসমূহ', href: '/#programs' },
-      { label: 'কেন আমরা', href: '/#why-us' },
-      { label: 'ভর্তি', href: '/#admission' },
-      { label: 'যোগাযোগ', href: '/#contact' },
+      { id: 'home', label: 'হোম', href: '/#home' },
+      { id: 'about', label: 'আমাদের কথা', href: '/#about' },
+      { id: 'programs', label: 'শ্রেণিসমূহ', href: '/#programs' },
+      { id: 'facilities', label: 'সুযোগ-সুবিধা', href: '/#facilities' },
+      { id: 'admission', label: 'ভর্তি', href: '/#admission' },
+      { id: 'contact', label: 'যোগাযোগ', href: '/#contact' },
     ],
-    apply: 'ভর্তি হোন',
-    toggleMenu: 'মেনু খুলুন বা বন্ধ করুন',
-    switchTo: 'English',
-    switchLabel: 'ইংরেজিতে দেখুন',
+    openMenu: 'মেনু খুলুন',
+    closeMenu: 'মেনু বন্ধ করুন',
+    callLine: 'ফোন করুন {phone}',
+    language: 'ভাষা',
+    english: 'ইংরেজি',
+    bangla: 'বাংলা',
+  },
+  notice: {
+    session: '২০২৭',
+    deadline: '',
+    badge: '{session} শিক্ষাবর্ষে ভর্তি চলছে',
+    badgeNoSession: 'ভর্তি চলছে',
+    deadlineText: 'আবেদনের শেষ তারিখ {deadline}',
   },
   hero: {
-    badge: '🎉 নতুন শিক্ষাবর্ষে ভর্তি চলছে',
-    titleStart: 'স্বাগতম',
-    titleIdeal: 'আইডিয়াল',
-    titleKg: 'কিন্ডারগার্টেন',
-    titleEnd: 'স্কুলে',
-    text: 'একটি নিরাপদ ও আনন্দময় পরিবেশ, যেখানে শিশুরা খেলার মাধ্যমে শেখে, নতুন বন্ধু বানায় এবং জীবনের মজবুত ভিত গড়ে তোলে।',
-    enroll: 'আপনার সন্তানকে ভর্তি করুন',
-    programs: 'আমাদের শ্রেণিসমূহ',
+    titleBefore: 'আইডিয়াল ',
+    titleHighlight: 'কিন্ডারগার্টেন',
+    titleAfter: ' স্কুল',
+    lead: 'প্লে থেকে পঞ্চম শ্রেণি পর্যন্ত যত্ন ও শৃঙ্খলার সাথে স্কুলজীবনের শুরু।',
+    text: `${formatNumber(years, 'bn')} বছর ধরে ওসমানীনগরের পরিবারগুলো তাদের সন্তানের স্কুলজীবনের প্রথম বছরগুলোর জন্য আমাদের ওপর আস্থা রেখেছে। নিরাপদ পরিবেশে, প্রতিটি শিশুকে আলাদাভাবে চিনে ও উৎসাহ দিয়ে আমরা বাংলা, ইংরেজি ও গণিতের মজবুত ভিত গড়ে তুলি।`,
+    trust: ['প্রতিষ্ঠিত ১৯৯৭', 'তাজপুর বাজার, ওসমানীনগর, সিলেট', 'রেজি. নং ৪৫০'],
+    cardSinceLabel: 'প্রতিষ্ঠাকাল',
+    cardClassesValue: 'প্লে – পঞ্চম শ্রেণি',
+    cardClassesLabel: 'সাতটি শ্রেণি',
+    illustrationAlt: 'বই ও খেলনা ব্লকসহ একটি স্কুল ভবনের ছবি',
   },
-  stats: [
-    { value: formatNumber(yearsOfCaring, 'bn'), label: 'বছরের পথচলা' },
-    { value: '৩০০+', label: 'হাসিখুশি শিক্ষার্থী' },
-    { value: '১:১২', label: 'শিক্ষক-শিক্ষার্থী অনুপাত' },
-    { value: '২৫+', label: 'প্রশিক্ষিত শিক্ষক' },
-  ],
+  heroImage: null,
+  stats: {
+    label: 'এক নজরে স্কুল',
+    items: [
+      { value: formatNumber(`${years}+`, 'bn'), label: 'বছরের পাঠদান' },
+      { value: formatNumber(CLASS_IDS.length, 'bn'), label: 'শ্রেণি, প্লে থেকে পঞ্চম' },
+      { value: '', label: 'শিক্ষার্থী' },
+      { value: '', label: 'শিক্ষক' },
+      { value: '', label: 'প্রতি শিক্ষকে শিক্ষার্থী' },
+    ],
+  },
   about: {
-    eyebrow: 'আমাদের সম্পর্কে',
-    title: 'আপনার সোনামণির আনন্দময় দ্বিতীয় বাড়ি',
-    text: '১৯৯৭ সাল থেকে আইডিয়াল কিন্ডারগার্টেন স্কুল সিলেটের ওসমানীনগরের শিশুদের দ্বিতীয় বাড়ি। আমরা বিশ্বাস করি, প্রতিটি শিশুই অনন্য। আমাদের শিশুবান্ধব শ্রেণিকক্ষ ও যত্নশীল শিক্ষকেরা শিশুদের শেখার আনন্দ খুঁজে পেতে সাহায্য করেন, পাশাপাশি গড়ে তোলেন আত্মবিশ্বাস, সহমর্মিতা ও সুন্দর মূল্যবোধ।',
-    badgeValue: '১৯৯৭',
-    badgeLabel: 'প্রতিষ্ঠাকাল',
-    logoAlt: 'আইডিয়াল কিন্ডারগার্টেন স্কুলের লোগো, স্থাপিত ১৯৯৭, তাজপুর, ওসমানীনগর, সিলেট',
-    missionTitle: '🎯 আমাদের লক্ষ্য',
-    mission: 'আনন্দময় শিক্ষার মাধ্যমে কৌতূহলী, আত্মবিশ্বাসী ও যত্নশীল শিশু গড়ে তোলা।',
-    visionTitle: '🌟 আমাদের স্বপ্ন',
-    vision: 'শেখার প্রতি ভালোবাসা নিয়ে প্রতিটি শিশু হবে স্কুলের জন্য প্রস্তুত, জীবনের জন্যও প্রস্তুত।',
+    eyebrow: 'আমাদের কথা',
+    title: '১৯৯৭ সাল থেকে ওসমানীনগরের আস্থার স্কুল',
+    story: [
+      `আইডিয়াল কিন্ডারগার্টেন স্কুল ১৯৯৭ সালে ওসমানীনগরের তাজপুর বাজারে প্রতিষ্ঠিত হয়। ${formatNumber(years, 'bn')} বছরেরও বেশি সময় ধরে আমরা এলাকার শিশুদের শিক্ষাজীবনের প্রথম ও সবচেয়ে গুরুত্বপূর্ণ ধাপগুলোতে পাশে থেকেছি।`,
+      'আমরা প্লে থেকে পঞ্চম শ্রেণি পর্যন্ত পাঠদান করি। আমাদের শিক্ষকেরা স্নেহ ও শৃঙ্খলার সমন্বয়ে শিশুদের গড়ে তোলেন, যাতে তারা নিরাপদ বোধ করে, আনন্দ নিয়ে স্কুলে আসে এবং পড়া, লেখা ও গণিতে ধাপে ধাপে এগিয়ে যায়।',
+    ],
+    registration: 'নিবন্ধিত বিদ্যালয় · রেজি. নং ৪৫০',
+    principal: {
+      heading: 'প্রধান শিক্ষকের বাণী',
+      name: '',
+      title: '',
+      photo: null,
+      message: '',
+    },
+    missionTitle: 'আমাদের লক্ষ্য',
+    mission: 'প্রতিটি শিশুকে যত্নশীল ও সুশৃঙ্খল পরিবেশে স্কুলজীবন শুরু করার সুযোগ দেওয়া, এবং শেখার পথে এগিয়ে যাওয়ার আত্মবিশ্বাস, চরিত্র ও দক্ষতা গড়ে তোলা।',
+    visionTitle: 'আমাদের স্বপ্ন',
+    vision: 'আমাদের শিক্ষার্থীরা পরের ধাপের পড়াশোনা ও জীবনের জন্য প্রস্তুত হয়ে, শেখার প্রতি স্থায়ী ভালোবাসা নিয়ে এগিয়ে যাবে।',
   },
   programs: {
-    eyebrow: 'আমাদের শ্রেণিসমূহ',
-    title: 'প্রতিটি ছোট্ট শিক্ষার্থীর জন্য উপযুক্ত শ্রেণি',
-    subtitle: 'বয়স অনুযায়ী সাজানো পাঠক্রম, যাতে প্রতিটি শিশু নিজের গতিতে বেড়ে উঠতে পারে।',
-    items: [
+    eyebrow: 'শ্রেণিসমূহ',
+    title: 'প্লে থেকে পঞ্চম শ্রেণি',
+    subtitle: 'দুটি স্তরে সাতটি শ্রেণি, প্রতিটি সাজানো হয়েছে সেই বয়সের শিশুর প্রয়োজন অনুযায়ী।',
+    apply: 'এই শ্রেণিতে আবেদন করুন',
+    groups: [
       {
-        emoji: '🧸',
-        title: 'প্লে গ্রুপ',
+        id: 'early',
+        title: 'প্রাক-প্রাথমিক',
+        range: 'প্লে – নার্সারি',
+        text: 'খেলা, নিয়মিত রুটিন ও বন্ধুত্বের মাধ্যমে শেখা, সাথে বর্ণ ও সংখ্যার সাথে কোমল পরিচয়।',
+        classes: ['play', 'nursery'],
+      },
+      {
+        id: 'primary',
+        title: 'প্রাথমিক',
+        range: 'প্রথম – পঞ্চম শ্রেণি',
+        text: 'বাংলা, ইংরেজি, গণিত ও চারপাশের জগৎ সম্পর্কে ধাপে ধাপে অগ্রগতি, মাধ্যমিকের প্রস্তুতি পর্যন্ত।',
+        classes: ['class1', 'class2', 'class3', 'class4', 'class5'],
+      },
+    ],
+    classes: {
+      play: {
         age: 'বয়স ৩ – ৪ বছর',
-        color: 'bg-coral',
-        description: 'খেলা, গান, গল্প আর নতুন বন্ধুদের সাথে স্কুলজীবনের প্রথম কোমল পদক্ষেপ।',
+        description: 'স্কুলজীবনের প্রথম কোমল পদক্ষেপ।',
+        bullets: ['প্রতিদিনের রুটিন ও নতুন বন্ধু', 'ছড়া, গল্প ও গান', 'রং, আকৃতি ও আঁকাআঁকির শুরু'],
       },
-      {
-        emoji: '🎨',
-        title: 'নার্সারি',
+      nursery: {
         age: 'বয়স ৪ – ৫ বছর',
-        color: 'bg-sky',
-        description: 'হাতে-কলমে কাজের মাধ্যমে বর্ণ, সংখ্যা, রং ও আকৃতির সাথে প্রথম পরিচয়।',
+        description: 'পড়া, লেখা ও গোনার প্রস্তুতি।',
+        bullets: ['বাংলা ও ইংরেজি বর্ণ ও ধ্বনি', 'গণনা ও সংখ্যার ধারণা', 'হাতে-কলমে কাজ ও কারুকাজ'],
       },
-      {
-        emoji: '📚',
-        title: 'কিন্ডারগার্টেন',
-        age: 'বয়স ৫ – ৬ বছর',
-        color: 'bg-leaf',
-        description: 'পড়া, লেখা ও প্রাথমিক গণিতের মাধ্যমে শিশুকে প্রাথমিক বিদ্যালয়ের জন্য আত্মবিশ্বাসী করে তোলা।',
+      class1: {
+        age: 'বয়স প্রায় ৬ বছর',
+        description: 'প্রাথমিক শিক্ষার শুরু।',
+        bullets: ['সহজ বাক্য পড়া ও লেখা', 'যোগ ও বিয়োগ', 'পরিবার, ঘর ও প্রকৃতি'],
       },
+      class2: {
+        age: 'বয়স প্রায় ৭ বছর',
+        description: 'আত্মবিশ্বাসী পাঠক গড়ে তোলা।',
+        bullets: ['ছোট গল্প পড়ে বোঝা', 'সংখ্যার দক্ষতা ও সহজ পরিমাপ', 'সুন্দর হাতের লেখা ও বানান'],
+      },
+      class3: {
+        age: 'বয়স প্রায় ৮ বছর',
+        description: 'বিষয়ের পরিধি বাড়ে, বোঝাপড়া গভীর হয়।',
+        bullets: ['দুই ভাষায় পড়ে বোঝা ও লেখা', 'গুণ, ভাগ ও সমস্যা সমাধান', 'বিজ্ঞান ও চারপাশের জগৎ'],
+      },
+      class4: {
+        age: 'বয়স প্রায় ৯ বছর',
+        description: 'নিজে নিজে শেখার অভ্যাস।',
+        bullets: ['দীর্ঘ পাঠ ও রচনা', 'ভগ্নাংশ ও কথার অঙ্ক', 'বাংলাদেশ ও বিশ্বপরিচয়'],
+      },
+      class5: {
+        age: 'বয়স প্রায় ১০ বছর',
+        description: 'পরের ধাপের জন্য প্রস্তুতি।',
+        bullets: ['আত্মবিশ্বাসের সাথে পড়া ও লেখা', 'গণিতের অনুশীলন ও পুনরালোচনা', 'মাধ্যমিক বিদ্যালয়ের প্রস্তুতি'],
+      },
+    },
+    coaching: {
+      title: '',
+      text: '',
+      bullets: [],
+    },
+  },
+  whyUs: {
+    eyebrow: 'কেন অভিভাবকেরা আমাদের বেছে নেন',
+    title: 'আইডিয়াল কিন্ডারগার্টেনের বিশেষত্ব',
+    subtitle: 'অভিভাবকেরা যেসব বিষয়কে সবচেয়ে গুরুত্ব দেন, আমরা প্রতিদিন সেগুলো নিয়েই কাজ করি।',
+    items: [
+      { icon: 'shield', title: 'নিরাপদ ও যত্নশীল পরিবেশ', text: 'স্কুলে আসা থেকে বাড়ি ফেরা পর্যন্ত সারাদিন শিশুদের প্রতি সতর্ক নজর রাখা হয়।' },
+      { icon: 'heart', title: 'প্রতিটি শিশুকে চেনেন এমন শিক্ষক', text: 'যত্নশীল শিক্ষকেরা প্রতিটি শিশুকে, তার শেখার ধরন ও প্রয়োজন আলাদাভাবে বোঝেন।' },
+      { icon: 'sprout', title: 'খেলার মাধ্যমে শেখা', text: 'প্রাক-প্রাথমিকে কার্যক্রমভিত্তিক পাঠ শেখাকে আনন্দময় ও দীর্ঘস্থায়ী করে।' },
+      { icon: 'book', title: 'মজবুত ভিত', text: 'পড়া, লেখা ও সংখ্যায় যত্নশীল মনোযোগ শিশুকে প্রতিটি পরের শ্রেণির জন্য প্রস্তুত করে।' },
+      { icon: 'palette', title: 'সৃজনশীলতা ও আত্মবিশ্বাস', text: 'ছবি আঁকা, হাতের কাজ ও ছড়া শিশুকে নিজেকে প্রকাশ করতে ও কথা বলতে সাহায্য করে।' },
+      { icon: 'users', title: 'অভিভাবকদের সাথে অংশীদারত্ব', text: 'পরিবারের সাথে নিয়মিত যোগাযোগ, যাতে অভিভাবকেরা সবসময় সন্তানের অগ্রগতি জানতে পারেন।' },
     ],
   },
-  features: {
-    eyebrow: 'কেন আমাদের বেছে নেবেন',
-    title: 'আপনার সন্তানের বিকাশে যা যা প্রয়োজন',
-    items: [
-      { emoji: '🛡️', title: 'নিরাপদ পরিবেশ', text: 'সিসিটিভি নিয়ন্ত্রিত ক্যাম্পাস এবং প্রতি পদে যত্নশীল কর্মী।' },
-      { emoji: '👩‍🏫', title: 'স্নেহশীল শিক্ষক', text: 'অভিজ্ঞ ও প্রশিক্ষিত শিক্ষক, যাঁরা প্রতিটি শিশুকে নামে চেনেন।' },
-      { emoji: '🌱', title: 'খেলায় খেলায় শেখা', text: 'কার্যক্রমভিত্তিক পাঠ, যা শেখাকে করে আনন্দময় ও দীর্ঘস্থায়ী।' },
-      { emoji: '🎵', title: 'চিত্রাঙ্কন ও সংগীত', text: 'ছবি আঁকা, হাতের কাজ, ছড়া ও নাচে সৃজনশীলতার বিকাশ।' },
-      { emoji: '🍎', title: 'সুস্থ অভ্যাস', text: 'প্রতিদিন পরিচ্ছন্নতা, শিষ্টাচার ও স্বাস্থ্যকর রুটিনের চর্চা।' },
-      { emoji: '🤝', title: 'অভিভাবকদের সাথে অংশীদারত্ব', text: 'নিয়মিত তথ্য ও অভিভাবক সভার মাধ্যমে পরিবারকে সম্পৃক্ত রাখা।' },
-    ],
+  facilities: {
+    eyebrow: 'সুযোগ-সুবিধা',
+    title: 'আমাদের ক্যাম্পাস',
+    subtitle: 'ছোট শিশুদের নিরাপদে শেখা, খেলা ও বেড়ে ওঠার জন্য সাজানো পরিবেশ।',
+    items: [],
+  },
+  routine: {
+    eyebrow: 'স্কুলের একটি দিন',
+    title: 'দৈনিক রুটিন',
+    subtitle: 'শান্ত ও নিয়মিত রুটিন ছোট শিশুদের নিরাপদ বোধ করতে সাহায্য করে।',
+    items: [],
+  },
+  gallery: {
+    eyebrow: 'গ্যালারি',
+    title: 'আইডিয়াল কিন্ডারগার্টেনের দিনগুলো',
+    items: [],
+    open: 'ছবি {n} খুলুন, মোট {total}টি',
+    close: 'বন্ধ করুন',
+    previous: 'আগের ছবি',
+    next: 'পরের ছবি',
+    counter: '{total}টির মধ্যে {n}',
+  },
+  testimonials: {
+    eyebrow: 'অভিভাবকদের কথা',
+    title: 'অভিভাবকেরা যা বলেন',
+    items: [],
   },
   admission: {
     eyebrow: 'ভর্তি',
-    title: 'আমাদের পরিবারে যুক্ত হওয়া খুব সহজ',
-    subtitle: 'মাত্র চারটি সহজ ধাপে শুরু করুন আপনার সন্তানের শেখার যাত্রা।',
+    title: 'কীভাবে আবেদন করবেন',
+    subtitle: 'চারটি সহজ ধাপে শুরু করুন আপনার সন্তানের পথচলা।',
     steps: [
-      { step: '১', title: 'আসুন বা স্ক্যান করুন', text: 'ভর্তি ফরম পেতে স্কুল অফিসে আসুন অথবা কিউআর কোড স্ক্যান করুন।' },
-      { step: '২', title: 'ফরম জমা দিন', text: 'সন্তানের তথ্য পূরণ করে প্রয়োজনীয় কাগজপত্রসহ ফরম জমা দিন।' },
-      { step: '৩', title: 'পরিচয় পর্ব', text: 'আপনার সন্তান ও আমাদের শিক্ষকদের সাথে একটি আন্তরিক সাক্ষাৎ।' },
-      { step: '৪', title: 'স্বাগতম!', text: 'ভর্তি সম্পন্ন করুন এবং প্রথম দিনের জন্য তৈরি হয়ে যান।' },
+      { title: 'অনলাইনে আবেদন বা সরাসরি আসুন', text: 'মোবাইলে অনলাইন ফরম পূরণ করুন, অথবা স্কুল অফিস থেকে ফরম সংগ্রহ করুন।' },
+      { title: 'ছোট একটি খেলা', text: 'আপনার সন্তান ছবি দেখে ছোট ও মজার একটি খেলা খেলবে। কোনো উত্তরই ভুল নয়।' },
+      { title: 'স্কুলের সাথে পরিচয়', text: 'আপনাকে ও আপনার সন্তানকে শিক্ষকদের সাথে দেখা করতে ও স্কুল ঘুরে দেখতে আমন্ত্রণ জানাই।' },
+      { title: 'ভর্তি নিশ্চিত করুন', text: 'ভর্তির আনুষ্ঠানিকতা সম্পন্ন করে প্রথম দিনের জন্য প্রস্তুত হোন।' },
     ],
-    qrAlt: 'অনলাইন ভর্তি ফরমের কিউআর কোড',
+    qrAlt: 'অনলাইন ভর্তি ফরম খোলার কিউআর কোড',
     qrTitle: 'স্ক্যান করে আবেদন করুন',
-    qrText: 'ভর্তি ফরম খুলতে মোবাইলের ক্যামেরা দিয়ে স্ক্যান করুন।',
+    qrText: 'মোবাইলের ক্যামেরা কোডটির দিকে ধরলেই ভর্তি ফরম খুলবে।',
+    onPhone: 'এখনই মোবাইলে আছেন?',
+    onPhoneText: 'অনলাইন ফরম পূরণ করতে প্রায় দশ মিনিট লাগে, এর মধ্যে আপনার সন্তানের জন্য ছবি দেখে ছোট একটি খেলা আছে। মাঝে থামতে হলে আপনার অগ্রগতি সংরক্ষিত থাকবে।',
+    startOnline: 'অনলাইনে ভর্তি শুরু করুন',
+    documentsTitle: 'যেসব কাগজপত্র লাগবে',
+    documents: [],
+  },
+  faq: {
+    eyebrow: 'প্রশ্ন ও উত্তর',
+    title: 'সচরাচর জিজ্ঞাসা',
+    items: [
+      {
+        q: 'কোন বয়সের শিশুদের ভর্তি নেওয়া হয়?',
+        a: 'প্লে (৩–৪ বছর) ও নার্সারিতে (৪–৫ বছর), এবং প্রথম থেকে পঞ্চম শ্রেণিতে (প্রায় ৬–১০ বছর) ভর্তি নেওয়া হয়। কোন শ্রেণি আপনার সন্তানের জন্য উপযুক্ত তা নিয়ে নিশ্চিত না হলে অফিস আপনাকে সাহায্য করবে।',
+      },
+      {
+        q: 'কীভাবে আবেদন করব?',
+        a: 'এই ওয়েবসাইট থেকে অনলাইনে আবেদন করুন, মোবাইলে প্রায় দশ মিনিট লাগে। আমাদের পোস্টারের কিউআর কোড স্ক্যান করেও আবেদন করা যায়। চাইলে তাজপুর বাজারে স্কুল অফিসেও আসতে পারেন।',
+      },
+      {
+        q: 'কী কী কাগজপত্র লাগবে?',
+        a: 'ভর্তির জন্য প্রয়োজনীয় কাগজপত্রের বর্তমান তালিকা জানতে অনুগ্রহ করে অফিসে ফোন করুন: ০১৭২৮-১১২-০৩০।',
+      },
+      {
+        q: 'বেতন ও ফি কত?',
+        a: 'ফি শ্রেণিভেদে আলাদা। অনুগ্রহ করে ০১৭২৮-১১২-০৩০ নম্বরে ফোন করুন বা হোয়াটসঅ্যাপে মেসেজ দিন, আমরা বিস্তারিত জানাব।',
+      },
+      {
+        q: 'স্কুলের সময়, ইউনিফর্ম ও যাতায়াত সম্পর্কে জানতে চাই।',
+        a: 'বর্তমান সময়সূচি, ইউনিফর্ম ও যাতায়াতের ব্যবস্থা সম্পর্কে অফিস আপনাকে জানাবে। ফোন করুন ০১৭২৮-১১২-০৩০ নম্বরে অথবা হোয়াটসঅ্যাপে মেসেজ দিন।',
+      },
+    ],
   },
   contact: {
     eyebrow: 'যোগাযোগ',
-    title: 'আপনার কথা শুনতে আমরা আগ্রহী',
-    subtitle: 'কোনো প্রশ্ন আছে বা স্কুল ঘুরে দেখতে চান? আমাদের বার্তা পাঠান।',
-    info: [
-      { icon: '📍', label: 'ঠিকানা', value: 'রতন ম্যানশন, তাজপুর বাজার, ওসমানীনগর, সিলেট', href: SCHOOL.mapsUrl },
-      { icon: '📞', label: 'ফোন', value: '০১৭২৮-১১২-০৩০', href: SCHOOL.phoneHref },
-      { icon: '💬', label: 'ফেসবুক', value: 'আমাদের ফেসবুক পেজ দেখুন', href: SCHOOL.facebookUrl },
-      { icon: '🕗', label: 'স্কুলের সময়', value: 'রবি – বৃহস্পতি · সকাল ৮টা – দুপুর ১টা' },
-    ],
-    form: {
-      name: 'অভিভাবকের নাম',
-      phone: 'ফোন নম্বর',
-      email: 'ইমেইল',
-      message: 'বার্তা',
-      submit: 'বার্তা পাঠান',
-      thanks: 'ধন্যবাদ! আমরা শিগগিরই আপনার সাথে যোগাযোগ করব। 🎈',
-    },
+    title: 'আসুন বা যোগাযোগ করুন',
+    subtitle: 'ভর্তি, শ্রেণি বা অন্য যেকোনো বিষয়ে আপনার প্রশ্নের উত্তর দিতে আমরা প্রস্তুত।',
+    addressLabel: 'ঠিকানা',
+    phoneLabel: 'ফোন',
+    whatsappLabel: 'হোয়াটসঅ্যাপ',
+    facebookLabel: 'ফেসবুক',
+    facebookValue: 'আইডিয়াল কিন্ডারগার্টেন স্কুল',
+    hoursLabel: 'অফিসের সময়',
+    hours: '',
+    emailLabel: 'ইমেইল',
+    callNow: 'এখনই ফোন করুন',
+    whatsappUs: 'হোয়াটসঅ্যাপে মেসেজ দিন',
+    facebookUs: 'ফেসবুকে মেসেজ দিন',
+    mapTitle: 'আইডিয়াল কিন্ডারগার্টেন স্কুলের অবস্থান দেখানো মানচিত্র',
+    showMap: 'মানচিত্র দেখুন',
+    mapNote: 'বোতাম চাপলে গুগল ম্যাপস থেকে মানচিত্রটি লোড হবে।',
+    openMap: 'গুগল ম্যাপসে খুলুন',
+  },
+  footer: {
+    quickLinks: 'দ্রুত লিংক',
+    classes: 'শ্রেণিসমূহ',
+    contact: 'যোগাযোগ',
+    rights: 'সর্বস্বত্ব সংরক্ষিত।',
+  },
+  notFound: {
+    title: 'পৃষ্ঠাটি পাওয়া যায়নি',
+    text: 'আপনি যে পৃষ্ঠাটি খুঁজছেন সেটি নেই অথবা সরিয়ে নেওয়া হয়েছে।',
+    home: 'হোম পেজে যান',
+    apply: 'অনলাইনে ভর্তি শুরু করুন',
+  },
+  errorPage: {
+    title: 'একটি সমস্যা হয়েছে',
+    text: 'অনুগ্রহ করে পৃষ্ঠাটি আবার লোড করুন। সমস্যা থেকে গেলে অফিসে ফোন করুন: ০১৭২৮-১১২-০৩০।',
+    reload: 'আবার লোড করুন',
+  },
+  mobileBar: {
+    label: 'দ্রুত কাজ',
+    call: 'ফোন',
+    apply: 'অনলাইনে আবেদন',
   },
   admissionFlow: {
     steps: ['তথ্য', 'প্রস্তুতি', 'খেলা', 'ফলাফল', 'ফরম', 'সম্পন্ন'],
@@ -659,7 +1032,7 @@ const bn: Content = {
         rendering: 'ছবি তৈরি হচ্ছে…',
         renderError: 'ছবিটি তৈরি করা যায়নি।',
         shareTitle: '{school}-এ {name}',
-        shareText: '{school}-এ {name}-এর শেখার যাত্রা 🌟',
+        shareText: '{school}-এ {name}-এর শেখার যাত্রা',
       },
       admitTitle: 'আমাদের সাথে যোগ দিতে প্রস্তুত?',
       admitText: 'ভর্তির আবেদন করতে ছোট একটি ফরম পূরণ করুন।',
@@ -745,10 +1118,6 @@ const bn: Content = {
     rajbari: 'রাজবাড়ী', rajshahi: 'রাজশাহী', rangamati: 'রাঙ্গামাটি', rangpur: 'রংপুর', satkhira: 'সাতক্ষীরা',
     shariatpur: 'শরীয়তপুর', sherpur: 'শেরপুর', sirajganj: 'সিরাজগঞ্জ', sunamganj: 'সুনামগঞ্জ', sylhet: 'সিলেট',
     tangail: 'টাঙ্গাইল', thakurgaon: 'ঠাকুরগাঁও',
-  },
-  footer: {
-    rights: 'সর্বস্বত্ব সংরক্ষিত।',
-    facebook: 'ফেসবুক',
   },
 }
 
