@@ -39,7 +39,7 @@ export function createCanvas(width: number, height: number) {
 }
 
 function background(ctx: CanvasRenderingContext2D, w: number, h: number) {
-  ctx.fillStyle = C.cream
+  ctx.fillStyle = C.surface
   ctx.fillRect(0, 0, w, h)
   const blob = (x: number, y: number, r: number, color: string, alpha: number) => {
     ctx.globalAlpha = alpha
@@ -49,9 +49,9 @@ function background(ctx: CanvasRenderingContext2D, w: number, h: number) {
     ctx.fill()
     ctx.globalAlpha = 1
   }
-  blob(40, 40, 260, C.sun, 0.35)
-  blob(w - 20, h * 0.45, 240, C.brand, 0.12)
-  blob(w * 0.15, h * 0.8, 180, C.sky, 0.15)
+  blob(40, 40, 260, C.accent, 0.22)
+  blob(w - 20, h * 0.45, 240, C.brand, 0.16)
+  blob(w * 0.15, h * 0.8, 180, C.brand, 0.1)
 }
 
 function header(ctx: CanvasRenderingContext2D, d: RenderData, a: RenderAssets, y: number, logoSize: number, titleSize: number) {
@@ -68,15 +68,15 @@ function header(ctx: CanvasRenderingContext2D, d: RenderData, a: RenderAssets, y
   setFont(ctx, 800, size, d.fonts.display)
   ctx.fillText(d.strings.schoolName, tx, y + logoSize / 2 - size * 0.85)
   setFont(ctx, 600, Math.round(titleSize * 0.55), d.fonts.body)
-  ctx.fillStyle = 'rgba(31,42,68,0.65)'
+  ctx.fillStyle = 'rgba(29,30,38,0.65)'
   ctx.fillText(d.strings.tagline, tx, y + logoSize / 2 + 8, maxW)
 }
 
 function footer(ctx: CanvasRenderingContext2D, d: RenderData, w: number, h: number) {
   const barH = 100
-  ctx.fillStyle = C.ink
+  ctx.fillStyle = C.brand950
   ctx.fillRect(0, h - barH, w, barH)
-  ctx.fillStyle = C.sun
+  ctx.fillStyle = C.accent
   ctx.fillRect(0, h - barH, w, 8)
   const size = fitSize(ctx, d.strings.contactLine, w - 120, 32, 20, 600, d.fonts.body)
   setFont(ctx, 600, size, d.fonts.body)
@@ -89,7 +89,7 @@ function footer(ctx: CanvasRenderingContext2D, d: RenderData, w: number, h: numb
 /** White framed portrait with a soft shadow. */
 function portraitFrame(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, w: number, h: number) {
   ctx.save()
-  ctx.shadowColor = 'rgba(31,42,68,0.18)'
+  ctx.shadowColor = 'rgba(29,30,38,0.18)'
   ctx.shadowBlur = 40
   ctx.shadowOffsetY = 16
   ctx.fillStyle = C.white
@@ -143,7 +143,7 @@ function studentLines(ctx: CanvasRenderingContext2D, d: RenderData, y: number, n
       lineHeight: nameSize * 0.7,
       maxLines: 2,
       align: 'center',
-      color: 'rgba(31,42,68,0.75)',
+      color: 'rgba(29,30,38,0.75)',
     })
   }
   return cy
@@ -162,7 +162,7 @@ function monthCard(
   const m = d.roadmap.months[i]
   const accent = ACCENTS[i % ACCENTS.length]
   ctx.save()
-  ctx.shadowColor = 'rgba(31,42,68,0.08)'
+  ctx.shadowColor = 'rgba(29,30,38,0.08)'
   ctx.shadowBlur = 16
   ctx.shadowOffsetY = 6
   ctx.fillStyle = C.white
@@ -213,7 +213,7 @@ function monthCard(
         maxWidth: w - pad * 2,
         lineHeight: size * 1.3,
         maxLines: 1,
-        color: 'rgba(31,42,68,0.75)',
+        color: 'rgba(29,30,38,0.75)',
       })
     }
     return
@@ -232,7 +232,7 @@ function monthCard(
       maxWidth: w - pad * 2,
       lineHeight: lineH,
       maxLines: 1,
-      color: 'rgba(31,42,68,0.85)',
+      color: 'rgba(29,30,38,0.85)',
     })
     cursor += lineH
   }

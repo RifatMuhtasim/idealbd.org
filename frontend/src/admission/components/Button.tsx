@@ -11,12 +11,11 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const VARIANTS: Record<Variant, string> = {
-  primary:
-    'bg-coral text-white shadow-lg shadow-coral/30 hover:-translate-y-0.5 hover:shadow-xl disabled:bg-coral/60 disabled:shadow-none',
-  success:
-    'bg-leaf text-white shadow-lg shadow-leaf/30 hover:-translate-y-0.5 hover:shadow-xl disabled:bg-leaf/60 disabled:shadow-none',
-  secondary: 'border-2 border-ink/15 bg-white text-ink hover:border-brand hover:text-brand-dark disabled:opacity-60',
-  ghost: 'text-brand-dark hover:bg-brand/10 disabled:opacity-60',
+  primary: 'bg-brand-700 text-white shadow-sm hover:bg-brand-800 disabled:bg-brand-700/60',
+  /** Final confirmation only. */
+  success: 'bg-leaf-700 text-white shadow-sm hover:bg-leaf-700/90 disabled:bg-leaf-700/60',
+  secondary: 'border border-brand-300 bg-white text-brand-800 hover:border-brand-500 hover:bg-brand-50 disabled:opacity-60',
+  ghost: 'text-brand-800 hover:bg-brand-50 disabled:opacity-60',
 }
 
 /** Large, rounded button. Minimum 48px tall for comfortable tapping. */
@@ -36,7 +35,7 @@ export default function Button({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:translate-y-0 ${VARIANTS[variant]} ${block ? 'w-full' : ''} ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed ${VARIANTS[variant]} ${block ? 'w-full' : ''} ${className}`}
       {...rest}
     >
       {loading ? <Spinner /> : icon}

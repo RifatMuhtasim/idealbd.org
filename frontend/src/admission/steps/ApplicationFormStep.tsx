@@ -1,3 +1,4 @@
+import { Backpack, CircleAlert, CircleCheck } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { parseDateOfBirth } from '../../../shared/dates'
 import { DISTRICT_IDS } from '../../../shared/districts'
@@ -56,7 +57,7 @@ function validate(values: ApplicationFormInput): Set<FormField> {
 function ChoiceGroup<T extends string>(props: {
   name: string
   legend: string
-  options: readonly { value: T; label: string; emoji?: string }[]
+  options: readonly { value: T; label: string }[]
   value: string | undefined
   error?: string
   onChange: (v: T) => void
@@ -64,7 +65,7 @@ function ChoiceGroup<T extends string>(props: {
   const { name, legend, options, value, error, onChange } = props
   return (
     <fieldset aria-describedby={error ? `${name}-error` : undefined}>
-      <legend className="mb-1.5 font-bold">{legend}</legend>
+      <legend className="mb-1.5 font-semibold text-ink">{legend}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((o, i) => (
           <label key={o.value} className="cursor-pointer">
@@ -78,19 +79,19 @@ function ChoiceGroup<T extends string>(props: {
               className="peer sr-only"
             />
             <span
-              className={`inline-flex min-h-12 items-center gap-2 rounded-full border-2 px-5 font-bold transition peer-checked:border-brand-dark peer-checked:bg-brand-dark peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-brand/30 ${
-                error ? 'border-coral/60' : 'border-ink/10 bg-white'
+              className={`inline-flex min-h-12 items-center gap-2 rounded-xl border px-5 font-semibold transition peer-checked:border-brand-700 peer-checked:bg-brand-700 peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 ${
+                error ? 'border-danger/60 bg-white' : 'border-brand-300 bg-white'
               }`}
             >
-              {o.emoji && <span aria-hidden>{o.emoji}</span>}
               {o.label}
             </span>
           </label>
         ))}
       </div>
       {error && (
-        <p id={`${name}-error`} role="alert" className="mt-1.5 text-sm font-semibold text-coral">
-          ⚠️ {error}
+        <p id={`${name}-error`} role="alert" className="mt-1.5 flex items-start gap-1.5 text-sm font-semibold text-danger">
+          <CircleAlert aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
+          {error}
         </p>
       )}
     </fieldset>
@@ -221,17 +222,17 @@ export default function ApplicationFormStep() {
       <StepHeader headingRef={headingRef} title={f.title} subtitle={f.subtitle} />
 
       {state.student && (
-        <div className="flex items-center gap-4 rounded-3xl bg-sun/20 p-4">
+        <div className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-brand-200">
           {state.photoUrl ? (
             <img src={state.photoUrl} alt="" className="h-14 w-14 rounded-2xl object-cover" width={56} height={56} />
           ) : (
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white text-2xl" aria-hidden>
-              🎒
+            <span className="grid h-14 w-14 place-items-center rounded-xl bg-brand-50 text-brand-700" aria-hidden>
+              <Backpack className="h-7 w-7" strokeWidth={1.75} />
             </span>
           )}
           <div className="min-w-0">
-            <p className="text-sm font-bold text-ink/60">{f.student}</p>
-            <p className="truncate font-display text-xl font-bold">{state.student.name}</p>
+            <p className="text-sm font-semibold text-ink/70">{f.student}</p>
+            <p className="truncate font-display text-xl font-bold text-ink">{state.student.name}</p>
             <p className="text-sm text-ink/70">
               {classLabel(t, state.student.classId)} · {state.student.phone}
             </p>
@@ -241,13 +242,13 @@ export default function ApplicationFormStep() {
 
       {!online && <Notice tone="info">{t.admissionFlow.common.offline}</Notice>}
 
-      <div className="space-y-5 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-ink/5 sm:p-6">
+      <div className="space-y-5 rounded-2xl bg-white p-5 ring-1 ring-brand-100 sm:p-6">
         <Field
           id="field-dateOfBirth"
           label={fields.dateOfBirth.label}
           hint={
             dobIso
-              ? `✓ ${fill(fields.dateOfBirth.understood, { date: formatDob(dobIso, lang) })}`
+              ? fill(fields.dateOfBirth.understood, { date: formatDob(dobIso, lang) })
               : fields.dateOfBirth.hint
           }
           error={err('dateOfBirth')}
@@ -278,7 +279,7 @@ export default function ApplicationFormStep() {
             set('gender')(v)
             blur('gender')()
           }}
-          options={GENDERS.map((g) => ({ value: g, label: fields.gender[g], emoji: g === 'boy' ? '👦' : '👧' }))}
+          options={GENDERS.map((g) => ({ value: g, label: fields.gender[g], }))}
         />
 
         <Field id="field-fatherName" label={fields.fatherName.label} error={err('fatherName')}>
@@ -395,17 +396,25 @@ export default function ApplicationFormStep() {
           />
         )}
         {needToken && (
-          <p role="alert" className="text-sm font-semibold text-coral">
-            ⚠️ {f.turnstilePending}
+          <p role="alert" className="flex items-start gap-1.5 text-sm font-semibold text-danger">
+            <CircleAlert aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
+            {f.turnstilePending}
           </p>
         )}
       </div>
 
       {error && <Notice>{error}</Notice>}
 
-      <div className="sticky bottom-0 z-10 -mx-4 bg-cream/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:-mx-6 sm:px-6">
-        <Button type="submit" variant="success" block loading={busy} className="min-h-14 text-lg">
-          {busy ? f.submitting : `✅ ${f.submit}`}
+      <div className="sticky bottom-0 z-10 -mx-4 bg-brand-50/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:-mx-6 sm:px-6">
+        <Button
+          type="submit"
+          variant="success"
+          block
+          loading={busy}
+          className="min-h-14 text-lg"
+          icon={<CircleCheck aria-hidden className="h-5 w-5" />}
+        >
+          {busy ? f.submitting : f.submit}
         </Button>
       </div>
     </form>

@@ -4,7 +4,7 @@ import type { ClassId } from '../../../shared/classes'
 import { formatNumber } from '../../format'
 import { useLang } from '../../lang-context'
 import { getClassConfig } from '../config/classes'
-import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { fill } from '../lib/text'
 import { useAdmission } from '../state/admission-context'
 import type { TestAnswer, TestSession } from '../state/types'
@@ -187,7 +187,7 @@ function TestRunner({ test, classId }: { test: TestSession; classId: ClassId }) 
       role="dialog"
       aria-modal="true"
       aria-labelledby="activity-title"
-      className="fixed inset-0 z-[60] flex flex-col bg-gradient-to-b from-sky/25 via-cream to-cream select-none"
+      className="fixed inset-0 z-[60] flex flex-col bg-gradient-to-b from-sky/20 via-surface to-surface select-none"
       style={{ touchAction: 'pan-y', WebkitTapHighlightColor: 'transparent' }}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
@@ -247,7 +247,7 @@ function TestRunner({ test, classId }: { test: TestSession; classId: ClassId }) 
           <button
             type="button"
             onClick={skip}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-sm font-bold text-ink/50 hover:text-brand-dark"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-sm font-bold text-ink/50 hover:text-brand-800"
           >
             <span aria-hidden className="motion-safe:animate-float">
               ⌃

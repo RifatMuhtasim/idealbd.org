@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
-const COLORS = ['#ffc93c', '#ff6b6b', '#4cc9f0', '#52b788', '#7b5cd6']
+const COLORS = ['#e0a93b', '#8a8b9c', '#5e5f70', '#ffc93c', '#4cc9f0', '#52b788']
 
 type Piece = { x: number; y: number; vx: number; vy: number; r: number; vr: number; w: number; h: number; c: string }
 
@@ -64,10 +64,13 @@ export default function Confetti({ durationMs = 2600 }: { durationMs?: number })
   }, [reduced, durationMs])
 
   if (reduced) {
+    // A calm, static sprinkle of shapes instead of motion.
     return (
-      <p aria-hidden className="pointer-events-none text-center text-3xl tracking-[0.5em]">
-        🎊✨🎉
-      </p>
+      <div aria-hidden className="pointer-events-none flex justify-center gap-3">
+        {COLORS.map((c, i) => (
+          <span key={c} className={i % 2 ? 'h-3 w-3 rotate-45' : 'h-2.5 w-4 rounded-full'} style={{ backgroundColor: c }} />
+        ))}
+      </div>
     )
   }
   return createPortal(

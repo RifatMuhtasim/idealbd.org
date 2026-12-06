@@ -1,3 +1,4 @@
+import { ArrowRight, School, Trophy } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { firstNameOf } from '../../../shared/roadmapTemplate'
 import { useLang } from '../../lang-context'
@@ -56,16 +57,16 @@ function KidCelebration({ onContinue }: { onContinue: () => void }) {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
       <Confetti />
-      <span className="text-8xl motion-safe:animate-float" aria-hidden>
-        🏆
+      <span
+        className="grid h-28 w-28 place-items-center rounded-full bg-accent-50 text-accent-800 ring-8 ring-accent/30 motion-safe:animate-float"
+        aria-hidden
+      >
+        <Trophy className="h-14 w-14" strokeWidth={1.5} />
       </span>
-      <h1 ref={headingRef} tabIndex={-1} className="mt-6 font-display text-4xl font-extrabold outline-none">
-        {r.kidTitle} 🎉
+      <h1 ref={headingRef} tabIndex={-1} className="mt-6 font-display text-4xl font-extrabold text-ink outline-none">
+        {r.kidTitle}
       </h1>
-      <p className="mt-3 text-xl font-semibold text-ink/70">
-        <span aria-hidden>📱➡️👩 </span>
-        {r.kidText}
-      </p>
+      <p className="mt-3 text-xl font-semibold text-ink/70">{r.kidText}</p>
       <Button onClick={onContinue} className="mt-10 min-h-14 w-full max-w-sm text-lg">
         {r.parentButton}
       </Button>
@@ -88,16 +89,22 @@ function ParentResults() {
       <RoadmapCard />
       <ShareImages title={r.images.title} />
 
-      <section className="rounded-3xl bg-gradient-to-br from-coral to-brand p-1 shadow-xl">
-        <div className="rounded-[1.4rem] bg-white p-6 text-center">
-          <p className="font-display text-2xl font-bold">🏫 {r.admitTitle}</p>
-          <p className="mt-1 text-ink/70">{r.admitText}</p>
-        </div>
+      <section className="flex flex-col items-center gap-3 rounded-2xl bg-white p-6 text-center ring-1 ring-brand-200">
+        <span aria-hidden className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-700">
+          <School className="h-6 w-6" />
+        </span>
+        <p className="font-display text-2xl font-bold text-ink">{r.admitTitle}</p>
+        <p className="text-ink/70">{r.admitText}</p>
       </section>
 
-      <div className="sticky bottom-0 z-10 -mx-4 bg-cream/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:-mx-6 sm:px-6">
-        <Button block onClick={() => dispatch({ type: 'step/set', step: 'form' })} className="min-h-14 text-lg">
-          {r.admitNow} →
+      <div className="sticky bottom-0 z-10 -mx-4 bg-brand-50/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:-mx-6 sm:px-6">
+        <Button
+          block
+          onClick={() => dispatch({ type: 'step/set', step: 'form' })}
+          className="min-h-14 text-lg"
+          icon={<ArrowRight aria-hidden className="order-last h-5 w-5" />}
+        >
+          {r.admitNow}
         </Button>
       </div>
     </div>
