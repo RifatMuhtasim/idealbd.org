@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
+import { CLASS_IDS } from '../shared/classes'
 import ErrorBoundary from './components/ErrorBoundary'
 import Footer from './components/Footer'
 import MobileActionBar from './components/MobileActionBar'
@@ -7,6 +8,10 @@ import Navbar from './components/Navbar'
 import ScrollManager from './components/ScrollManager'
 import SeoManager from './components/SeoManager'
 import { useLang } from './lang-context'
+import AboutPage from './pages/AboutPage'
+import ClassesPage from './pages/ClassesPage'
+import ClassPage from './pages/ClassPage'
+import ContactPage from './pages/ContactPage'
 import HomePage from './pages/HomePage'
 import NotFound from './pages/NotFound'
 
@@ -27,6 +32,8 @@ function SkipLink() {
 
 function Layout() {
   const { pathname } = useLocation()
+  // Class pages get the phone action bar too, with their class pre-selected.
+  const classId = CLASS_IDS.find((id) => pathname === `/classes/${id}`)
   return (
     <>
       <SeoManager />
@@ -38,6 +45,10 @@ function Layout() {
         <main id="main" tabIndex={-1} className="outline-none">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/classes" element={<ClassesPage />} />
+            <Route path="/classes/:classId" element={<ClassPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route
               path="/admission"
               element={
@@ -52,6 +63,7 @@ function Layout() {
       </ErrorBoundary>
       <Footer />
       {pathname === '/' && <MobileActionBar />}
+      {classId && <MobileActionBar applyTo={`/admission?class=${classId}`} />}
     </>
   )
 }

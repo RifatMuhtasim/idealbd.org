@@ -6,7 +6,7 @@ import Facilities from '../components/Facilities'
 import FAQ from '../components/FAQ'
 import Gallery from '../components/Gallery'
 import Hero from '../components/Hero'
-import Programs from '../components/Programs'
+import Classes from '../components/Classes'
 import Testimonials from '../components/Testimonials'
 import Reveal from '../components/ui/Reveal'
 import WhyUs from '../components/WhyUs'
@@ -22,10 +22,10 @@ export default function HomePage() {
     <>
       <Hero />
       <Reveal>
-        <About />
+        <About readMore />
       </Reveal>
       <Reveal>
-        <Programs />
+        <Classes />
       </Reveal>
       <Reveal>
         <WhyUs />

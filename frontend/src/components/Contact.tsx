@@ -18,7 +18,7 @@ type Row = {
 }
 
 /** No form: parents reach the school directly by phone, WhatsApp or Facebook. */
-export default function Contact() {
+export default function Contact({ showHeading = true }: { showHeading?: boolean }) {
   const { t } = useLang()
   const c = t.contact
   const [showMap, setShowMap] = useState(false)
@@ -33,8 +33,9 @@ export default function Contact() {
   ]
 
   return (
-    <Section id="contact" tone="white" labelledBy="contact-title">
-      <SectionHeading id="contact-title" eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
+    <Section id="contact" tone="white" labelledBy={showHeading ? 'contact-title' : undefined}>
+      {/* The /contact page has its own h1, so it hides this heading. */}
+      {showHeading && <SectionHeading id="contact-title" eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />}
 
       <div className="grid gap-8 lg:grid-cols-2">
         <div>

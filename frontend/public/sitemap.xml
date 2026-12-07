@@ -13,6 +13,126 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/" />
   </url>
   <url>
+    <loc>https://www.idealbd.org/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/about" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/about?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/about" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/about?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/about" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/about?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/about" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/play</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/play" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/play?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/play" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/play?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/play" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/play?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/play" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/nursery</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/nursery" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/nursery?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/nursery" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/nursery?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/nursery" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/nursery?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/nursery" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/class1</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/class1" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/class1?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/class1" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/class1?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/class1" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/class1?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/class1" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/class2</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/class2" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/class2?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/class2" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/class2?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/class2" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/class2?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/class2" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/class3</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/class3" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/class3?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/class3" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/class3?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/class3" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/class3?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/class3" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/class4</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/class4" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/class4?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/class4" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/class4?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/class4" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/class4?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/class4" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/class5</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/class5" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/class5?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/class5" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/classes/class5?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/classes/class5" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/classes/class5?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/classes/class5" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/contact" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/contact?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/contact" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/contact?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/contact" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/contact?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/contact" />
+  </url>
+  <url>
     <loc>https://www.idealbd.org/admission</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/admission" />
     <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/admission?lang=bn" />
