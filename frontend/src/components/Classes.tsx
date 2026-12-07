@@ -7,14 +7,20 @@ import IconBadge from './ui/IconBadge'
 import Section from './ui/Section'
 import SectionHeading from './ui/SectionHeading'
 
-export default function Programs() {
+type Props = {
+  /** The /classes page has its own h1, so it hides the section heading. */
+  showHeading?: boolean
+}
+
+/** The seven classes, grouped by stage. Each card opens that class's page at /classes/:id. */
+export default function Classes({ showHeading = true }: Props) {
   const { t } = useLang()
-  const p = t.programs
+  const p = t.classes
   const coaching = p.coaching
 
   return (
-    <Section id="programs" tone="tint" labelledBy="programs-title">
-      <SectionHeading id="programs-title" eyebrow={p.eyebrow} title={p.title} subtitle={p.subtitle} />
+    <Section id="classes" tone="tint" labelledBy={showHeading ? 'classes-title' : undefined}>
+      {showHeading && <SectionHeading id="classes-title" eyebrow={p.eyebrow} title={p.title} subtitle={p.subtitle} />}
 
       <div className="space-y-16">
         {p.groups.map((g) => (
@@ -31,17 +37,30 @@ export default function Programs() {
               {g.classes.map((id) => {
                 const c = p.classes[id]
                 const cfg = getClassConfig(id)
+                const label = t.admissionFlow.classes[id].label
                 return (
-                  <Card as="li" key={id} className="flex flex-col">
+                  <Card
+                    as="li"
+                    key={id}
+                    className="group relative flex flex-col transition-shadow focus-within:ring-2 focus-within:ring-brand-500 hover:shadow-md hover:ring-brand-300"
+                  >
                     <div className="flex items-center gap-4">
                       <IconBadge icon={cfg.icon} className={`${cfg.tint} text-brand-800`} />
                       <div>
-                        <h4 className="font-display text-xl font-bold text-ink">{t.admissionFlow.classes[id].label}</h4>
+                        <h4 className="font-display text-xl font-bold text-ink">
+                          {/* The overlay makes the whole card open the class page. */}
+                          <Link
+                            to={`/classes/${id}`}
+                            className="outline-none after:absolute after:inset-0 after:rounded-2xl group-hover:text-brand-800"
+                          >
+                            {label}
+                          </Link>
+                        </h4>
                         <p className="text-sm text-ink/70">{c.age}</p>
                       </div>
                     </div>
                     <p className="mt-4 font-medium text-ink/85">{c.description}</p>
-                    <ul className="mt-3 space-y-2 text-[0.95rem] text-ink/70">
+                    <ul className="mt-3 mb-5 space-y-2 text-[0.95rem] text-ink/70">
                       {c.bullets.map((b) => (
                         <li key={b} className="flex gap-2.5">
                           <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-brand-700" />
@@ -49,14 +68,19 @@ export default function Programs() {
                         </li>
                       ))}
                     </ul>
-                    <Link
-                      to={`/admission?class=${id}`}
-                      className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-5 font-semibold text-brand-700 hover:text-brand-900 hover:underline focus-visible:outline-3 focus-visible:outline-brand-500"
-                    >
-                      {p.apply}
-                      <span className="sr-only">: {t.admissionFlow.classes[id].label}</span>
-                      <ArrowRight aria-hidden className="h-4 w-4" />
-                    </Link>
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 border-t border-brand-100 pt-3">
+                      <span aria-hidden className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-700 group-hover:underline">
+                        {p.viewDetails}
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                      <Link
+                        to={`/admission?class=${id}`}
+                        className="relative z-10 inline-flex min-h-11 items-center text-sm font-semibold text-ink/70 hover:text-brand-900 hover:underline focus-visible:outline-3 focus-visible:outline-brand-500"
+                      >
+                        {p.apply}
+                        <span className="sr-only">: {label}</span>
+                      </Link>
+                    </div>
                   </Card>
                 )
               })}

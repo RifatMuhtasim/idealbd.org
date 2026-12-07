@@ -69,7 +69,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5">
             {CLASS_IDS.map((id) => (
               <li key={id}>
-                <Link to={`/admission?class=${id}`} className={link}>
+                <Link to={`/classes/${id}`} className={link}>
                   {t.admissionFlow.classes[id].label}
                 </Link>
               </li>

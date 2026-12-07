@@ -31,10 +31,13 @@ export default function Navbar() {
   // Sections with no content are hidden on the page, so their links are hidden too.
   const links = t.nav.links.filter((l) => l.id !== 'facilities' || t.facilities.items.length > 0)
   const isHome = pathname === '/'
-  const active = useActiveSection(
-    links.map((l) => l.id),
+  // On the home page, highlight the section in view; on other pages, the link for that page.
+  const sectionInView = useActiveSection(
+    links.filter((l) => l.href.startsWith('/#')).map((l) => l.id),
     isHome,
   )
+  const pageLink = links.find((l) => l.href !== '/' && !l.href.includes('#') && pathname.startsWith(l.href))
+  const active = isHome ? (sectionInView ?? 'home') : (pageLink?.id ?? null)
 
   // While open: lock page scroll, close on Esc, keep Tab inside the header.
   useEffect(() => {
@@ -89,7 +92,7 @@ export default function Navbar() {
       <Container className="flex h-16 items-center justify-between gap-3 md:h-[4.5rem]">
         {/* No aria-label: the link's name is its visible text, so speech-input users can say what they see. */}
         <Link
-          to="/#home"
+          to="/"
           className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-3 focus-visible:outline-brand-500"
         >
           <img

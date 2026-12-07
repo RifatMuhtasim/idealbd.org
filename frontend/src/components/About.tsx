@@ -1,11 +1,13 @@
-import { Award, Eye, Quote, Target } from 'lucide-react'
+import { ArrowRight, Award, Eye, Quote, Target } from 'lucide-react'
+import { Link } from 'react-router'
 import { useLang } from '../lang-context'
 import Card from './ui/Card'
 import IconBadge from './ui/IconBadge'
 import Section from './ui/Section'
 import SectionHeading from './ui/SectionHeading'
 
-export default function About() {
+/** `readMore` adds a link to the full About page (used on the home page). */
+export default function About({ readMore = false }: { readMore?: boolean }) {
   const { t } = useLang()
   const a = t.about
   const p = a.principal
@@ -24,6 +26,17 @@ export default function About() {
             <Award aria-hidden className="h-4 w-4" />
             {a.registration}
           </p>
+          {readMore && (
+            <p className="mt-6">
+              <Link
+                to="/about"
+                className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-900 hover:underline focus-visible:outline-3 focus-visible:outline-brand-500"
+              >
+                {t.pages.readMore}
+                <ArrowRight aria-hidden className="h-4 w-4" />
+              </Link>
+            </p>
+          )}
         </div>
 
         <div className="grid content-start gap-5">

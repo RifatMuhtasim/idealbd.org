@@ -5,8 +5,11 @@ import { useLang } from '../lang-context'
 import { ButtonLink } from './ui/Button'
 import { cx } from './ui/cx'
 
-/** Sticky Call · Apply bar on phones (home page only). Steps aside while the Admission section is on screen. */
-export default function MobileActionBar() {
+/**
+ * Sticky Call · Apply bar on phones (home page and class pages). Steps aside while the Admission
+ * section is on screen. `applyTo` lets a class page open the form with its class already chosen.
+ */
+export default function MobileActionBar({ applyTo = '/admission' }: { applyTo?: string }) {
   const { t } = useLang()
   const hidden = useInViewById('admission')
 
@@ -28,7 +31,7 @@ export default function MobileActionBar() {
           <ButtonLink to={SCHOOL.phoneHref} variant="secondary" size="sm" icon={<Phone aria-hidden className="h-5 w-5" />}>
             {t.mobileBar.call}
           </ButtonLink>
-          <ButtonLink to="/admission" size="sm" wrap icon={<ArrowRight aria-hidden className="order-last h-5 w-5 shrink-0" />}>
+          <ButtonLink to={applyTo} size="sm" wrap icon={<ArrowRight aria-hidden className="order-last h-5 w-5 shrink-0" />}>
             {t.mobileBar.apply}
           </ButtonLink>
         </div>

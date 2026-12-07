@@ -14,6 +14,7 @@ export type { Lang }
 /** School details and links that are the same in both languages. */
 export const SCHOOL = {
   established: 1997,
+  registrationNo: 450,
   url: 'https://www.idealbd.org',
   phoneE164: '+8801728112030',
   phoneHref: 'tel:+8801728112030',
@@ -55,7 +56,16 @@ export type Facility = Feature & { photo: Photo | null }
 export type RoutineItem = { time: string; title: string; text: string }
 export type Testimonial = { quote: string; name: string; relation: string }
 export type FaqItem = { q: string; a: string }
-export type ProgramClass = { age: string; description: string; bullets: string[] }
+/** Picks the icon shown next to a subject; mapped to Lucide icons in src/pages/ClassPage.tsx. */
+export type SubjectIcon = 'bangla' | 'english' | 'math' | 'science' | 'world' | 'values' | 'art' | 'play' | 'rhymes' | 'general'
+export type Subject = { icon: SubjectIcon; name: string; text: string }
+export type ClassInfo = {
+  age: string
+  description: string
+  overview: string
+  bullets: string[]
+  subjects: Subject[]
+}
 export type Stat = { value: string; label: string }
 
 type ClassLabels = Record<ClassId, { label: string; age: string }>
@@ -69,6 +79,18 @@ const en = {
       'Ideal Kindergarten School, Tajpur Bazar, Osmaninagar, Sylhet. Since 1997, teaching children from Play to Class 5. Apply online or call 01728-112-030.',
     admissionTitle: 'Online admission | Ideal Kindergarten School',
     notFoundTitle: 'Page not found | Ideal Kindergarten School',
+    aboutTitle: 'About us | Ideal Kindergarten School',
+    contactTitle: 'Contact us | Ideal Kindergarten School',
+    classesTitle: 'Classes, Play to Class 5 | Ideal Kindergarten School',
+    classTitle: '{class} | Ideal Kindergarten School',
+    aboutDescription:
+      'About Ideal Kindergarten School in Tajpur Bazar, Osmaninagar, Sylhet: our story since 1997, our mission and vision, and why families choose us.',
+    contactDescription:
+      'Contact Ideal Kindergarten School, Ratan Mansion, Tajpur Bazar, Osmaninagar, Sylhet. Call or WhatsApp 01728-112-030, message us on Facebook, or find us on the map.',
+    classesDescription:
+      'Seven classes from Play to Class 5 at Ideal Kindergarten School, Osmaninagar, Sylhet. See what children learn in each class and apply online.',
+    classDescription:
+      '{class} ({age}) at Ideal Kindergarten School, Osmaninagar, Sylhet. {description} See the subjects, how we teach and how to apply.',
   },
   school: {
     name: 'Ideal Kindergarten School',
@@ -95,12 +117,12 @@ const en = {
   nav: {
     label: 'Main',
     links: [
-      { id: 'home', label: 'Home', href: '/#home' },
-      { id: 'about', label: 'About', href: '/#about' },
-      { id: 'programs', label: 'Programs', href: '/#programs' },
+      { id: 'home', label: 'Home', href: '/' },
+      { id: 'about', label: 'About us', href: '/about' },
+      { id: 'classes', label: 'Classes', href: '/classes' },
       { id: 'facilities', label: 'Facilities', href: '/#facilities' },
       { id: 'admission', label: 'Admission', href: '/#admission' },
-      { id: 'contact', label: 'Contact', href: '/#contact' },
+      { id: 'contact', label: 'Contact', href: '/contact' },
     ],
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -162,11 +184,12 @@ const en = {
     visionTitle: 'Our vision',
     vision: 'Children who leave us ready for the next stage of school, and ready for life, with a lasting love of learning.',
   },
-  programs: {
+  classes: {
     eyebrow: 'Classes',
     title: 'From Play to Class 5',
     subtitle: 'Seven classes in two stages, each planned around what children need at that age.',
     apply: 'Apply for this class',
+    viewDetails: 'View class details',
     groups: [
       {
         id: 'early',
@@ -174,6 +197,15 @@ const en = {
         range: 'Play – Nursery',
         text: 'Learning through play, routine and friendship, with a gentle start to letters and numbers.',
         classes: ['play', 'nursery'] as ClassId[],
+        // TODO(school): confirm how the early years are taught and assessed.
+        approach: [
+          'Short, playful activities that change often, to suit young attention spans',
+          'Rhymes, songs, stories and picture cards every day',
+          'Lots of drawing, colouring, cutting and building to train little hands',
+          'A calm, predictable routine so children feel safe and settle quickly',
+        ],
+        assessment: 'Teachers watch each child’s progress day by day and share it with parents. There are no formal exams at this stage.',
+        assessmentShort: 'Daily observation, no exams',
       },
       {
         id: 'primary',
@@ -181,51 +213,181 @@ const en = {
         range: 'Class 1 – Class 5',
         text: 'Steady progress in Bangla, English, mathematics and the world around us, step by step to secondary school.',
         classes: ['class1', 'class2', 'class3', 'class4', 'class5'] as ClassId[],
+        // TODO(school): confirm how the primary classes are taught and assessed.
+        approach: [
+          'Clear lessons with plenty of practice in class',
+          'Regular reading aloud and handwriting practice',
+          'Homework that matches what was taught that day',
+          'Extra help for children who need more time with a topic',
+        ],
+        assessment: 'Class tests during the term and term examinations, with a progress report for parents after each term.',
+        assessmentShort: 'Class tests and term exams',
       },
     ],
-    // TODO(school): confirm these descriptions match what is taught in each class.
+    // TODO(school): confirm the descriptions, overviews and subjects taught in each class.
     classes: {
       play: {
         age: 'Ages 3 – 4',
         description: 'A gentle first step into school life.',
+        overview:
+          'Play is many children’s first time at school. The focus is on feeling happy and safe away from home, following a simple routine, making friends and enjoying rhymes, stories, colours and shapes.',
         bullets: ['Daily routines and making friends', 'Rhymes, stories and songs', 'Colours, shapes and early drawing'],
+        subjects: [
+          { icon: 'bangla', name: 'Bangla', text: 'Rhymes, stories and first recognition of letters.' },
+          { icon: 'english', name: 'English', text: 'Rhymes, songs and the sounds of the alphabet.' },
+          { icon: 'math', name: 'Numbers', text: 'Counting objects and recognising numbers 1 to 10.' },
+          { icon: 'art', name: 'Drawing and colouring', text: 'Holding a crayon, colouring shapes and free drawing.' },
+          { icon: 'play', name: 'Play and movement', text: 'Games, action songs and play that build confidence.' },
+        ],
       },
       nursery: {
         age: 'Ages 4 – 5',
         description: 'Getting ready to read, write and count.',
+        overview:
+          'In Nursery children move from recognising letters and numbers to writing them. They learn to sit for short lessons, listen to instructions and work on their own for a little while.',
         bullets: ['Letters and sounds in Bangla and English', 'Counting and early number sense', 'Hands-on activities and crafts'],
+        subjects: [
+          { icon: 'bangla', name: 'Bangla', text: 'The full Bangla alphabet, writing letters and reading small words.' },
+          { icon: 'english', name: 'English', text: 'A to Z, letter sounds and simple words.' },
+          { icon: 'math', name: 'Mathematics', text: 'Counting and writing numbers, more and less, simple shapes.' },
+          { icon: 'art', name: 'Drawing and crafts', text: 'Colouring, cutting, pasting and making things by hand.' },
+          { icon: 'rhymes', name: 'Rhymes and general knowledge', text: 'Rhymes in both languages, and learning about family, animals and nature.' },
+        ],
       },
       class1: {
         age: 'Around age 6',
         description: 'The start of primary school.',
+        overview:
+          'Class 1 is the start of primary school. Children begin to read and write simple sentences, add and take away, and build good habits for classwork and homework.',
         bullets: ['Reading and writing simple sentences', 'Adding and taking away', 'Family, home and nature'],
+        subjects: [
+          { icon: 'bangla', name: 'Bangla', text: 'Reading and writing words and short sentences.' },
+          { icon: 'english', name: 'English', text: 'Reading simple words and sentences, and neat handwriting.' },
+          { icon: 'math', name: 'Mathematics', text: 'Numbers to 100, adding and taking away.' },
+          { icon: 'general', name: 'General knowledge', text: 'Family, home, our neighbourhood and nature.' },
+          { icon: 'values', name: 'Religion and moral education', text: 'Good manners, kindness and first lessons in faith.' },
+          { icon: 'art', name: 'Drawing', text: 'Drawing and colouring to build fine motor skills.' },
+        ],
       },
       class2: {
         age: 'Around age 7',
         description: 'Building confident readers.',
+        overview:
+          'In Class 2 children read short stories and understand them, write a few sentences on their own, and become more confident with numbers and measuring.',
         bullets: ['Reading short stories with understanding', 'Number skills and simple measurement', 'Neat handwriting and spelling'],
+        subjects: [
+          { icon: 'bangla', name: 'Bangla', text: 'Reading stories and poems, spelling and short writing.' },
+          { icon: 'english', name: 'English', text: 'Reading short passages, simple grammar and spelling.' },
+          { icon: 'math', name: 'Mathematics', text: 'Adding and taking away bigger numbers, time, money and measuring.' },
+          { icon: 'general', name: 'General knowledge', text: 'Our country, seasons, plants and animals.' },
+          { icon: 'values', name: 'Religion and moral education', text: 'Good behaviour, honesty and lessons in faith.' },
+          { icon: 'art', name: 'Drawing', text: 'Drawing, colouring and handwriting practice.' },
+        ],
       },
       class3: {
         age: 'Around age 8',
         description: 'Broader subjects, deeper understanding.',
+        overview:
+          'Class 3 brings new subjects, science and Bangladesh and global studies, alongside Bangla, English and mathematics. Children start to explain their answers and solve problems on their own.',
         bullets: ['Comprehension and writing in both languages', 'Multiplication, division and problem solving', 'Science and the world around us'],
+        subjects: [
+          { icon: 'bangla', name: 'Bangla', text: 'Comprehension, grammar and paragraph writing.' },
+          { icon: 'english', name: 'English', text: 'Reading comprehension, grammar and short compositions.' },
+          { icon: 'math', name: 'Mathematics', text: 'Multiplication, division and word problems.' },
+          { icon: 'science', name: 'Science', text: 'Living things, our body, water, air and the environment.' },
+          { icon: 'world', name: 'Bangladesh and global studies', text: 'Our family, community and country.' },
+          { icon: 'values', name: 'Religion and moral education', text: 'Values, good conduct and lessons in faith.' },
+        ],
       },
       class4: {
         age: 'Around age 9',
         description: 'Growing independence in learning.',
+        overview:
+          'In Class 4 children read longer texts, write compositions and letters, and work with fractions and word problems. They learn to study more independently and to prepare for tests.',
         bullets: ['Longer reading and composition', 'Fractions and word problems', 'Bangladesh and global studies'],
+        subjects: [
+          { icon: 'bangla', name: 'Bangla', text: 'Longer reading, grammar, compositions and letters.' },
+          { icon: 'english', name: 'English', text: 'Comprehension, grammar, paragraphs and letters.' },
+          { icon: 'math', name: 'Mathematics', text: 'Fractions, factors, measurement and word problems.' },
+          { icon: 'science', name: 'Science', text: 'Plants, animals, matter, energy and good health.' },
+          { icon: 'world', name: 'Bangladesh and global studies', text: 'History, geography and people of Bangladesh and the world.' },
+          { icon: 'values', name: 'Religion and moral education', text: 'Values, good conduct and lessons in faith.' },
+        ],
       },
       class5: {
         age: 'Around age 10',
         description: 'Ready for the next stage.',
+        overview:
+          'Class 5 is the last year of primary school. Children consolidate everything they have learned, practise and revise carefully, and get ready to move confidently to secondary school.',
         bullets: ['Confident reading and writing', 'Mathematics practice and revision', 'Preparation for secondary school'],
+        subjects: [
+          { icon: 'bangla', name: 'Bangla', text: 'Literature, grammar and creative writing.' },
+          { icon: 'english', name: 'English', text: 'Comprehension, grammar and free writing.' },
+          { icon: 'math', name: 'Mathematics', text: 'Fractions, decimals, percentages, averages and revision.' },
+          { icon: 'science', name: 'Science', text: 'Our body, environment, energy and simple experiments.' },
+          { icon: 'world', name: 'Bangladesh and global studies', text: 'Our history, government, culture and the wider world.' },
+          { icon: 'values', name: 'Religion and moral education', text: 'Values, good conduct and lessons in faith.' },
+        ],
       },
-    } satisfies Record<ClassId, ProgramClass> as Record<ClassId, ProgramClass>,
+    } satisfies Record<ClassId, ClassInfo> as Record<ClassId, ClassInfo>,
     coaching: {
       // TODO(school): details of the coaching / after-school support. Hidden while `title` is empty.
       title: '',
       text: '',
       bullets: [] as string[],
+    },
+  },
+  classPage: {
+    breadcrumb: 'Breadcrumb',
+    home: 'Home',
+    stage: 'Stage',
+    learnTitle: 'What your child will learn',
+    subjectsTitle: 'Subjects',
+    approachTitle: 'How we teach',
+    assessmentTitle: 'How progress is checked',
+    admissionTitle: 'Admission to {class}',
+    admissionText:
+      'Children joining {class} are usually {age}. Apply online in about ten minutes. It includes a short, friendly activity for your child, with no wrong answers.',
+    prev: 'Previous class',
+    next: 'Next class',
+    allClasses: 'All classes',
+    glanceTitle: 'At a glance',
+    ageLabel: 'Age',
+    subjectsLabel: 'Subjects',
+    subjectsCount: '{n} subjects',
+    assessmentLabel: 'Assessment',
+    admissionLabel: 'Admission',
+    learnSubtitle: 'The main goals for the year.',
+    subjectsSubtitle: 'What children study this year.',
+  },
+  pages: {
+    readMore: 'More about the school',
+    facts: {
+      label: 'The school in numbers',
+      founded: 'Founded in Osmaninagar',
+      years: 'Years of teaching',
+      classes: 'Classes, Play to Class 5',
+      registration: 'Registration number',
+    },
+    about: {
+      eyebrow: 'About us',
+      title: 'About Ideal Kindergarten School',
+      subtitle: 'A caring, disciplined start to school life in Osmaninagar, Sylhet, since 1997.',
+    },
+    contact: {
+      eyebrow: 'Contact us',
+      title: 'We’d love to hear from you',
+      subtitle: 'Call, message or visit us at Tajpur Bazar. The office is happy to help with admission and any other question.',
+    },
+    classes: {
+      eyebrow: 'Our classes',
+      title: 'Classes from Play to Class 5',
+      subtitle: 'Choose a class to see what children learn, the subjects taught and how to apply.',
+    },
+    cta: {
+      title: 'Ready to join Ideal Kindergarten?',
+      text: 'Apply online in about ten minutes, or call the office to talk to us first.',
+      contact: 'Contact us',
     },
   },
   whyUs: {
@@ -607,6 +769,18 @@ const bn: Content = {
       'আইডিয়াল কিন্ডারগার্টেন স্কুল, তাজপুর বাজার, ওসমানীনগর, সিলেট। ১৯৯৭ সাল থেকে প্লে থেকে পঞ্চম শ্রেণি পর্যন্ত পাঠদান। অনলাইনে আবেদন করুন অথবা ফোন করুন ০১৭২৮-১১২-০৩০।',
     admissionTitle: 'অনলাইন ভর্তি | আইডিয়াল কিন্ডারগার্টেন স্কুল',
     notFoundTitle: 'পৃষ্ঠাটি পাওয়া যায়নি | আইডিয়াল কিন্ডারগার্টেন স্কুল',
+    aboutTitle: 'আমাদের কথা | আইডিয়াল কিন্ডারগার্টেন স্কুল',
+    contactTitle: 'যোগাযোগ | আইডিয়াল কিন্ডারগার্টেন স্কুল',
+    classesTitle: 'শ্রেণিসমূহ, প্লে থেকে পঞ্চম | আইডিয়াল কিন্ডারগার্টেন স্কুল',
+    classTitle: '{class} | আইডিয়াল কিন্ডারগার্টেন স্কুল',
+    aboutDescription:
+      'তাজপুর বাজার, ওসমানীনগর, সিলেটের আইডিয়াল কিন্ডারগার্টেন স্কুল সম্পর্কে: ১৯৯৭ সাল থেকে আমাদের পথচলা, লক্ষ্য ও স্বপ্ন, এবং কেন পরিবারগুলো আমাদের বেছে নেয়।',
+    contactDescription:
+      'আইডিয়াল কিন্ডারগার্টেন স্কুল, রতন ম্যানশন, তাজপুর বাজার, ওসমানীনগর, সিলেট। ফোন বা হোয়াটসঅ্যাপ করুন ০১৭২৮-১১২-০৩০ নম্বরে, ফেসবুকে মেসেজ দিন অথবা মানচিত্রে আমাদের খুঁজে নিন।',
+    classesDescription:
+      'আইডিয়াল কিন্ডারগার্টেন স্কুল, ওসমানীনগর, সিলেটে প্লে থেকে পঞ্চম পর্যন্ত সাতটি শ্রেণি। প্রতিটি শ্রেণিতে শিশুরা কী শেখে দেখুন এবং অনলাইনে আবেদন করুন।',
+    classDescription:
+      'আইডিয়াল কিন্ডারগার্টেন স্কুল, ওসমানীনগর, সিলেটে {class} ({age})। {description} বিষয়সমূহ, পাঠদান পদ্ধতি ও আবেদনের নিয়ম দেখুন।',
   },
   school: {
     name: 'আইডিয়াল কিন্ডারগার্টেন স্কুল',
@@ -632,12 +806,12 @@ const bn: Content = {
   nav: {
     label: 'প্রধান',
     links: [
-      { id: 'home', label: 'হোম', href: '/#home' },
-      { id: 'about', label: 'আমাদের কথা', href: '/#about' },
-      { id: 'programs', label: 'শ্রেণিসমূহ', href: '/#programs' },
+      { id: 'home', label: 'হোম', href: '/' },
+      { id: 'about', label: 'আমাদের কথা', href: '/about' },
+      { id: 'classes', label: 'শ্রেণিসমূহ', href: '/classes' },
       { id: 'facilities', label: 'সুযোগ-সুবিধা', href: '/#facilities' },
       { id: 'admission', label: 'ভর্তি', href: '/#admission' },
-      { id: 'contact', label: 'যোগাযোগ', href: '/#contact' },
+      { id: 'contact', label: 'যোগাযোগ', href: '/contact' },
     ],
     openMenu: 'মেনু খুলুন',
     closeMenu: 'মেনু বন্ধ করুন',
@@ -695,11 +869,12 @@ const bn: Content = {
     visionTitle: 'আমাদের স্বপ্ন',
     vision: 'আমাদের শিক্ষার্থীরা পরের ধাপের পড়াশোনা ও জীবনের জন্য প্রস্তুত হয়ে, শেখার প্রতি স্থায়ী ভালোবাসা নিয়ে এগিয়ে যাবে।',
   },
-  programs: {
+  classes: {
     eyebrow: 'শ্রেণিসমূহ',
     title: 'প্লে থেকে পঞ্চম শ্রেণি',
     subtitle: 'দুটি স্তরে সাতটি শ্রেণি, প্রতিটি সাজানো হয়েছে সেই বয়সের শিশুর প্রয়োজন অনুযায়ী।',
     apply: 'এই শ্রেণিতে আবেদন করুন',
+    viewDetails: 'শ্রেণির বিস্তারিত দেখুন',
     groups: [
       {
         id: 'early',
@@ -707,6 +882,14 @@ const bn: Content = {
         range: 'প্লে – নার্সারি',
         text: 'খেলা, নিয়মিত রুটিন ও বন্ধুত্বের মাধ্যমে শেখা, সাথে বর্ণ ও সংখ্যার সাথে কোমল পরিচয়।',
         classes: ['play', 'nursery'],
+        approach: [
+          'ছোট ছোট আনন্দময় কাজ, যা ঘন ঘন বদলায়, ছোটদের মনোযোগের উপযোগী করে',
+          'প্রতিদিন ছড়া, গান, গল্প ও ছবির কার্ড',
+          'ছোট হাতের দক্ষতা বাড়াতে প্রচুর আঁকা, রং করা, কাটা ও গড়া',
+          'শান্ত ও নিয়মিত রুটিন, যাতে শিশুরা নিরাপদ বোধ করে ও দ্রুত মানিয়ে নেয়',
+        ],
+        assessment: 'শিক্ষকেরা প্রতিদিন প্রতিটি শিশুর অগ্রগতি লক্ষ করেন এবং অভিভাবকদের জানান। এই স্তরে কোনো আনুষ্ঠানিক পরীক্ষা নেই।',
+        assessmentShort: 'প্রতিদিনের পর্যবেক্ষণ, পরীক্ষা নেই',
       },
       {
         id: 'primary',
@@ -714,49 +897,178 @@ const bn: Content = {
         range: 'প্রথম – পঞ্চম শ্রেণি',
         text: 'বাংলা, ইংরেজি, গণিত ও চারপাশের জগৎ সম্পর্কে ধাপে ধাপে অগ্রগতি, মাধ্যমিকের প্রস্তুতি পর্যন্ত।',
         classes: ['class1', 'class2', 'class3', 'class4', 'class5'],
+        approach: [
+          'পরিষ্কার পাঠদান ও ক্লাসেই প্রচুর অনুশীলন',
+          'নিয়মিত জোরে পড়া ও হাতের লেখার চর্চা',
+          'সেদিনের পড়ার সাথে মিল রেখে বাড়ির কাজ',
+          'যাদের কোনো বিষয়ে বেশি সময় লাগে, তাদের জন্য বাড়তি সহায়তা',
+        ],
+        assessment: 'টার্মের মাঝে শ্রেণি পরীক্ষা ও টার্ম পরীক্ষা, এবং প্রতি টার্ম শেষে অভিভাবকদের জন্য অগ্রগতির প্রতিবেদন।',
+        assessmentShort: 'শ্রেণি পরীক্ষা ও টার্ম পরীক্ষা',
       },
     ],
     classes: {
       play: {
         age: 'বয়স ৩ – ৪ বছর',
         description: 'স্কুলজীবনের প্রথম কোমল পদক্ষেপ।',
+        overview:
+          'অনেক শিশুর জন্য প্লে-ই স্কুলে প্রথম আসা। এখানে মূল লক্ষ্য হলো বাড়ি থেকে দূরে আনন্দে ও নিরাপদে থাকা, সহজ রুটিন মেনে চলা, বন্ধু বানানো এবং ছড়া, গল্প, রং ও আকৃতি উপভোগ করা।',
         bullets: ['প্রতিদিনের রুটিন ও নতুন বন্ধু', 'ছড়া, গল্প ও গান', 'রং, আকৃতি ও আঁকাআঁকির শুরু'],
+        subjects: [
+          { icon: 'bangla', name: 'বাংলা', text: 'ছড়া, গল্প ও বর্ণের সাথে প্রথম পরিচয়।' },
+          { icon: 'english', name: 'ইংরেজি', text: 'ছড়া, গান ও বর্ণমালার ধ্বনি।' },
+          { icon: 'math', name: 'সংখ্যা', text: 'জিনিস গুনে দেখা এবং ১ থেকে ১০ পর্যন্ত সংখ্যা চেনা।' },
+          { icon: 'art', name: 'আঁকা ও রং করা', text: 'রং-পেন্সিল ধরা, আকৃতিতে রং করা ও মুক্ত আঁকা।' },
+          { icon: 'play', name: 'খেলা ও চলাফেরা', text: 'খেলা, অভিনয়-গান ও আত্মবিশ্বাস বাড়ানোর খেলাধুলা।' },
+        ],
       },
       nursery: {
         age: 'বয়স ৪ – ৫ বছর',
         description: 'পড়া, লেখা ও গোনার প্রস্তুতি।',
+        overview:
+          'নার্সারিতে শিশুরা বর্ণ ও সংখ্যা চেনা থেকে লেখার দিকে এগোয়। তারা অল্প সময়ের পাঠে বসে থাকা, নির্দেশনা শোনা এবং কিছুক্ষণ নিজে নিজে কাজ করা শেখে।',
         bullets: ['বাংলা ও ইংরেজি বর্ণ ও ধ্বনি', 'গণনা ও সংখ্যার ধারণা', 'হাতে-কলমে কাজ ও কারুকাজ'],
+        subjects: [
+          { icon: 'bangla', name: 'বাংলা', text: 'সম্পূর্ণ বাংলা বর্ণমালা, বর্ণ লেখা ও ছোট শব্দ পড়া।' },
+          { icon: 'english', name: 'ইংরেজি', text: 'A থেকে Z, বর্ণের ধ্বনি ও সহজ শব্দ।' },
+          { icon: 'math', name: 'গণিত', text: 'সংখ্যা গোনা ও লেখা, বেশি-কম, সহজ আকৃতি।' },
+          { icon: 'art', name: 'আঁকা ও কারুকাজ', text: 'রং করা, কাটা, আঠা লাগানো ও হাতে জিনিস বানানো।' },
+          { icon: 'rhymes', name: 'ছড়া ও সাধারণ জ্ঞান', text: 'দুই ভাষায় ছড়া, এবং পরিবার, প্রাণী ও প্রকৃতি সম্পর্কে জানা।' },
+        ],
       },
       class1: {
         age: 'বয়স প্রায় ৬ বছর',
         description: 'প্রাথমিক শিক্ষার শুরু।',
+        overview:
+          'প্রথম শ্রেণি থেকে প্রাথমিক শিক্ষা শুরু। শিশুরা সহজ বাক্য পড়তে ও লিখতে শেখে, যোগ-বিয়োগ করে, এবং ক্লাসের কাজ ও বাড়ির কাজের ভালো অভ্যাস গড়ে তোলে।',
         bullets: ['সহজ বাক্য পড়া ও লেখা', 'যোগ ও বিয়োগ', 'পরিবার, ঘর ও প্রকৃতি'],
+        subjects: [
+          { icon: 'bangla', name: 'বাংলা', text: 'শব্দ ও ছোট বাক্য পড়া ও লেখা।' },
+          { icon: 'english', name: 'ইংরেজি', text: 'সহজ শব্দ ও বাক্য পড়া, এবং সুন্দর হাতের লেখা।' },
+          { icon: 'math', name: 'গণিত', text: '১০০ পর্যন্ত সংখ্যা, যোগ ও বিয়োগ।' },
+          { icon: 'general', name: 'সাধারণ জ্ঞান', text: 'পরিবার, ঘর, আমাদের পাড়া ও প্রকৃতি।' },
+          { icon: 'values', name: 'ধর্ম ও নৈতিক শিক্ষা', text: 'ভালো আচরণ, দয়া ও ধর্মের প্রথম পাঠ।' },
+          { icon: 'art', name: 'আঁকা', text: 'হাতের সূক্ষ্ম দক্ষতা বাড়াতে আঁকা ও রং করা।' },
+        ],
       },
       class2: {
         age: 'বয়স প্রায় ৭ বছর',
         description: 'আত্মবিশ্বাসী পাঠক গড়ে তোলা।',
+        overview:
+          'দ্বিতীয় শ্রেণিতে শিশুরা ছোট গল্প পড়ে বুঝতে শেখে, নিজে কয়েকটি বাক্য লেখে, এবং সংখ্যা ও পরিমাপে আরও আত্মবিশ্বাসী হয়।',
         bullets: ['ছোট গল্প পড়ে বোঝা', 'সংখ্যার দক্ষতা ও সহজ পরিমাপ', 'সুন্দর হাতের লেখা ও বানান'],
+        subjects: [
+          { icon: 'bangla', name: 'বাংলা', text: 'গল্প ও কবিতা পড়া, বানান ও ছোট লেখা।' },
+          { icon: 'english', name: 'ইংরেজি', text: 'ছোট অনুচ্ছেদ পড়া, সহজ ব্যাকরণ ও বানান।' },
+          { icon: 'math', name: 'গণিত', text: 'বড় সংখ্যার যোগ-বিয়োগ, সময়, টাকা ও পরিমাপ।' },
+          { icon: 'general', name: 'সাধারণ জ্ঞান', text: 'আমাদের দেশ, ঋতু, গাছপালা ও প্রাণী।' },
+          { icon: 'values', name: 'ধর্ম ও নৈতিক শিক্ষা', text: 'ভালো আচরণ, সততা ও ধর্মীয় শিক্ষা।' },
+          { icon: 'art', name: 'আঁকা', text: 'আঁকা, রং করা ও হাতের লেখার চর্চা।' },
+        ],
       },
       class3: {
         age: 'বয়স প্রায় ৮ বছর',
         description: 'বিষয়ের পরিধি বাড়ে, বোঝাপড়া গভীর হয়।',
+        overview:
+          'তৃতীয় শ্রেণিতে বাংলা, ইংরেজি ও গণিতের সাথে নতুন বিষয় যোগ হয়: বিজ্ঞান এবং বাংলাদেশ ও বিশ্বপরিচয়। শিশুরা নিজের উত্তর ব্যাখ্যা করতে ও নিজে সমস্যা সমাধান করতে শুরু করে।',
         bullets: ['দুই ভাষায় পড়ে বোঝা ও লেখা', 'গুণ, ভাগ ও সমস্যা সমাধান', 'বিজ্ঞান ও চারপাশের জগৎ'],
+        subjects: [
+          { icon: 'bangla', name: 'বাংলা', text: 'পাঠ বোঝা, ব্যাকরণ ও অনুচ্ছেদ লেখা।' },
+          { icon: 'english', name: 'ইংরেজি', text: 'পাঠ বোঝা, ব্যাকরণ ও ছোট রচনা।' },
+          { icon: 'math', name: 'গণিত', text: 'গুণ, ভাগ ও কথার অঙ্ক।' },
+          { icon: 'science', name: 'বিজ্ঞান', text: 'জীবজগৎ, আমাদের শরীর, পানি, বাতাস ও পরিবেশ।' },
+          { icon: 'world', name: 'বাংলাদেশ ও বিশ্বপরিচয়', text: 'আমাদের পরিবার, সমাজ ও দেশ।' },
+          { icon: 'values', name: 'ধর্ম ও নৈতিক শিক্ষা', text: 'মূল্যবোধ, ভালো আচরণ ও ধর্মীয় শিক্ষা।' },
+        ],
       },
       class4: {
         age: 'বয়স প্রায় ৯ বছর',
         description: 'নিজে নিজে শেখার অভ্যাস।',
+        overview:
+          'চতুর্থ শ্রেণিতে শিশুরা দীর্ঘ পাঠ পড়ে, রচনা ও চিঠি লেখে, এবং ভগ্নাংশ ও কথার অঙ্ক করে। তারা আরও স্বাধীনভাবে পড়াশোনা করতে ও পরীক্ষার প্রস্তুতি নিতে শেখে।',
         bullets: ['দীর্ঘ পাঠ ও রচনা', 'ভগ্নাংশ ও কথার অঙ্ক', 'বাংলাদেশ ও বিশ্বপরিচয়'],
+        subjects: [
+          { icon: 'bangla', name: 'বাংলা', text: 'দীর্ঘ পাঠ, ব্যাকরণ, রচনা ও চিঠি।' },
+          { icon: 'english', name: 'ইংরেজি', text: 'পাঠ বোঝা, ব্যাকরণ, অনুচ্ছেদ ও চিঠি।' },
+          { icon: 'math', name: 'গণিত', text: 'ভগ্নাংশ, গুণনীয়ক, পরিমাপ ও কথার অঙ্ক।' },
+          { icon: 'science', name: 'বিজ্ঞান', text: 'উদ্ভিদ, প্রাণী, পদার্থ, শক্তি ও সুস্বাস্থ্য।' },
+          { icon: 'world', name: 'বাংলাদেশ ও বিশ্বপরিচয়', text: 'বাংলাদেশ ও বিশ্বের ইতিহাস, ভূগোল ও মানুষ।' },
+          { icon: 'values', name: 'ধর্ম ও নৈতিক শিক্ষা', text: 'মূল্যবোধ, ভালো আচরণ ও ধর্মীয় শিক্ষা।' },
+        ],
       },
       class5: {
         age: 'বয়স প্রায় ১০ বছর',
         description: 'পরের ধাপের জন্য প্রস্তুতি।',
+        overview:
+          'পঞ্চম শ্রেণি প্রাথমিক শিক্ষার শেষ বছর। শিশুরা যা শিখেছে তা মজবুত করে, যত্ন নিয়ে অনুশীলন ও পুনরালোচনা করে, এবং আত্মবিশ্বাসের সাথে মাধ্যমিকে যাওয়ার জন্য প্রস্তুত হয়।',
         bullets: ['আত্মবিশ্বাসের সাথে পড়া ও লেখা', 'গণিতের অনুশীলন ও পুনরালোচনা', 'মাধ্যমিক বিদ্যালয়ের প্রস্তুতি'],
+        subjects: [
+          { icon: 'bangla', name: 'বাংলা', text: 'সাহিত্য, ব্যাকরণ ও সৃজনশীল লেখা।' },
+          { icon: 'english', name: 'ইংরেজি', text: 'পাঠ বোঝা, ব্যাকরণ ও মুক্ত লেখা।' },
+          { icon: 'math', name: 'গণিত', text: 'ভগ্নাংশ, দশমিক, শতকরা, গড় ও পুনরালোচনা।' },
+          { icon: 'science', name: 'বিজ্ঞান', text: 'আমাদের শরীর, পরিবেশ, শক্তি ও সহজ পরীক্ষা-নিরীক্ষা।' },
+          { icon: 'world', name: 'বাংলাদেশ ও বিশ্বপরিচয়', text: 'আমাদের ইতিহাস, সরকার, সংস্কৃতি ও বৃহত্তর বিশ্ব।' },
+          { icon: 'values', name: 'ধর্ম ও নৈতিক শিক্ষা', text: 'মূল্যবোধ, ভালো আচরণ ও ধর্মীয় শিক্ষা।' },
+        ],
       },
     },
     coaching: {
       title: '',
       text: '',
       bullets: [],
+    },
+  },
+  classPage: {
+    breadcrumb: 'অবস্থান',
+    home: 'হোম',
+    stage: 'স্তর',
+    learnTitle: 'আপনার সন্তান যা শিখবে',
+    subjectsTitle: 'বিষয়সমূহ',
+    approachTitle: 'আমরা যেভাবে পড়াই',
+    assessmentTitle: 'অগ্রগতি যেভাবে যাচাই করা হয়',
+    admissionTitle: '{class}-এ ভর্তি',
+    admissionText:
+      '{class}-এ ভর্তি হওয়া শিশুদের বয়স সাধারণত {age}। প্রায় দশ মিনিটে অনলাইনে আবেদন করুন। এতে আপনার সন্তানের জন্য একটি ছোট, আনন্দময় কাজ আছে, যার কোনো ভুল উত্তর নেই।',
+    prev: 'আগের শ্রেণি',
+    next: 'পরের শ্রেণি',
+    allClasses: 'সব শ্রেণি',
+    glanceTitle: 'এক নজরে',
+    ageLabel: 'বয়স',
+    subjectsLabel: 'বিষয়',
+    subjectsCount: '{n}টি বিষয়',
+    assessmentLabel: 'মূল্যায়ন',
+    admissionLabel: 'ভর্তি',
+    learnSubtitle: 'বছরের প্রধান লক্ষ্যগুলো।',
+    subjectsSubtitle: 'এ বছর শিশুরা যা পড়বে।',
+  },
+  pages: {
+    readMore: 'স্কুল সম্পর্কে আরও জানুন',
+    facts: {
+      label: 'সংখ্যায় স্কুল',
+      founded: 'ওসমানীনগরে প্রতিষ্ঠা',
+      years: 'বছরের পাঠদান',
+      classes: 'শ্রেণি, প্লে থেকে পঞ্চম',
+      registration: 'নিবন্ধন নম্বর',
+    },
+    about: {
+      eyebrow: 'আমাদের কথা',
+      title: 'আইডিয়াল কিন্ডারগার্টেন স্কুল সম্পর্কে',
+      subtitle: '১৯৯৭ সাল থেকে ওসমানীনগর, সিলেটে যত্ন ও শৃঙ্খলার সাথে স্কুলজীবনের শুরু।',
+    },
+    contact: {
+      eyebrow: 'যোগাযোগ',
+      title: 'আমরা আপনার কথা শুনতে চাই',
+      subtitle: 'ফোন করুন, মেসেজ দিন অথবা তাজপুর বাজারে আমাদের সাথে দেখা করুন। ভর্তি বা অন্য যেকোনো প্রশ্নে অফিস আপনাকে সাহায্য করবে।',
+    },
+    classes: {
+      eyebrow: 'আমাদের শ্রেণিসমূহ',
+      title: 'প্লে থেকে পঞ্চম শ্রেণি',
+      subtitle: 'কোনো শ্রেণি বেছে নিয়ে দেখুন শিশুরা কী শেখে, কোন বিষয় পড়ানো হয় এবং কীভাবে আবেদন করবেন।',
+    },
+    cta: {
+      title: 'আইডিয়াল কিন্ডারগার্টেনে যোগ দিতে প্রস্তুত?',
+      text: 'প্রায় দশ মিনিটে অনলাইনে আবেদন করুন, অথবা আগে কথা বলতে অফিসে ফোন করুন।',
+      contact: 'যোগাযোগ করুন',
     },
   },
   whyUs: {

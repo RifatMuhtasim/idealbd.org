@@ -85,6 +85,24 @@ Branch `v0.1.3.redesign`, built on `v0.1.2.prod_web` (logo and school details). 
   - a Call · Apply bar on phones (home page only), which hides while the Admission section is on screen
 - **Hooks** (`src/hooks/`): `useActiveSection`, `useScrolled`, `useInView`, `useDocumentTitle`; `useReducedMotion` moved here.
 
+### Inner pages
+- **New routes** (`src/App.tsx`): `/about`, `/contact`, `/classes` and one page per class at `/classes/:classId` (`play`, `nursery`, `class1` … `class5`). An unknown class id shows the 404 page.
+- **`src/pages/AboutPage.tsx`**: page hero, the About section, stats (filled ones only), Why us, Facilities (hidden while empty) and a closing call to action.
+- **`src/pages/ContactPage.tsx`**: page hero, the Contact section with the click-to-load map, and the FAQ.
+- **`src/pages/ClassesPage.tsx`**: all seven classes, grouped into Early Years and Primary.
+- **`src/pages/ClassPage.tsx`**: class name, age and stage, overview, what children learn, subjects, how we teach, how progress is checked, admission card (with the documents list once filled), previous/next class and "All classes".
+- **"Programs" is now "Classes"**: `Programs.tsx` → `Classes.tsx`, `content.programs` → `content.classes`, section id `#classes`. The whole class card opens the class page; "Apply for this class" stays as a secondary link.
+- **Navigation:** About, Classes and Contact in the header and footer now open their pages; the footer's class links open the class pages. The header highlights the current page.
+- **New shared pieces:** `components/ui/PageHero.tsx` (breadcrumb, h1, subtitle) and `components/PageCta.tsx`.
+- **Class page layout:** hero with an "At a glance" card (age, stage, number of subjects, assessment, admission status), numbered learning goals, subject cards with their own icons, "How we teach" steps, an admission card, and previous/next class cards. On phones the sticky Call · Apply bar appears on class pages too, with the class pre-selected.
+- **About page:** a facts band (founded 1997, years of teaching, 7 classes, Reg. No. 450). **Contact page:** quick Call / WhatsApp / Map buttons in the hero; the duplicate section heading is hidden. **Classes page:** quick links to each class.
+- **Closing call to action** (`PageCta`) is a card on white, so it no longer runs into the dark footer.
+- **SEO:**
+  - `src/seo/routes.ts` holds every page's title and description (English and Bangla); `useDocumentTitle(title, description)` applies them, including Open Graph and Twitter tags.
+  - JSON-LD: `BreadcrumbList` on every inner page and `Course` on each class page (`src/seo/head.ts` → `useJsonLd`).
+  - **Prerendered heads:** after `vite build`, the `iks-prerender-heads` plugin in `vite.config.ts` writes `dist/about.html`, `dist/classes/play.html`, etc., with that page's English title, description, canonical and hreflang. Cloudflare serves `/about` from `about.html`, so WhatsApp/Facebook previews and non-JS crawlers see the right page. Unknown paths still fall back to the SPA.
+  - `public/sitemap.xml` lists the new pages in both languages.
+
 ### Admission flow (`src/admission/`): restyle only, no logic, state, API or Worker changes
 - **Buttons:**
   - primary is brand-700 (was coral); success is `leaf-700` (white text passes AA)
@@ -158,6 +176,7 @@ Each item below is hidden on the site until it is filled in.
 - [ ] **Facilities**: confirm and describe, e.g. classrooms, CCTV, play area, reading corner (`facilities.items`).
 - [ ] **Daily routine**: timetable (`routine.items`).
 - [ ] **Testimonials**: parent quotes, with permission (`testimonials.items`).
-- [ ] **Coaching / after-school support**: title, description, points (`programs.coaching`).
-- [ ] **Confirm the curriculum points** for each class (`programs.classes`); they describe typical learning at each level.
+- [ ] **Coaching / after-school support**: title, description, points (`classes.coaching`).
+- [ ] **Confirm the class pages** (`classes.classes`): description, overview, learning points and subjects for each class. They describe typical learning at each level of the Bangladesh primary curriculum.
+- [ ] **Confirm how each stage is taught and assessed** (`classes.groups[].approach` and `.assessment`), shown on every class page.
 - [ ] **Confirm the uniform and transport answers** in the FAQ, or provide details.

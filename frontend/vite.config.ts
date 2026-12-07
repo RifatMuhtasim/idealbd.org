@@ -1,6 +1,8 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig, type Plugin } from 'vite'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
+import { createServer, defineConfig, type Plugin } from 'vite'
 
 /** Fonts used above the fold, per language. Preloading them avoids a late swap (and layout shift). */
 const PRELOAD_FONTS = {
@@ -35,9 +37,70 @@ function languageBoot(): Plugin {
   }
 }
 
+const SITE_URL = 'https://www.idealbd.org'
+
+const escapeAttr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+/**
+ * After the build, writes a copy of index.html for each page (dist/about.html,
+ * dist/classes/play.html, …) with that page's English title, description, canonical URL and
+ * hreflang links. Cloudflare serves /about from about.html, so link previews (WhatsApp,
+ * Facebook) and crawlers that don't run JavaScript see the real page instead of the home page.
+ * Titles and descriptions come from src/seo/routes.ts, the same source the pages use.
+ */
+function prerenderHeads(): Plugin {
+  let outDir = 'dist'
+  return {
+    name: 'iks-prerender-heads',
+    apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir)
+    },
+    async closeBundle() {
+      const server = await createServer({ configFile: false, logLevel: 'silent', server: { middlewareMode: true }, appType: 'custom' })
+      try {
+        const { content } = await server.ssrLoadModule('/src/data/content.ts')
+        const { STATIC_ROUTES, routeMeta } = await server.ssrLoadModule('/src/seo/routes.ts')
+        const template = await readFile(resolve(outDir, 'index.html'), 'utf8')
+
+        for (const path of STATIC_ROUTES as readonly string[]) {
+          if (path === '/') continue
+          const meta = routeMeta(content.en, path) as { title: string; description: string }
+          const url = `${SITE_URL}${path}`
+          const title = escapeAttr(meta.title)
+          const desc = escapeAttr(meta.description)
+          const swaps: [RegExp, string][] = [
+            [/<title>[^<]*<\/title>/, `<title>${title}</title>`],
+            [/(<meta name="description" content=")[^"]*/, `$1${desc}`],
+            [/(<meta property="og:title" content=")[^"]*/, `$1${title}`],
+            [/(<meta property="og:description" content=")[^"]*/, `$1${desc}`],
+            [/(<meta property="og:url" content=")[^"]*/, `$1${url}`],
+            [/(<meta name="twitter:title" content=")[^"]*/, `$1${title}`],
+            [/(<meta name="twitter:description" content=")[^"]*/, `$1${desc}`],
+            [/(<link rel="canonical" href=")[^"]*/, `$1${url}`],
+            [/(<link rel="alternate" hreflang="en" href=")[^"]*/, `$1${url}`],
+            [/(<link rel="alternate" hreflang="bn" href=")[^"]*/, `$1${url}?lang=bn`],
+            [/(<link rel="alternate" hreflang="x-default" href=")[^"]*/, `$1${url}`],
+          ]
+          let html = template
+          for (const [re, value] of swaps) {
+            if (!re.test(html)) throw new Error(`prerender-heads: ${re} not found in index.html`)
+            html = html.replace(re, value)
+          }
+          const file = resolve(outDir, `.${path}.html`)
+          await mkdir(dirname(file), { recursive: true })
+          await writeFile(file, html)
+        }
+      } finally {
+        await server.close()
+      }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), languageBoot()],
+  plugins: [react(), tailwindcss(), languageBoot(), prerenderHeads()],
   server: {
     // `npm run dev:api` runs the Worker (API + local D1/R2/Queue) on 8787.
     proxy: { '/api': 'http://localhost:8787' },
