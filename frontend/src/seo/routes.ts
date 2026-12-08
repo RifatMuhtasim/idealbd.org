@@ -15,6 +15,8 @@ export const STATIC_ROUTES = [
   ...CLASS_IDS.map((id) => `/classes/${id}`),
   '/contact',
   '/admission',
+  '/future-thinkers',
+  '/future-thinkers/presentation',
 ] as const
 
 export function classMeta(t: Content, id: ClassId): RouteMeta {
@@ -40,6 +42,10 @@ export function routeMeta(t: Content, path: string): RouteMeta | null {
       return { title: m.classesTitle, description: m.classesDescription }
     case '/admission':
       return { title: m.admissionTitle, description: m.description }
+    case '/future-thinkers':
+      return { title: m.futureThinkersTitle, description: m.futureThinkersDescription }
+    case '/future-thinkers/presentation':
+      return { title: m.futureThinkersDeckTitle, description: m.futureThinkersDeckDescription }
   }
   const id = path.match(/^\/classes\/([^/]+)$/)?.[1]
   return id && (CLASS_IDS as readonly string[]).includes(id) ? classMeta(t, id as ClassId) : null

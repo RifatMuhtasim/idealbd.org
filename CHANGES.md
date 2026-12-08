@@ -180,3 +180,52 @@ Each item below is hidden on the site until it is filled in.
 - [ ] **Confirm the class pages** (`classes.classes`): description, overview, learning points and subjects for each class. They describe typical learning at each level of the Bangladesh primary curriculum.
 - [ ] **Confirm how each stage is taught and assessed** (`classes.groups[].approach` and `.assessment`), shown on every class page.
 - [ ] **Confirm the uniform and transport answers** in the FAQ, or provide details.
+
+---
+
+# Future Thinkers page and presentation (`/future-thinkers`)
+
+**Two parts:**
+- **`/future-thinkers`** is an ordinary page of the site (navbar and footer), reached from **Future Thinkers** in the footer's Quick links. It covers the problem, our approach and how the system works, a day in the life, the five pilot policies, research and measurement, benefits for parents, and the team. It has a **View the presentation** button, a "View slide N" link in each section, and a "Go to any slide" list of all 14 slides.
+- **`/future-thinkers/presentation`** is the full-screen deck. Its **Back** button (top left) returns to the page.
+
+Both are built from the same text (`slides.ts`), so they always say the same thing.
+
+The deck is a 14-slide presentation for parents and directors: "Future Thinkers: The Next Einzo Project — Tablab Research × Ideal Kindergarten School". It is in English and Bangla. All text comes from the two research files in `frontend/src/future_thinkers/` (the research direction and the five-policy pilot design). The research has not started yet (baseline Jan–Feb 2027), so every slide describes plans and goals, never results. Items marked [Check] in the policy file are not used, and there are no IQ claims or invented numbers.
+
+## Files
+- **New, `src/future_thinkers/`**:
+  - `slides.ts`: all slide text, typed as `Deck`, so a missing slide or field in either language fails `tsc`. Each fact has a code comment naming its source section.
+  - `FutureThinkersPage.tsx`: the web page (lazy-loaded, inside the site `Layout`).
+  - `outline.ts`: slide order, short slide names and the page/presentation paths.
+  - `PresentationPage.tsx`: the deck.
+    - `?slide=` is kept in the URL with `replaceState`. Invalid or out-of-range values are clamped, and `?lang=` is kept.
+    - Keyboard: ←/→, PageUp/PageDown, Space/Shift+Space, Home/End, and F for full screen.
+    - Swipe left or right; vertical scrolling is ignored.
+    - On each change, focus moves to the new slide's heading, and an `aria-live` region announces it.
+  - `components/`:
+    - `SlideFrame`: the slide shell, `aria-roledescription="slide"`.
+    - `DeckControls`: prev/next with a "3 / 14" counter, the Back link, the language toggle and the full-screen button.
+    - `ProgressBar`.
+    - `layouts.tsx`: cover, problem, statement, evidence + timeline, story, system diagram, policy, benefits, team, call to action.
+    - `icons.ts`, `tints.ts`.
+- **Layout**:
+  - Landscape screens of at least 900×500 get a 1280×720 stage, scaled to fit.
+  - Phones and portrait screens get one scrolling page per slide.
+  - Layouts use container queries, so the scaled stage always gets the wide layout.
+  - Checked at 1440×900, 1280×720, 390×844 and 360 px in both languages: no overflow.
+- **`src/App.tsx`**: `/future-thinkers` is a normal page inside the `Layout`. `/future-thinkers/presentation` is rendered outside it (no navbar, footer or phone bar), with `SeoManager` and `ErrorBoundary`. Each is lazy-loaded as its own chunk.
+- **`src/components/Footer.tsx`**: a **Future Thinkers** link in Quick links, which opens the page.
+- **`src/seo/routes.ts`**, **`src/data/content.ts`** (`meta.futureThinkers*` and `meta.futureThinkersDeck*`): the build prerenders `dist/future-thinkers.html` and `dist/future-thinkers/presentation.html`, each with its own title and link preview.
+- **`public/sitemap.xml`**: both paths, each with its `?lang=bn` alternate.
+- **`src/index.css`**: `animate-slide-next` / `animate-slide-prev` (off with reduced motion).
+
+## Open `TODO(research)` items (in `src/future_thinkers/slides.ts`)
+- [ ] **Oral Check**: the research files don't describe this product piece. Its card shows one neutral line and a "Details coming" badge (`system.pieces`, en and bn).
+- [ ] **Number of children and sections in the pilot** (`evidence.participants`): hidden until the school roll is known (pilot design §2.1, [Decide]).
+
+## Decisions needed (school / Tablab)
+- **Bangla copy**: the Bangla text was written for this deck. A native speaker at the school should review it, especially the policy names and the names of the team members.
+- **Product names**: "Teacher Assistant", "Smart Grouping", "Progress Dashboard", "Answer Card Scanner" and "Oral Check" are not named in the research files. The first four are described from the files' shared-technology table (§2.6) and the exit-ticket workflow (§3.8).
+- **Comparison groups**: the benefits slide says some classes or children keep today's teaching during the study year and get the best approach afterwards (the wait-list rule, §2.2). The school may want to explain this to parents in person as well.
+- **Linking**: the page is linked from the footer only, not from the main menu. Add it to the menu if the school wants it more visible.

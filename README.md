@@ -17,7 +17,7 @@ One page: Hero → About → Programs → Why us → Facilities → Daily routin
 - **All visible text** is in `src/data/content.ts`, once in `en` and once in `bn`. TypeScript fails the build if a key is missing in either language.
 - **School facts shared by both languages** (phone link, WhatsApp, Facebook, map pin, email) are in `SCHOOL` at the top of the same file.
 - **TODO convention:** anything the school hasn't provided yet is an empty string, empty list or `null`, marked `TODO(school)`. The block that shows it stays hidden until it is filled in, so nothing made-up ever appears. Search for `TODO(school)` to find them all, or see the checklist in `CHANGES.md`.
-- **Language:** `?lang=bn` or `?lang=en` in a link picks the language (used for search engines and sharing); otherwise the visitor's last choice, then their browser language.
+- **Language:** `?lang=bn` or `?lang=en` in a link picks the language (used for search engines and sharing); otherwise the visitor's last choice, and Bangla for first-time visitors.
 
 ### Photos
 

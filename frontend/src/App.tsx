@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import { CLASS_IDS } from '../shared/classes'
 import ErrorBoundary from './components/ErrorBoundary'
@@ -17,6 +17,9 @@ import NotFound from './pages/NotFound'
 
 // The admission flow is its own chunk, so the home page doesn't download it.
 const AdmissionPage = lazy(() => import('./admission/AdmissionPage'))
+// Future Thinkers: a web page inside the site, and its full-screen presentation (each its own chunk).
+const FutureThinkersPage = lazy(() => import('./future_thinkers/FutureThinkersPage'))
+const PresentationPage = lazy(() => import('./future_thinkers/PresentationPage'))
 
 function SkipLink() {
   const { t } = useLang()
@@ -57,6 +60,14 @@ function Layout() {
                 </Suspense>
               }
             />
+            <Route
+              path="/future-thinkers"
+              element={
+                <Suspense fallback={<div className="min-h-[calc(100svh-4.5rem)]" />}>
+                  <FutureThinkersPage />
+                </Suspense>
+              }
+            />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
@@ -68,10 +79,32 @@ function Layout() {
   )
 }
 
+/** Full-screen pages: no navbar, footer or phone action bar, but the same SEO links and error fallback. */
+function FullScreenPage({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <SeoManager />
+      <ErrorBoundary>
+        <Suspense fallback={<div className="min-h-svh bg-brand-100" />}>{children}</Suspense>
+      </ErrorBoundary>
+    </>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <Layout />
+      <Routes>
+        <Route
+          path="/future-thinkers/presentation"
+          element={
+            <FullScreenPage>
+              <PresentationPage />
+            </FullScreenPage>
+          }
+        />
+        <Route path="*" element={<Layout />} />
+      </Routes>
     </BrowserRouter>
   )
 }

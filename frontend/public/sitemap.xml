@@ -144,4 +144,28 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/admission?lang=bn" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/admission" />
   </url>
+  <url>
+    <loc>https://www.idealbd.org/future-thinkers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/future-thinkers" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/future-thinkers?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/future-thinkers" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/future-thinkers?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/future-thinkers" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/future-thinkers?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/future-thinkers" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/future-thinkers/presentation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/future-thinkers/presentation" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/future-thinkers/presentation?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/future-thinkers/presentation" />
+  </url>
+  <url>
+    <loc>https://www.idealbd.org/future-thinkers/presentation?lang=bn</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.idealbd.org/future-thinkers/presentation" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.idealbd.org/future-thinkers/presentation?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.idealbd.org/future-thinkers/presentation" />
+  </url>
 </urlset>
