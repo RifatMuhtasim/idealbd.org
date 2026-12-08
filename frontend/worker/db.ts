@@ -37,6 +37,10 @@ export type ApplicationRow = {
   date_of_birth: string | null
   /** The date of birth exactly as the parent typed it. */
   date_of_birth_text: string | null
+  doc_nid_key: string | null
+  doc_birth_certificate_key: string | null
+  doc_transfer_certificate_key: string | null
+  doc_uploads: number
   idempotency_key: string | null
   submitted_at: string | null
 }

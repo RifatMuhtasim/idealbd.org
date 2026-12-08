@@ -8,6 +8,7 @@ import { handlePosterQueue, type PosterJob } from './jobs/poster'
 import { errorCode } from './log'
 import { applications } from './routes/applications'
 import { config } from './routes/config'
+import { documents } from './routes/documents'
 import { media } from './routes/media'
 import { photo } from './routes/photo'
 import { poster } from './routes/poster'
@@ -28,6 +29,7 @@ app.use('*', async (c, next) => {
 app.route('/', config)
 app.route('/', session)
 app.route('/', photo)
+app.route('/', documents)
 app.route('/', results)
 app.route('/', roadmap)
 app.route('/', poster)

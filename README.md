@@ -162,6 +162,12 @@ npx wrangler d1 execute iks-admissions --remote --command \
   "SELECT reference_no, submitted_at, student_name, class_id, phone, father_name, mother_name, address_area, address_district FROM applications WHERE status = 'requested' ORDER BY submitted_at DESC LIMIT 50"
 ```
 
+**Optional documents** (NID card, birth certificate, transfer certificate) are stored privately in the `iks-admission-media` R2 bucket under `documents/`, never behind a public URL. Their keys are in `doc_nid_key`, `doc_birth_certificate_key` and `doc_transfer_certificate_key`; download one with:
+
+```bash
+npx wrangler r2 object get "iks-admission-media/<key>" --remote --file <local-file>
+```
+
 ### How to change things
 
 - **Logo:** replace `frontend/brand/logo-source.svg` and run `node scripts/build-brand-assets.mjs` (see "Logo and icons" above).

@@ -15,6 +15,7 @@ import { useOnline } from '../hooks/useOnline'
 import { useStepFocus } from '../hooks/useStepFocus'
 import { fill } from '../lib/text'
 import { useAdmission } from '../state/admission-context'
+import DocumentUploads from './DocumentUploads'
 import Turnstile from './Turnstile'
 
 const FIELD_ORDER: FormField[] = [
@@ -118,6 +119,7 @@ export default function ApplicationFormStep() {
   const [token, setToken] = useState<string | null>(null)
   const [turnstileReset, setTurnstileReset] = useState(0)
   const [needToken, setNeedToken] = useState(false)
+  const [uploading, setUploading] = useState(false)
   /** Set synchronously, so a fast double tap can't send two requests before React re-renders. */
   const inFlight = useRef(false)
 
@@ -169,6 +171,10 @@ export default function ApplicationFormStep() {
     if (firstBad) {
       document.getElementById(`field-${firstBad}`)?.focus()
       setError(f.fixErrors)
+      return
+    }
+    if (uploading) {
+      setError(f.documents.waitUploads)
       return
     }
     if (!token) {
@@ -368,6 +374,8 @@ export default function ApplicationFormStep() {
           />
         </Field>
       </div>
+
+      <DocumentUploads onBusyChange={setUploading} />
 
       <div className="space-y-2">
         {configError ? (
