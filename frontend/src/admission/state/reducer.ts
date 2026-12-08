@@ -23,6 +23,7 @@ export function initialState(): AdmissionState {
       startedAt: null,
     },
     form: {},
+    documents: {},
     idempotencyKey: uuid(),
     referenceNo: null,
   }
@@ -79,6 +80,12 @@ export function admissionReducer(state: AdmissionState, action: AdmissionAction)
       return { ...state, poster: { ...state.poster, ...action.poster } }
     case 'form/field':
       return { ...state, form: { ...state.form, [action.field]: action.value } }
+    case 'document/set': {
+      const documents = { ...state.documents }
+      if (action.name) documents[action.kind] = action.name
+      else delete documents[action.kind]
+      return { ...state, documents }
+    }
     case 'application/submitted':
       return { ...state, step: 'success', referenceNo: action.referenceNo }
     case 'reset':

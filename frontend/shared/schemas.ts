@@ -74,6 +74,15 @@ export const photoResponseSchema = z.object({ photoUrl: z.string() })
 
 export const okResponseSchema = z.object({ ok: z.literal(true) })
 
+// ---------- Optional documents (Step 5) ----------
+
+/** NID card (father or mother), birth certificate, transfer certificate from another school. */
+export const DOCUMENT_KINDS = ['nid', 'birthCertificate', 'transferCertificate'] as const
+export type DocumentKind = (typeof DOCUMENT_KINDS)[number]
+export const documentKindSchema = z.enum(DOCUMENT_KINDS)
+
+export const documentResponseSchema = z.object({ kind: documentKindSchema, name: z.string() })
+
 // ---------- Test results (Step 3) ----------
 
 export const skillStatSchema = z

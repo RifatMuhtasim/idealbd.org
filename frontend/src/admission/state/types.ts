@@ -1,6 +1,6 @@
 import type { ClassId } from '../../../shared/classes'
 import type { Bi, Lang } from '../../../shared/i18n'
-import type { FormField, PosterStatus, Roadmap, RoadmapSource, TestResults } from '../../../shared/schemas'
+import type { DocumentKind, FormField, PosterStatus, Roadmap, RoadmapSource, TestResults } from '../../../shared/schemas'
 import type { Skill } from '../../../shared/skills'
 
 export const STEPS = ['student', 'handoff', 'test', 'result', 'form', 'success'] as const
@@ -53,6 +53,8 @@ export type AdmissionState = {
   roadmap: RoadmapState
   poster: PosterState
   form: FormDraft
+  /** Optional documents already uploaded: kind → stored file name. */
+  documents: Partial<Record<DocumentKind, string>>
   idempotencyKey: string
   referenceNo: string | null
 }
@@ -68,5 +70,6 @@ export type AdmissionAction =
   | { type: 'roadmap/ready'; data: Roadmap; source: RoadmapSource; lang: Lang }
   | { type: 'poster/set'; poster: Partial<PosterState> }
   | { type: 'form/field'; field: FormField; value: string }
+  | { type: 'document/set'; kind: DocumentKind; name: string | null }
   | { type: 'application/submitted'; referenceNo: string }
   | { type: 'reset' }

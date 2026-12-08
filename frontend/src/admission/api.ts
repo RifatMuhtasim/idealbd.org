@@ -6,12 +6,14 @@ import {
   apiErrorSchema,
   applicationResponseSchema,
   configResponseSchema,
+  documentResponseSchema,
   okResponseSchema,
   photoResponseSchema,
   posterResponseSchema,
   roadmapResponseSchema,
   sessionResponseSchema,
   type ApplicationFormInput,
+  type DocumentKind,
   type SessionRequest,
   type TestResults,
 } from '../../shared/schemas'
@@ -122,6 +124,18 @@ export const api = {
 
   deletePhoto: (applicationId: string) =>
     request(`/api/photo/${applicationId}`, { method: 'DELETE', schema: okResponseSchema, retries: 1 }),
+
+  /** Optional document (photo or PDF) for the admission form. */
+  uploadDocument: (applicationId: string, kind: DocumentKind, file: Blob, filename: string) => {
+    const form = new FormData()
+    form.set('applicationId', applicationId)
+    form.set('kind', kind)
+    form.set('file', file, filename)
+    return request('/api/document', { method: 'POST', body: form, schema: documentResponseSchema, timeoutMs: 60_000, retries: 1 })
+  },
+
+  deleteDocument: (applicationId: string, kind: DocumentKind) =>
+    request(`/api/document/${applicationId}/${kind}`, { method: 'DELETE', schema: okResponseSchema, retries: 1 }),
 
   saveResults: (applicationId: string, results: TestResults) =>
     request('/api/results', { method: 'POST', body: { applicationId, results }, schema: okResponseSchema }),
