@@ -8,7 +8,7 @@ import { startPoster } from '../lib/jobs'
 import { fill } from '../lib/text'
 import { useAdmission } from '../state/admission-context'
 
-const EXPECTED_MS = 60_000
+const EXPECTED_MS = 120_000
 
 /** Waiting state: animated brush, rotating messages and a soft progress bar that never claims 100%. */
 function PosterWaiting() {

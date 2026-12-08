@@ -8,8 +8,11 @@ import type { PosterJob } from '../jobs/poster'
 import { consume } from '../services/rateLimit'
 
 export const MAX_POSTER_ATTEMPTS = 3
-/** A job still "pending" after this long is reported as failed so the parent can retry. */
-const STALE_AFTER_MS = 4 * 60_000
+/**
+ * A job still "pending" after this long is reported as failed so the parent can retry.
+ * Must outlast the OpenAI edit timeout (EDIT_TIMEOUT_MS, 4.5 min) plus queue and upload time.
+ */
+export const STALE_AFTER_MS = 5.5 * 60_000
 
 export function posterPayload(app: ApplicationRow): PosterResponse {
   const profession = isProfessionId(app.profession)
