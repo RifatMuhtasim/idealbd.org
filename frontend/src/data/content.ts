@@ -91,6 +91,12 @@ const en = {
       'Seven classes from Play to Class 5 at Ideal Kindergarten School, Osmaninagar, Sylhet. See what children learn in each class and apply online.',
     classDescription:
       '{class} ({age}) at Ideal Kindergarten School, Osmaninagar, Sylhet. {description} See the subjects, how we teach and how to apply.',
+    futureThinkersTitle: 'Future Thinkers: The Next Einzo Project | Ideal Kindergarten School',
+    futureThinkersDescription:
+      'Tablab Research × Ideal Kindergarten School: a research partnership testing AI as a helper for teachers, so every child thinks like a scientist and creates like an artist. Admission open, Play to Class 5.',
+    futureThinkersDeckTitle: 'Presentation | Future Thinkers | Ideal Kindergarten School',
+    futureThinkersDeckDescription:
+      'The Future Thinkers presentation in 14 slides: the problem, our approach, the five pilot policies, what it means for your child, and how to apply.',
   },
   school: {
     name: 'Ideal Kindergarten School',
@@ -510,6 +516,7 @@ const en = {
     classes: 'Classes',
     contact: 'Contact',
     rights: 'All rights reserved.',
+    futureThinkers: 'Future Thinkers',
   },
   notFound: {
     title: 'Page not found',
@@ -781,6 +788,12 @@ const bn: Content = {
       'আইডিয়াল কিন্ডারগার্টেন স্কুল, ওসমানীনগর, সিলেটে প্লে থেকে পঞ্চম পর্যন্ত সাতটি শ্রেণি। প্রতিটি শ্রেণিতে শিশুরা কী শেখে দেখুন এবং অনলাইনে আবেদন করুন।',
     classDescription:
       'আইডিয়াল কিন্ডারগার্টেন স্কুল, ওসমানীনগর, সিলেটে {class} ({age})। {description} বিষয়সমূহ, পাঠদান পদ্ধতি ও আবেদনের নিয়ম দেখুন।',
+    futureThinkersTitle: 'ফিউচার থিংকার্স: দ্য নেক্সট আইনজো প্রজেক্ট | আইডিয়াল কিন্ডারগার্টেন স্কুল',
+    futureThinkersDescription:
+      'ট্যাবল্যাব রিসার্চ × আইডিয়াল কিন্ডারগার্টেন স্কুল: শিক্ষকের সহকারী হিসেবে এআই যাচাইয়ের একটি গবেষণা অংশীদারত্ব, যাতে প্রতিটি শিশু ভাবে বিজ্ঞানীর মতো আর সৃষ্টি করে শিল্পীর মতো। ভর্তি চলছে, প্লে থেকে পঞ্চম শ্রেণি।',
+    futureThinkersDeckTitle: 'উপস্থাপনা | ফিউচার থিংকার্স | আইডিয়াল কিন্ডারগার্টেন স্কুল',
+    futureThinkersDeckDescription:
+      '১৪টি স্লাইডে ফিউচার থিংকার্স উপস্থাপনা: সমস্যা, আমাদের পথ, পাঁচটি পাইলট নীতি, আপনার সন্তানের জন্য এর মানে, এবং আবেদনের উপায়।',
   },
   school: {
     name: 'আইডিয়াল কিন্ডারগার্টেন স্কুল',
@@ -1181,6 +1194,7 @@ const bn: Content = {
     classes: 'শ্রেণিসমূহ',
     contact: 'যোগাযোগ',
     rights: 'সর্বস্বত্ব সংরক্ষিত।',
+    futureThinkers: 'ফিউচার থিংকার্স',
   },
   notFound: {
     title: 'পৃষ্ঠাটি পাওয়া যায়নি',

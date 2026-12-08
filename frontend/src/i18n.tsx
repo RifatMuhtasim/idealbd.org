@@ -29,9 +29,9 @@ function save(lang: Lang) {
   }
 }
 
-/** ?lang= wins (shared links and search results), then the saved choice, then the browser's language. */
+/** ?lang= wins (shared links and search results), then the visitor's saved choice; first-time visitors get Bangla. */
 function initialLang(): Lang {
-  return fromQuery() ?? fromStorage() ?? (navigator.language?.toLowerCase().startsWith('bn') ? 'bn' : 'en')
+  return fromQuery() ?? fromStorage() ?? 'bn'
 }
 
 export function LangProvider({ children }: { children: ReactNode }) {

@@ -16,7 +16,7 @@ const PRELOAD_FONTS = {
 
 /**
  * Adds a tiny inline script at the top of <head> that, before anything renders:
- * 1. picks the language the same way src/i18n.tsx does (?lang=, saved choice, browser language),
+ * 1. picks the language the same way src/i18n.tsx does (?lang=, saved choice, otherwise Bangla),
  * 2. sets <html lang>, so the Bangla fonts and sizes apply from the very first paint, and
  * 3. preloads that language's main fonts.
  */
@@ -30,7 +30,7 @@ function languageBoot(): Plugin {
         const files = Object.keys(ctx.bundle ?? {})
         const pick = (res: RegExp[]) => res.flatMap((re) => files.filter((f) => re.test(f))).map((f) => `/${f}`)
         const fonts = JSON.stringify({ en: pick(PRELOAD_FONTS.en), bn: pick(PRELOAD_FONTS.bn) })
-        const code = `(function(){try{var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('iks-lang')}catch(e){}var ok=function(v){return v==='en'||v==='bn'};var l=ok(q)?q:ok(s)?s:((navigator.language||'').toLowerCase().indexOf('bn')===0?'bn':'en');document.documentElement.lang=l;var F=${fonts};F[l].forEach(function(h){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='anonymous';k.href=h;document.head.appendChild(k)})}catch(e){}})()`
+        const code = `(function(){try{var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('iks-lang')}catch(e){}var ok=function(v){return v==='en'||v==='bn'};var l=ok(q)?q:ok(s)?s:'bn';document.documentElement.lang=l;var F=${fonts};F[l].forEach(function(h){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='anonymous';k.href=h;document.head.appendChild(k)})}catch(e){}})()`
         return [{ tag: 'script', children: code, injectTo: 'head-prepend' as const }]
       },
     },

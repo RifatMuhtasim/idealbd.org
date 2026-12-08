@@ -46,6 +46,9 @@
   --animate-burst: burst 0.7s ease-out both;
   --animate-count: count 0.8s ease-out both;
   --animate-shimmer: shimmer 1.6s linear infinite;
+  /* Future Thinkers slide changes (only when reduced motion is off; see FutureThinkersPage.tsx). */
+  --animate-slide-next: slide-next 0.35s ease-out both;
+  --animate-slide-prev: slide-prev 0.35s ease-out both;
 
   @keyframes fade-up {
     from {
@@ -95,6 +98,26 @@
     to {
       opacity: 1;
       transform: scale(1);
+    }
+  }
+  @keyframes slide-next {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes slide-prev {
+    from {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
     }
   }
   @keyframes shimmer {

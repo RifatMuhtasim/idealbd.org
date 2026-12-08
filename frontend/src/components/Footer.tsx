@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { CLASS_IDS } from '../../shared/classes'
 import { LOGO_MARK_1X, LOGO_MARK_2X } from '../brand'
 import { SCHOOL } from '../data/content'
+import { PAGE_PATH } from '../future_thinkers/outline'
 import { formatNumber } from '../format'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useLang } from '../lang-context'
@@ -57,6 +58,11 @@ export default function Footer() {
             <li>
               <Link to="/admission" className={link}>
                 {t.common.applyOnline}
+              </Link>
+            </li>
+            <li>
+              <Link to={PAGE_PATH} className={link}>
+                {t.footer.futureThinkers}
               </Link>
             </li>
           </ul>
