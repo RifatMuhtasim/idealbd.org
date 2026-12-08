@@ -3,7 +3,7 @@
 import { isProfessionId, posterPrompt } from '../config/professions'
 import { getApplication, nowIso, type ApplicationRow } from '../db'
 import { createLogger, errorCode, type Logger } from '../log'
-import { generatePosterImage } from '../services/openai'
+import { generatePosterImage, OpenAIError } from '../services/openai'
 
 export type PosterJob = { applicationId: string; attempt: number }
 
@@ -41,7 +41,7 @@ async function runPosterJob(env: Env, job: PosterJob, log: Logger): Promise<void
     )
     const key = `posters/${app.id}.jpg`
     await env.ADMISSION_MEDIA.put(key, bytes, { httpMetadata: { contentType: 'image/jpeg' } })
-    // A job that finishes after the 4-minute "stale" cut-off still counts.
+    // A job that finishes after the 5.5-minute "stale" cut-off still counts.
     await env.ADMISSIONS_DB.prepare(
       `UPDATE applications SET poster_status = 'ready', poster_key = ?2, poster_error = NULL, updated_at = ?3
        WHERE id = ?1 AND poster_attempts = ?4`,
@@ -50,7 +50,13 @@ async function runPosterJob(env: Env, job: PosterJob, log: Logger): Promise<void
       .run()
     log.info('poster_ready', { attempt: job.attempt, ms: Date.now() - started, bytes: bytes.length })
   } catch (err) {
-    log.warn('poster_failed', { attempt: job.attempt, code: errorCode(err), ms: Date.now() - started })
+    log.warn('poster_failed', {
+      attempt: job.attempt,
+      code: errorCode(err),
+      status: err instanceof OpenAIError ? err.status : null,
+      param: err instanceof OpenAIError ? err.param : null,
+      ms: Date.now() - started,
+    })
     await setFailed(env, app, job.attempt, errorCode(err).slice(0, 60))
   }
 }

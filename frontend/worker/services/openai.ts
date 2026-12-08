@@ -9,24 +9,29 @@ const API = 'https://api.openai.com/v1'
 export class OpenAIError extends Error {
   readonly status: number
   readonly code: string
+  /** The request parameter OpenAI rejected, if any (a field name, never user content). */
+  readonly param: string | null
 
-  constructor(status: number, code: string) {
+  constructor(status: number, code: string, param: string | null = null) {
     super(`openai_${status}_${code}`)
     this.name = 'OpenAIError'
     this.status = status
     this.code = code
+    this.param = param
   }
 }
 
 async function failure(res: Response): Promise<OpenAIError> {
   let code = 'http_error'
+  let param: string | null = null
   try {
-    const body: { error?: { code?: string | null; type?: string } } = await res.json()
+    const body: { error?: { code?: string | null; type?: string; param?: string | null } } = await res.json()
     code = body.error?.code ?? body.error?.type ?? code
+    param = typeof body.error?.param === 'string' ? body.error.param.slice(0, 40) : null
   } catch {
     // keep the generic code
   }
-  return new OpenAIError(res.status, code)
+  return new OpenAIError(res.status, code, param)
 }
 
 // ---------- Roadmap (Responses API + Structured Outputs) ----------
@@ -172,11 +177,42 @@ function normalizeRoadmap(raw: unknown): Roadmap {
 
 // ---------- Poster (Images API: edit) ----------
 
+/** A high-quality 1024×1536 edit usually takes 1–3 minutes. */
+export const EDIT_TIMEOUT_MS = 270_000
+
 function base64ToBytes(b64: string): Uint8Array {
   const bin = atob(b64)
   const out = new Uint8Array(bin.length)
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
   return out
+}
+
+/**
+ * Optional edit settings, dropped one by one if the configured model rejects them:
+ * - input_fidelity "high" keeps the child's face, so the portrait looks like this child grown up
+ *   (without it the model only loosely follows the photo).
+ * - moderation "low" stops ordinary photos of children being blocked as false positives;
+ *   the prompt itself stays wholesome and OpenAI's usage policies still apply.
+ */
+const OPTIONAL_EDIT_PARAMS: Record<string, string> = { input_fidelity: 'high', moderation: 'low' }
+
+function editForm(
+  env: Env,
+  photo: { data: ArrayBuffer; type: string; filename: string },
+  prompt: string,
+  optional: Record<string, string>,
+): FormData {
+  const form = new FormData()
+  form.set('model', env.OPENAI_IMAGE_MODEL)
+  form.set('prompt', prompt)
+  form.append('image[]', new Blob([photo.data], { type: photo.type }), photo.filename)
+  form.set('size', '1024x1536')
+  form.set('quality', env.OPENAI_IMAGE_QUALITY || 'high')
+  form.set('output_format', 'jpeg')
+  form.set('output_compression', '90')
+  form.set('n', '1')
+  for (const [k, v] of Object.entries(optional)) form.set(k, v)
+  return form
 }
 
 /**
@@ -187,26 +223,29 @@ export async function generatePosterImage(
   env: Env,
   photo: { data: ArrayBuffer; type: string; filename: string },
   prompt: string,
+  signal: AbortSignal = AbortSignal.timeout(EDIT_TIMEOUT_MS),
 ): Promise<Uint8Array> {
-  const form = new FormData()
-  form.set('model', env.OPENAI_IMAGE_MODEL)
-  form.set('prompt', prompt)
-  form.append('image[]', new Blob([photo.data], { type: photo.type }), photo.filename)
-  form.set('size', '1024x1536')
-  form.set('quality', env.OPENAI_IMAGE_QUALITY || 'high')
-  form.set('output_format', 'jpeg')
-  form.set('output_compression', '90')
-  form.set('n', '1')
-
-  const res = await fetch(`${API}/images/edits`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` },
-    body: form,
-    signal: AbortSignal.timeout(300_000),
-  })
-  if (!res.ok) throw await failure(res)
-  const data: { data?: Array<{ b64_json?: string }> } = await res.json()
-  const b64 = data.data?.[0]?.b64_json
-  if (!b64) throw new OpenAIError(200, 'no_image')
-  return base64ToBytes(b64)
+  const optional = { ...OPTIONAL_EDIT_PARAMS }
+  for (;;) {
+    const res = await fetch(`${API}/images/edits`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` },
+      body: editForm(env, photo, prompt, optional),
+      signal,
+    })
+    if (!res.ok) {
+      const err = await failure(res)
+      // A model that does not take an optional setting: retry once per setting without it.
+      const rejected = err.status === 400 && err.param && err.param in optional ? err.param : null
+      if (rejected) {
+        delete optional[rejected]
+        continue
+      }
+      throw err
+    }
+    const data: { data?: Array<{ b64_json?: string }> } = await res.json()
+    const b64 = data.data?.[0]?.b64_json
+    if (!b64) throw new OpenAIError(200, 'no_image')
+    return base64ToBytes(b64)
+  }
 }
