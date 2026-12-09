@@ -55,6 +55,8 @@ export default function ShareImages({ title }: { title: string }) {
       schoolName: t.school.name,
       tagline: t.school.tagline,
       contactLine: `${t.school.website}  •  ${t.school.phone}`,
+      phone: `${t.contact.phoneLabel}: ${t.school.phone}`,
+      address: `${t.contact.addressLabel}: ${t.school.address}`,
       roadmapTitle: t.admissionFlow.render.roadmapTitle,
       monthLabel: (n: number) => `${t.admissionFlow.render.month} ${formatNumber(n, lang)}`,
       futureTitle: fill(t.admissionFlow.result.poster.future, { profession }),

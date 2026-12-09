@@ -186,12 +186,13 @@ Each item below is hidden on the site until it is filled in.
 # Future Thinkers page and presentation (`/future-thinkers`)
 
 **Two parts:**
-- **`/future-thinkers`** is an ordinary page of the site (navbar and footer), reached from **Future Thinkers** in the footer's Quick links. It covers the problem, our approach and how the system works, a day in the life, the five pilot policies, research and measurement, benefits for parents, and the team. It has a **View the presentation** button, a "View slide N" link in each section, and a "Go to any slide" list of all 14 slides.
+- **`/future-thinkers`** is an ordinary page of the site (navbar and footer), reached from **Future Thinkers** in the footer's Quick links. It covers the problem, our approach and how the system works, a day in the life, the five pilot policies, research and measurement, benefits for parents, and the team. It has a **View the presentation** button, a "View slide N" link in each section, and a "Go to any slide" list of all 15 slides.
 - **`/future-thinkers/presentation`** is the full-screen deck. Its **Back** button (top left) returns to the page.
+  - **Slide 2, "At a glance"** (new, `OverviewSlide` / `OverviewLayout`): the whole pitch on one slide, in three cards: **The problem → Our solution → Admit your child to IKS: what they get**, plus an "Admission open for 2027" line. The benefits card opens with a highlighted box of three **school services from the school** (not the research files): arrival and leaving alerts by WhatsApp or SMS, results published online, and CCTV camera access for guardians. Below it are six short benefits summarised from the benefits slide and `whyUs` (titles only, to fit). The same three services are the first three of eight points on the **For parents** slide (slide 13, now four columns) and in the matching web page section; the note box there spans the full width.
 
 Both are built from the same text (`slides.ts`), so they always say the same thing.
 
-The deck is a 14-slide presentation for parents and directors: "Future Thinkers: The Next Einzo Project — Tablab Research × Ideal Kindergarten School". It is in English and Bangla. All text comes from the two research files in `frontend/src/future_thinkers/` (the research direction and the five-policy pilot design). The research has not started yet (baseline Jan–Feb 2027), so every slide describes plans and goals, never results. Items marked [Check] in the policy file are not used, and there are no IQ claims or invented numbers.
+The deck is a 15-slide presentation for parents and directors: "Future Thinkers: The Next Einzo Project — Tablab Research × Ideal Kindergarten School". It is in English and Bangla. All text comes from the two research files in `frontend/src/future_thinkers/` (the research direction and the five-policy pilot design). The research has not started yet (baseline Jan–Feb 2027), so every slide describes plans and goals, never results. Items marked [Check] in the policy file are not used, and there are no IQ claims or invented numbers.
 
 ## Files
 - **New, `src/future_thinkers/`**:
@@ -205,7 +206,7 @@ The deck is a 14-slide presentation for parents and directors: "Future Thinkers:
     - On each change, focus moves to the new slide's heading, and an `aria-live` region announces it.
   - `components/`:
     - `SlideFrame`: the slide shell, `aria-roledescription="slide"`.
-    - `DeckControls`: prev/next with a "3 / 14" counter, the Back link, the language toggle and the full-screen button.
+    - `DeckControls`: prev/next with a "3 / 15" counter, the Back link, the language toggle and the full-screen button.
     - `ProgressBar`.
     - `layouts.tsx`: cover, problem, statement, evidence + timeline, story, system diagram, policy, benefits, team, call to action.
     - `icons.ts`, `tints.ts`.

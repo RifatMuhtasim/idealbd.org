@@ -4,6 +4,7 @@ import type { Lang } from '../data/content'
 /** The order the slides are shown in. Keys match `Deck` in slides.ts (checked there). */
 export const SLIDE_ORDER = [
   'cover',
+  'overview',
   'problem',
   'solution',
   'evidence',
@@ -37,6 +38,7 @@ export const slideNumber = (key: SlideKey) => SLIDE_ORDER.indexOf(key) + 1
 export const SLIDE_NAMES: Record<Lang, Record<SlideKey, string>> = {
   en: {
     cover: 'Introduction',
+    overview: 'At a glance',
     problem: 'The problem',
     solution: 'Our approach',
     evidence: 'Data and evidence',
@@ -53,6 +55,7 @@ export const SLIDE_NAMES: Record<Lang, Record<SlideKey, string>> = {
   },
   bn: {
     cover: 'পরিচিতি',
+    overview: 'এক নজরে',
     problem: 'সমস্যা',
     solution: 'আমাদের পথ',
     evidence: 'তথ্য ও প্রমাণ',

@@ -189,7 +189,7 @@ function base64ToBytes(b64: string): Uint8Array {
 
 /**
  * Optional edit settings, dropped one by one if the configured model rejects them:
- * - input_fidelity "high" keeps the child's face, so the portrait looks like this child grown up
+ * - input_fidelity "high" keeps the child's real face, so the poster is clearly this child (same age), just dressed up
  *   (without it the model only loosely follows the photo).
  * - moderation "low" stops ordinary photos of children being blocked as false positives;
  *   the prompt itself stays wholesome and OpenAI's usage policies still apply.

@@ -275,7 +275,7 @@ export default function FutureThinkersPage() {
       {/* For parents */}
       <Section tone="tint" labelledBy="ft-benefits">
         <SectionHeading id="ft-benefits" eyebrow={d.benefits.eyebrow} title={d.benefits.title} subtitle={d.benefits.intro} />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {d.benefits.points.map((x) => (
             <li key={x.title} className="flex gap-4 rounded-2xl bg-white p-6 ring-1 ring-brand-100">
               <DeckIconBadge icon={x.icon} />
@@ -285,7 +285,7 @@ export default function FutureThinkersPage() {
               </div>
             </li>
           ))}
-          <li className="flex flex-col justify-center gap-2 rounded-2xl border border-dashed border-brand-300 p-6 text-sm text-brand-800">
+          <li className="flex flex-col justify-center gap-2 rounded-2xl border border-dashed border-brand-300 p-6 text-sm text-brand-800 sm:col-span-2 xl:col-span-4 lg:flex-row lg:gap-8">
             <p>{d.benefits.goalNote}</p>
             <p>{d.benefits.fairNote}</p>
           </li>

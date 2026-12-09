@@ -8,6 +8,10 @@ export type RenderStrings = {
   schoolName: string
   tagline: string
   contactLine: string
+  /** Labelled school mobile line, e.g. "Phone: 01728-112-030". Printed at the bottom of the future poster. */
+  phone: string
+  /** Labelled school address line. Printed at the bottom of the future poster. */
+  address: string
   roadmapTitle: string
   /** e.g. "Month {n}" already localized as a function of the month number. */
   monthLabel: (n: number) => string
@@ -84,6 +88,50 @@ function footer(ctx: CanvasRenderingContext2D, d: RenderData, w: number, h: numb
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText(d.strings.contactLine, w / 2, h - barH / 2 + 4)
+}
+
+/**
+ * Taller branded bar for the future poster: school logo on the left, then the school name,
+ * mobile number and location, so every shared poster carries the school's contact details.
+ */
+function posterFooter(ctx: CanvasRenderingContext2D, d: RenderData, a: RenderAssets, w: number, h: number, barH: number) {
+  const top = h - barH
+  ctx.fillStyle = C.brand950
+  ctx.fillRect(0, top, w, barH)
+  ctx.fillStyle = C.accent
+  ctx.fillRect(0, top, w, 8)
+
+  const pad = 50
+  const logoH = barH - 50
+  const logoW = a.logo ? (logoH * (a.logo.naturalWidth || 1)) / (a.logo.naturalHeight || 1) : 0
+  if (a.logo) {
+    // White disc behind the logo so its dark parts stay visible on the dark bar.
+    ctx.save()
+    ctx.fillStyle = C.white
+    roundRect(ctx, pad - 10, top + 8 + (barH - 8 - logoH - 20) / 2, logoW + 20, logoH + 20, 24)
+    ctx.fill()
+    ctx.restore()
+    ctx.drawImage(a.logo, pad, top + 8 + (barH - 8 - logoH) / 2, logoW, logoH)
+  }
+  const tx = pad + (a.logo ? logoW + 40 : 0)
+  const maxW = w - tx - pad
+  const lines: Array<{ text: string; weight: number; size: number; font: string; color: string }> = [
+    { text: d.strings.schoolName, weight: 800, size: 40, font: d.fonts.display, color: C.white },
+    { text: d.strings.phone, weight: 700, size: 32, font: d.fonts.body, color: C.accent },
+    { text: d.strings.address, weight: 600, size: 26, font: d.fonts.body, color: 'rgba(255,255,255,0.85)' },
+  ]
+  const sizes = lines.map((l) => fitSize(ctx, l.text, maxW, l.size, 18, l.weight, l.font))
+  const gap = 12
+  const blockH = sizes.reduce((sum, s) => sum + s, 0) + gap * (lines.length - 1)
+  let y = top + 8 + (barH - 8 - blockH) / 2
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'top'
+  lines.forEach((l, i) => {
+    setFont(ctx, l.weight, sizes[i], l.font)
+    ctx.fillStyle = l.color
+    ctx.fillText(l.text, tx, y)
+    y += sizes[i] + gap
+  })
 }
 
 /** White framed portrait with a soft shadow. */
@@ -250,11 +298,11 @@ export function drawPoster(d: RenderData, a: RenderAssets): HTMLCanvasElement {
   const H = 1350
   const { canvas, ctx } = createCanvas(W, H)
   background(ctx, W, H)
-  header(ctx, d, a, 44, 110, 48)
-  if (a.portrait) portraitFrame(ctx, a.portrait, 150, 190, 780, 760)
-  ribbon(ctx, d, 540, 950, 960, 60)
-  studentLines(ctx, d, 1035, 60, true)
-  footer(ctx, d, W, H)
+  // The dressed-up photo is the hero; logo and contact details sit in the bar at the bottom.
+  if (a.portrait) portraitFrame(ctx, a.portrait, 150, 40, 780, 820)
+  ribbon(ctx, d, 540, 860, 960, 56)
+  studentLines(ctx, d, 925, 56, true)
+  posterFooter(ctx, d, a, W, H, 200)
   return canvas
 }
 

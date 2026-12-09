@@ -28,6 +28,8 @@ export async function renderImages(input: RenderInput): Promise<RenderedImages> 
     input.strings.schoolName,
     input.strings.tagline,
     input.strings.contactLine,
+    input.strings.phone,
+    input.strings.address,
     input.strings.roadmapTitle,
     input.strings.futureTitle,
     input.strings.reason,

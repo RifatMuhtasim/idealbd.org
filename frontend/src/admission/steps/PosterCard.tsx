@@ -1,5 +1,6 @@
-import { Paintbrush, Palette, RotateCcw, Sparkles, Star } from 'lucide-react'
+import { MapPin, Paintbrush, Palette, Phone, RotateCcw, Sparkles, Star } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { LOGO_MARK_SVG } from '../../brand'
 import { formatNumber } from '../../format'
 import { useLang } from '../../lang-context'
 import Button from '../components/Button'
@@ -81,20 +82,35 @@ export default function PosterCard() {
 
       {poster.status === 'ready' && poster.imageUrl && (
         <figure className="mt-5">
-          <div className="relative mx-auto max-w-sm">
+          <div className="relative mx-auto max-w-sm overflow-hidden rounded-3xl shadow-lg ring-8 ring-accent/30">
             <img
               src={poster.imageUrl}
               alt={fill(p.alt, { name: student?.name ?? '', profession })}
               width={1024}
               height={1536}
-              className="aspect-[2/3] w-full rounded-3xl object-cover shadow-lg ring-8 ring-accent/30"
+              className="aspect-[2/3] w-full object-cover"
             />
-            <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-brand-700 px-5 py-2 font-display text-lg font-extrabold whitespace-nowrap text-white shadow-lg">
+            <span className="absolute top-4 left-1/2 -translate-x-1/2 rounded-full bg-brand-700 px-5 py-2 font-display text-lg font-extrabold whitespace-nowrap text-white shadow-lg">
               {fill(p.future, { profession })}
             </span>
+            {/* School branding on the bottom of the poster: logo, mobile number and location. */}
+            <div className="flex items-center gap-3 border-t-4 border-accent bg-brand-950 px-4 py-3 text-left text-white">
+              <img src={LOGO_MARK_SVG} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-full bg-white p-0.5" />
+              <div className="min-w-0 text-sm leading-snug">
+                <p className="font-display font-extrabold">{t.school.name}</p>
+                <p className="flex items-center gap-1.5 font-semibold text-accent">
+                  <Phone aria-hidden className="h-3.5 w-3.5 shrink-0" />
+                  {t.school.phone}
+                </p>
+                <p className="flex items-start gap-1.5 text-white/85">
+                  <MapPin aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  {t.school.address}
+                </p>
+              </div>
+            </div>
           </div>
           {poster.reason && (
-            <figcaption className="mt-8 flex items-start justify-center gap-2 text-center font-semibold text-ink/70">
+            <figcaption className="mt-5 flex items-start justify-center gap-2 text-center font-semibold text-ink/70">
               <Star aria-hidden className="mt-1 h-4 w-4 shrink-0 text-accent-800" />
               {poster.reason[lang]}
             </figcaption>
