@@ -18,6 +18,7 @@
 | **Principal Investigator** | **Khandokar Rifat Muhtasim** | CEO, Tablab Research |
 | Co-Investigator | Rupak Kanti Deb | CEO, StudyInfo.app |
 | Co-Investigator | Mohammed Arosh Ali | Director, Ideal Kindergarten School |
+| Co-Investigator | MD Azizul Hakim Rahi | CEO, Blue Skye International |
 
 ---
 

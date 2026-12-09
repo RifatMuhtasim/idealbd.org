@@ -1,6 +1,7 @@
 import {
   BookOpen,
   Brain,
+  Cctv,
   ClipboardCheck,
   Clock,
   FileText,
@@ -8,6 +9,7 @@ import {
   Handshake,
   HeartHandshake,
   Eye,
+  FileCheck,
   Layers,
   LayoutDashboard,
   Lock,
@@ -61,4 +63,6 @@ export const DECK_ICONS: Record<DeckIcon, LucideIcon> = {
   flask: FlaskConical,
   sprout: Sprout,
   pencil: PencilLine,
+  cctv: Cctv,
+  results: FileCheck,
 }

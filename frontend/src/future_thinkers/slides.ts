@@ -42,6 +42,8 @@ export type DeckIcon =
   | 'flask'
   | 'sprout'
   | 'pencil'
+  | 'cctv'
+  | 'results'
 
 export type IconText = { icon: DeckIcon; title: string; text: string }
 /** A point with the document it comes from, shown in small type under the point. */
@@ -58,6 +60,17 @@ export type CoverSlide = Base & {
   note: string
   /** Labels on the cover's two-circle drawing. */
   venn: { science: string; art: string; child: string }
+}
+
+/** One-slide summary: the problem, our solution, and what a child gets from admission to IKS. */
+export type OverviewSlide = Base & {
+  kind: 'overview'
+  problem: { title: string; points: string[] }
+  solution: { title: string; text: string; points: string[] }
+  /** `services`: school services for guardians (from the school), in a highlighted box above `points`. Points are titles only. */
+  benefits: { title: string; services: IconText[]; points: { icon: DeckIcon; title: string }[] }
+  /** Short admission line, from the cta slide. */
+  admissionNote: string
 }
 
 export type PointsSlide = Base & {
@@ -146,6 +159,7 @@ export type CtaSlide = Base & {
 
 export type Slide =
   | CoverSlide
+  | OverviewSlide
   | PointsSlide
   | StatementSlide
   | EvidenceSlide
@@ -159,6 +173,7 @@ export type Slide =
 /** Every slide in the deck. Both languages must have every key, with every field. */
 export type Deck = {
   cover: CoverSlide
+  overview: OverviewSlide
   problem: PointsSlide
   solution: StatementSlide
   evidence: EvidenceSlide
@@ -250,7 +265,7 @@ const enUi: DeckUi = {
     crumb: 'Future Thinkers',
     viewPresentation: 'View the presentation',
     viewSlide: 'View slide {n}',
-    presentationNote: '14 slides in English and Bangla, for a phone, laptop or projector.',
+    presentationNote: '15 slides in English and Bangla, for a phone, laptop or projector.',
     policiesEyebrow: 'Five pilot policies',
     policiesTitle: 'What we will test first',
     policiesSub: 'Five ideas from Bangladesh’s own education policy, each tried carefully and measured fairly at our school.',
@@ -287,7 +302,7 @@ const bnUi: DeckUi = {
     crumb: 'ফিউচার থিংকার্স',
     viewPresentation: 'উপস্থাপনা দেখুন',
     viewSlide: 'স্লাইড {n} দেখুন',
-    presentationNote: 'বাংলা ও ইংরেজিতে ১৪টি স্লাইড, মোবাইল, ল্যাপটপ বা প্রজেক্টরের জন্য।',
+    presentationNote: 'বাংলা ও ইংরেজিতে ১৫টি স্লাইড, মোবাইল, ল্যাপটপ বা প্রজেক্টরের জন্য।',
     policiesEyebrow: 'পাঁচটি পাইলট নীতি',
     policiesTitle: 'প্রথমে আমরা যা যাচাই করব',
     policiesSub: 'বাংলাদেশের নিজস্ব শিক্ষানীতির পাঁচটি ভাবনা, আমাদের স্কুলে যত্ন নিয়ে চালানো ও ন্যায্যভাবে মাপা হবে।',
@@ -310,6 +325,44 @@ const en: Deck = {
     // RD "Role of Ideal Kindergarten School": first research site (pilot school).
     note: 'Ideal Kindergarten School is the first pilot school of the project.',
     venn: { science: 'Thinks like a scientist', art: 'Creates like an artist', child: 'Einzo' },
+  },
+
+  // Summary of the problem, solution and benefits slides below (plus whyUs in content.ts). No new claims.
+  overview: {
+    kind: 'overview',
+    eyebrow: 'At a glance',
+    title: 'Problem, solution, and what your child gets',
+    problem: {
+      title: 'The problem',
+      points: [
+        'Classes of 40–60 children leave little time for each child.',
+        'Over 60% of Class 3 children are below grade level in maths, yet all learn from one book.',
+        'Lessons lean on memorising, so children ask few questions.',
+      ],
+    },
+    solution: {
+      title: 'Our solution',
+      text: 'AI as a personal helper for every teacher, so every child gets the next right step.',
+      points: ['Paper first, screen last', 'Teacher reviews everything', 'Fair, measured comparison'],
+    },
+    benefits: {
+      title: 'Admit your child to IKS: what they get',
+      // From the school (Dec 2026), not the research files: school services, not part of the study.
+      services: [
+        { icon: 'phone', title: 'Arrival and leaving alerts', text: 'by WhatsApp or SMS' },
+        { icon: 'results', title: 'Results published online', text: 'check them from anywhere' },
+        { icon: 'cctv', title: 'CCTV camera access', text: 'for guardians' },
+      ],
+      points: [
+        { icon: 'target', title: 'Attention at your child’s own level' },
+        { icon: 'heart', title: 'Progress updates, no labels or ranks' },
+        { icon: 'sprout', title: 'Learning through play and questions' },
+        { icon: 'school', title: 'Teachers trained by Tablab Research' },
+        { icon: 'clock', title: 'Safe, limited screen time' },
+        { icon: 'sparkles', title: 'New learning tools first, as pilot school' },
+      ],
+    },
+    admissionNote: 'Admission open for 2027: Play to Class 5',
   },
 
   // RD §1 Background, H1; PP §3.2, §3.3, §4.3, §7.1, §7.5.
@@ -574,6 +627,10 @@ const en: Deck = {
     title: 'What your child gains',
     intro: 'What being a Future Thinkers pilot school means for your family.',
     points: [
+      // From the school (Dec 2026), not the research files: a school service, not part of the study.
+      { icon: 'phone', title: 'Arrival and leaving alerts', text: 'A WhatsApp or SMS message when your child arrives at school, and again when they leave.' },
+      { icon: 'results', title: 'Results published online', text: 'See your child’s results online, from anywhere.' },
+      { icon: 'cctv', title: 'CCTV camera access', text: 'Guardians get access to the school’s CCTV cameras.' },
       { icon: 'target', title: 'Personal attention', text: 'Work and help matched to your child’s own level, in every lesson.' },
       { icon: 'heart', title: 'Regular progress updates', text: 'What your child is practising and how they are growing, without labels, scores or ranks.' },
       { icon: 'clock', title: 'Safe, limited screen time', text: 'Most activities use paper only. Any screen use is short, capped, logged and supervised.' },
@@ -594,6 +651,7 @@ const en: Deck = {
       { role: 'Principal Investigator', name: 'Khandokar Rifat Muhtasim', position: 'CEO, Tablab Research' },
       { role: 'Co-Investigator', name: 'Rupak Kanti Deb', position: 'CEO, StudyInfo.app' },
       { role: 'Co-Investigator', name: 'Mohammed Arosh Ali', position: 'Director, Ideal Kindergarten School' },
+      { role: 'Co-Investigator', name: 'MD Azizul Hakim Rahi', position: 'CEO, Blue Skye International' },
     ],
     principlesTitle: 'Our five promises',
     principles: [
@@ -623,13 +681,49 @@ const bn: Deck = {
   cover: {
     kind: 'cover',
     eyebrow: 'একটি গবেষণা অংশীদারত্ব',
-    title: 'ফিউচার থিংকার্স: দ্য নেক্সট আইনজো প্রজেক্ট',
-    tagline: 'আইনজো = আইনস্টাইন × পিকাসো',
+    title: 'Future Thinkers: The Next Einzo Project',
+    tagline: 'Einzo = আইনস্টাইন × পিকাসো',
     taglineSub: 'যে শিশু ভাবে বিজ্ঞানীর মতো, আর সৃষ্টি করে শিল্পীর মতো।',
     partnerA: 'ট্যাবল্যাব রিসার্চ',
     partnerB: 'আইডিয়াল কিন্ডারগার্টেন স্কুল',
     note: 'এই প্রকল্পের প্রথম পাইলট স্কুল আইডিয়াল কিন্ডারগার্টেন স্কুল।',
-    venn: { science: 'ভাবে বিজ্ঞানীর মতো', art: 'সৃষ্টি করে শিল্পীর মতো', child: 'আইনজো' },
+    venn: { science: 'ভাবে বিজ্ঞানীর মতো', art: 'সৃষ্টি করে শিল্পীর মতো', child: 'Einzo' },
+  },
+
+  overview: {
+    kind: 'overview',
+    eyebrow: 'এক নজরে',
+    title: 'সমস্যা, সমাধান আর আপনার সন্তান যা পাবে',
+    problem: {
+      title: 'সমস্যা',
+      points: [
+        '৪০–৬০ জন শিশুর ক্লাসে প্রতিটি শিশুর জন্য সময় খুব কম।',
+        'তৃতীয় শ্রেণির ৬০%-এর বেশি শিশু গণিতে শ্রেণি-মানের নিচে, অথচ সবাই একই বই থেকে পড়ে।',
+        'পাঠ মুখস্থনির্ভর, তাই শিশুরা খুব কম প্রশ্ন করে।',
+      ],
+    },
+    solution: {
+      title: 'আমাদের সমাধান',
+      text: 'প্রত্যেক শিক্ষকের পাশে ব্যক্তিগত সহকারী হিসেবে এআই, যাতে প্রতিটি শিশু পায় তার সঠিক পরের ধাপ।',
+      points: ['আগে কাগজ, পর্দা শেষে', 'সবকিছু শিক্ষক যাচাই করেন', 'ন্যায্য ও পরিমাপযোগ্য তুলনা'],
+    },
+    benefits: {
+      title: 'আইডিয়াল কিন্ডারগার্টেনে ভর্তির সুবিধা',
+      services: [
+        { icon: 'phone', title: 'স্কুলে পৌঁছানো ও ছুটির বার্তা', text: 'হোয়াটসঅ্যাপ বা এসএমএসে' },
+        { icon: 'results', title: 'অনলাইনে ফলাফল প্রকাশ', text: 'যেকোনো জায়গা থেকে দেখুন' },
+        { icon: 'cctv', title: 'সিসিটিভি ক্যামেরা দেখার সুযোগ', text: 'অভিভাবকদের জন্য' },
+      ],
+      points: [
+        { icon: 'target', title: 'সন্তানের নিজের স্তর অনুযায়ী মনোযোগ' },
+        { icon: 'heart', title: 'তকমা বা স্থান ছাড়া অগ্রগতির খবর' },
+        { icon: 'sprout', title: 'খেলা ও প্রশ্নের মাধ্যমে শেখা' },
+        { icon: 'school', title: 'ট্যাবল্যাব রিসার্চের প্রশিক্ষিত শিক্ষক' },
+        { icon: 'clock', title: 'নিরাপদ ও সীমিত পর্দার সময়' },
+        { icon: 'sparkles', title: 'পাইলট স্কুল হিসেবে নতুন সরঞ্জাম আগে' },
+      ],
+    },
+    admissionNote: 'শিক্ষাবর্ষ ২০২৭-এ ভর্তি চলছে: প্লে থেকে পঞ্চম শ্রেণি',
   },
 
   problem: {
@@ -883,6 +977,9 @@ const bn: Deck = {
     title: 'আপনার সন্তান যা পাবে',
     intro: 'ফিউচার থিংকার্স পাইলট স্কুল হওয়ার মানে আপনার পরিবারের জন্য কী।',
     points: [
+      { icon: 'phone', title: 'স্কুলে পৌঁছানো ও ছুটির বার্তা', text: 'সন্তান স্কুলে পৌঁছালে ও ছুটির পর বের হলে হোয়াটসঅ্যাপ বা এসএমএসে বার্তা।' },
+      { icon: 'results', title: 'অনলাইনে ফলাফল প্রকাশ', text: 'সন্তানের ফলাফল অনলাইনে, যেকোনো জায়গা থেকে দেখুন।' },
+      { icon: 'cctv', title: 'সিসিটিভি ক্যামেরা দেখার সুযোগ', text: 'অভিভাবকেরা স্কুলের সিসিটিভি ক্যামেরা দেখার সুযোগ পাবেন।' },
       { icon: 'target', title: 'ব্যক্তিগত মনোযোগ', text: 'প্রতিটি ক্লাসে আপনার সন্তানের নিজের স্তর অনুযায়ী কাজ ও সাহায্য।' },
       { icon: 'heart', title: 'নিয়মিত অগ্রগতির খবর', text: 'আপনার সন্তান কী অনুশীলন করছে ও কীভাবে বেড়ে উঠছে, কোনো তকমা, নম্বর বা স্থান ছাড়া।' },
       { icon: 'clock', title: 'নিরাপদ ও সীমিত পর্দার সময়', text: 'বেশির ভাগ কাজ শুধু কাগজে। পর্দার ব্যবহার সংক্ষিপ্ত, সীমিত, লিপিবদ্ধ ও তত্ত্বাবধানে।' },
@@ -902,6 +999,7 @@ const bn: Deck = {
       { role: 'প্রধান গবেষক', name: 'খন্দকার রিফাত মুহতাসিম', position: 'সিইও, ট্যাবল্যাব রিসার্চ' },
       { role: 'সহ-গবেষক', name: 'রুপক কান্তি দেব', position: 'সিইও, StudyInfo.app' },
       { role: 'সহ-গবেষক', name: 'মোহাম্মদ আরশ আলী', position: 'পরিচালক, আইডিয়াল কিন্ডারগার্টেন স্কুল' },
+      { role: 'সহ-গবেষক', name: 'মো. আজিজুল হাকিম রাহী', position: 'সিইও, ব্লু স্কাই ইন্টারন্যাশনাল' },
     ],
     principlesTitle: 'আমাদের পাঁচটি অঙ্গীকার',
     principles: [

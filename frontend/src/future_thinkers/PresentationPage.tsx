@@ -12,6 +12,7 @@ import {
   CtaLayout,
   DiagramLayout,
   EvidenceLayout,
+  OverviewLayout,
   PointsLayout,
   PolicyLayout,
   StatementLayout,
@@ -75,6 +76,8 @@ function SlideBody({ slide, ui }: { slide: Slide; ui: DeckUi }) {
   switch (slide.kind) {
     case 'cover':
       return <CoverLayout slide={slide} ui={ui} />
+    case 'overview':
+      return <OverviewLayout slide={slide} ui={ui} />
     case 'points':
       return <PointsLayout slide={slide} ui={ui} />
     case 'statement':

@@ -107,14 +107,19 @@ export function pickProfession(results: SkillResults, random = Math.random): { i
   return { id: entries[0][0], reason: reasonFor(top) }
 }
 
-/** The wholesome image-edit prompt for the poster. */
+/**
+ * The wholesome image-edit prompt for the poster. The child stays the same child, at the same age:
+ * only the clothes, props and background change (a little "dress-up" in the profession's outfit).
+ */
 export function posterPrompt(id: ProfessionId): string {
   const p = PROFESSIONS[id]
   return [
-    `A joyful, high-quality illustrated portrait of this child as a young adult ${p.attire}.`,
-    'Keep the same facial features, face shape, skin tone, eye shape and hairstyle so the person is clearly recognisable as this child grown up.',
-    'Professional attire, warm confident smile, chest-up portrait, bright clean softly lit background in warm pastel colours.',
-    'Wholesome, respectful, modest and age-appropriate. Semi-realistic digital painting style.',
-    'No text, no letters, no numbers, no logos, no watermark.',
+    `Dress up the child in this photo as a little ${p.attire}, in a child-sized outfit that fits them properly.`,
+    'This is the same child at the same age as in the photo: do NOT make them older, taller or more grown-up.',
+    "Keep the child's real face exactly as it is: same age, same face, facial features, face shape, skin tone, eyes, nose, mouth, expression and hairstyle.",
+    'Only change the clothes, the props and the background.',
+    'Chest-up portrait, warm happy look, bright clean softly lit background in warm pastel colours, natural photo-realistic finish.',
+    'Wholesome, respectful, modest and age-appropriate.',
+    'Leave the bottom fifth of the picture calm and uncluttered. No text, no letters, no numbers, no logos, no watermark.',
   ].join(' ')
 }

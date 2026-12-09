@@ -13,6 +13,7 @@ import type {
   DeckUi,
   DiagramSlide,
   EvidenceSlide,
+  OverviewSlide,
   PointsSlide,
   PolicySlide,
   StatementSlide,
@@ -110,7 +111,90 @@ export function CoverLayout({ slide }: P<CoverSlide>) {
   )
 }
 
-/* ------------------------------------------------------------------ 2. Problem */
+/* ------------------------------------------------------------------ 2. At a glance */
+
+/** The whole pitch on one slide: problem → solution → what a child gets from admission to IKS. */
+export function OverviewLayout({ slide }: P<OverviewSlide>) {
+  const coral = TINTS.coral
+  const sky = TINTS.sky
+  return (
+    <Body className="gap-4 @4xl:gap-3">
+      <div className="grid gap-4 @4xl:grid-cols-[1fr_1fr_1.75fr] @4xl:gap-7">
+        {/* 1. Problem */}
+        <section className={cx('relative rounded-2xl p-4 ring-1 @4xl:p-5', coral.soft, coral.ring)}>
+          <div className="flex items-center gap-3">
+            <DeckIconBadge icon="question" size="sm" className="bg-white" />
+            <h2 className="font-display text-lg font-bold text-ink">{slide.problem.title}</h2>
+          </div>
+          <ul className="mt-3 space-y-2">
+            {slide.problem.points.map((p) => (
+              <li key={p} className="flex gap-2 leading-snug text-ink/85">
+                <X aria-hidden className="mt-0.5 h-4.5 w-4.5 shrink-0 text-danger" />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <ArrowRight aria-hidden className="absolute top-1/2 -right-[1.4rem] z-10 hidden h-5 w-5 -translate-y-1/2 text-brand-500 @4xl:block" />
+        </section>
+
+        {/* 2. Solution */}
+        <section className={cx('relative rounded-2xl p-4 ring-1 @4xl:p-5', sky.soft, sky.ring)}>
+          <div className="flex items-center gap-3">
+            <DeckIconBadge icon="sparkles" size="sm" className="bg-white" />
+            <h2 className="font-display text-lg font-bold text-ink">{slide.solution.title}</h2>
+          </div>
+          <p className="mt-3 leading-snug font-semibold text-ink">{slide.solution.text}</p>
+          <ul className="mt-3 space-y-1.5">
+            {slide.solution.points.map((p) => (
+              <li key={p} className="flex gap-2 text-sm leading-snug font-medium text-ink/85">
+                <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-leaf-700" />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <ArrowRight aria-hidden className="absolute top-1/2 -right-[1.4rem] z-10 hidden h-5 w-5 -translate-y-1/2 text-brand-500 @4xl:block" />
+        </section>
+
+        {/* 3. What a child gets from admission to IKS */}
+        <section className="relative overflow-hidden rounded-2xl bg-leaf-50 p-4 shadow-lg ring-2 shadow-leaf/10 ring-leaf/50">
+          <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-leaf" />
+          <div className="flex items-center gap-3">
+            <DeckIconBadge icon="school" size="sm" className="bg-white" />
+            <h2 className="font-display text-lg leading-snug font-extrabold text-ink @4xl:text-xl">{slide.benefits.title}</h2>
+          </div>
+          <ul className="mt-2 space-y-0.5 rounded-xl bg-white/80 px-2.5 py-1.5 ring-1 ring-leaf/40">
+            {slide.benefits.services.map((b) => (
+              <li key={b.title} className="flex items-center gap-2.5 text-sm leading-snug">
+                <DeckIconBadge icon={b.icon} size="sm" className="h-7 w-7 rounded-lg" />
+                <p>
+                  <span className="font-bold text-ink">{b.title}</span>
+                  <span className="text-ink/75"> · {b.text}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-2.5 grid gap-x-4 gap-y-1.5 @2xl:grid-cols-2">
+            {slide.benefits.points.map((b) => (
+              <li key={b.title} className="flex items-center gap-2.5">
+                <DeckIconBadge icon={b.icon} size="sm" className="h-8 w-8 bg-white" />
+                <p className="leading-snug font-semibold text-ink">{b.title}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p className="inline-flex items-center gap-2 rounded-2xl bg-accent-50 px-4 py-1.5 font-display @4xl:rounded-full font-bold text-accent-800 ring-1 ring-accent/40">
+          <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
+          {slide.admissionNote}
+        </p>
+      </div>
+    </Body>
+  )
+}
+
+/* ------------------------------------------------------------------ 3. Problem */
 
 export function PointsLayout({ slide, ui }: P<PointsSlide>) {
   return (
@@ -133,7 +217,7 @@ export function PointsLayout({ slide, ui }: P<PointsSlide>) {
   )
 }
 
-/* ------------------------------------------------------------------ 3. Solution */
+/* ------------------------------------------------------------------ 4. Solution */
 
 export function StatementLayout({ slide }: P<StatementSlide>) {
   return (
@@ -153,7 +237,7 @@ export function StatementLayout({ slide }: P<StatementSlide>) {
   )
 }
 
-/* ------------------------------------------------------------------ 4. Evidence */
+/* ------------------------------------------------------------------ 5. Evidence */
 
 export function EvidenceLayout({ slide, ui }: P<EvidenceSlide>) {
   return (
@@ -216,7 +300,7 @@ export function EvidenceLayout({ slide, ui }: P<EvidenceSlide>) {
   )
 }
 
-/* ------------------------------------------------------------------ 5. Story */
+/* ------------------------------------------------------------------ 6. Story */
 
 export function StoryLayout({ slide }: P<StorySlide>) {
   return (
@@ -254,7 +338,7 @@ export function StoryLayout({ slide }: P<StorySlide>) {
   )
 }
 
-/* ------------------------------------------------------------------ 6. System */
+/* ------------------------------------------------------------------ 7. System */
 
 export function DiagramLayout({ slide, ui }: P<DiagramSlide>) {
   return (
@@ -297,7 +381,7 @@ export function DiagramLayout({ slide, ui }: P<DiagramSlide>) {
   )
 }
 
-/* ------------------------------------------------------------------ 7–11. Policies */
+/* ------------------------------------------------------------------ 8–12. Policies */
 
 
 export function PolicyLayout({ slide, ui }: P<PolicySlide>) {
@@ -378,23 +462,23 @@ export function PolicyLayout({ slide, ui }: P<PolicySlide>) {
   )
 }
 
-/* ------------------------------------------------------------------ 12. Benefits */
+/* ------------------------------------------------------------------ 13. Benefits */
 
 export function BenefitsLayout({ slide }: P<BenefitsSlide>) {
   return (
-    <Body className="gap-4">
+    <Body className="gap-4 @4xl:gap-3">
       <p className="text-lg text-ink/80">{slide.intro}</p>
-      <ul className="grid gap-3 @2xl:grid-cols-2 @4xl:grid-cols-3 @4xl:gap-4">
+      <ul className="grid gap-3 @2xl:grid-cols-2 @4xl:grid-cols-4">
         {slide.points.map((p) => (
-          <li key={p.title} className="flex gap-3.5 rounded-2xl bg-brand-50/70 p-4 ring-1 ring-brand-100">
-            <DeckIconBadge icon={p.icon} className="bg-white" />
+          <li key={p.title} className="flex gap-3 rounded-2xl bg-brand-50/70 p-3.5 ring-1 ring-brand-100">
+            <DeckIconBadge icon={p.icon} size="sm" className="bg-white" />
             <div>
-              <h2 className="font-display text-lg leading-snug font-bold text-ink">{p.title}</h2>
-              <p className="mt-1 leading-snug text-ink/80">{p.text}</p>
+              <h2 className="font-display text-lg leading-snug font-bold text-ink @4xl:text-base">{p.title}</h2>
+              <p className="mt-1 leading-snug text-ink/80 @4xl:text-sm">{p.text}</p>
             </div>
           </li>
         ))}
-        <li className="flex flex-col justify-center gap-2 rounded-2xl border border-dashed border-brand-300 p-4 text-sm leading-snug text-brand-800">
+        <li className="flex flex-col justify-center gap-2 rounded-2xl border border-dashed border-brand-300 p-4 text-sm leading-snug text-brand-800 @2xl:col-span-2 @4xl:col-span-4 @4xl:flex-row @4xl:gap-6 @4xl:px-5 @4xl:py-2.5">
           <p>{slide.goalNote}</p>
           <p>{slide.fairNote}</p>
         </li>
@@ -403,12 +487,16 @@ export function BenefitsLayout({ slide }: P<BenefitsSlide>) {
   )
 }
 
-/* ------------------------------------------------------------------ 13. Team */
+/* ------------------------------------------------------------------ 14. Team */
+
+/** Leading titles that are not part of the name ("MD Azizul…" → "AH", not "MA"). */
+const NAME_TITLES = new Set(['md', 'md.', 'mohd', 'mohd.', 'মো.', 'মোঃ'])
 
 function initials(name: string) {
   return name
     .split(/\s+/)
     .filter(Boolean)
+    .filter((w, i) => i > 0 || !NAME_TITLES.has(w.toLowerCase()))
     .slice(0, 2)
     .map((w) => w[0])
     .join('')
@@ -458,7 +546,7 @@ export function TeamLayout({ slide }: P<TeamSlide>) {
   )
 }
 
-/* ------------------------------------------------------------------ 14. Call to action */
+/* ------------------------------------------------------------------ 15. Call to action */
 
 export function CtaLayout({ slide }: P<CtaSlide>) {
   const { t } = useLang()
