@@ -46,4 +46,8 @@ app.onError((err, c) => {
 
 export default {
   fetch: app.fetch,
+  // Satisfies Cloudflare Workers Queue consumer check if a queue is attached in the dashboard.
+  async queue(batch) {
+    batch.ackAll()
+  },
 } satisfies ExportedHandler<Env>
