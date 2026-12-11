@@ -132,15 +132,20 @@ export async function generateRoadmapAI(env: Env, input: RoadmapPromptInput, sig
   })
   if (!res.ok) throw await failure(res)
 
-  const data: {
+  let data: {
     status?: string
     output?: Array<{ type: string; content?: Array<{ type: string; text?: string }> }>
-  } = await res.json()
+  }
+  try {
+    data = await res.json()
+  } catch {
+    throw new OpenAIError(200, 'invalid_response_body')
+  }
   if (data.status && data.status !== 'completed') throw new OpenAIError(200, `status_${data.status}`)
   const parts = data.output?.flatMap((o) => (o.type === 'message' ? (o.content ?? []) : [])) ?? []
   if (parts.some((p) => p.type === 'refusal')) throw new OpenAIError(200, 'refusal')
   const text = parts.find((p) => p.type === 'output_text')?.text
-  if (!text) throw new OpenAIError(200, 'empty_output')
+  if (!text || !text.trim()) throw new OpenAIError(200, 'empty_output')
 
   let raw: unknown
   try {
@@ -153,14 +158,22 @@ export async function generateRoadmapAI(env: Env, input: RoadmapPromptInput, sig
 
 const clip = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 
-/** Clips over-long strings and renumbers months, then validates strictly. */
+/** Validates structure, clips over-long strings, renumbers months, and validates strictly with zod. */
 function normalizeRoadmap(raw: unknown): Roadmap {
-  const r = (raw ?? {}) as { summary?: unknown; months?: unknown }
-  const months = Array.isArray(r.months) ? r.months : []
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new OpenAIError(200, 'schema_mismatch')
+  }
+  const r = raw as { summary?: unknown; months?: unknown }
+  if (!Array.isArray(r.months) || r.months.length !== 12) {
+    throw new OpenAIError(200, 'schema_mismatch')
+  }
   const candidate = {
     summary: clip(r.summary, 600),
-    months: months.slice(0, 12).map((m: unknown, i) => {
-      const mm = (m ?? {}) as { theme?: unknown; learn?: unknown; homeActivity?: unknown; milestone?: unknown }
+    months: r.months.map((m: unknown, i) => {
+      if (!m || typeof m !== 'object' || Array.isArray(m)) {
+        throw new OpenAIError(200, 'schema_mismatch')
+      }
+      const mm = m as { theme?: unknown; learn?: unknown; homeActivity?: unknown; milestone?: unknown }
       return {
         month: i + 1,
         theme: clip(mm.theme, 120),
