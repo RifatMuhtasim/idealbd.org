@@ -1,170 +1,483 @@
-# Task: Implement Class-Based Default Learning Roadmaps (Class 1–5) with Automatic AI Fallback
+# Task: Build an Application Management Interface (Application List + Application Profile)
 
-## 1. Context
+## 1. Project Context
 
-Currently, when a student completes the assessment test, the system sends the student's test results to an LLM (AI) model. The AI analyzes the student's performance and generates a personalized Learning Roadmap.
+I want to build an application management interface for **Ideal Kindergarten School (IKS)** within the existing project.
 
-However, there is a critical reliability issue: when the AI API has insufficient credits, reaches its usage limit, experiences an error, or becomes unavailable, the system falls back to a generic default learning sequence.
+The system already collects student admission applications through the online admission process. Student information, photographs, and optional documents are stored in:
 
-We need to replace this generic fallback with a structured, predefined Learning Roadmap for each class, from **Class play, nursery to Class 5**.
+- **Cloudflare D1 (SQLite):** `iks-admissions` database.
+- **D1 table:** `applications`.
+- **Cloudflare R2 Object Storage:** `iks-admission-media` bucket.
+- **Cloudflare Worker:** Existing backend API and R2 media access infrastructure.
 
-The system must always be able to provide a valid Learning Roadmap, even when the AI service is completely unavailable.
+Currently, there is no dedicated frontend interface for viewing submitted applications.
 
-## 2. Tasks
+I want to build two interconnected webpages:
 
-### Task 1: Investigate the Existing Implementation
+1. **Application List:** Displays all submitted admission applications in a structured table.
+2. **Application Profile:** Displays the complete information, photograph, and uploaded documents of an individual applicant.
 
-First, inspect the complete workflow responsible for generating the student's Learning Roadmap.
+The goal is to create a professional, responsive, easy-to-use application management interface.
 
-Identify:
+---
 
-- Where the student's assessment/test results are collected.
-- Which API endpoint sends the results to the backend.
-- Which backend service communicates with the LLM.
-- How the AI-generated Learning Roadmap is processed and stored.
-- How the current default/fallback learning sequence works.
-- How the Learning Roadmap is displayed and made available for download.
+## 2. Important: Inspect the Existing Project Before Implementation
 
-Understand the existing architecture before making any changes.
+Before writing any code:
 
-### Task 2: Create Default Learning Roadmaps for Class 1–5
+1. Explore the existing project structure.
+2. Inspect `wrangler.jsonc` to understand the existing D1 and R2 bindings.
+3. Inspect the D1 migration files and identify the complete schema of the `applications` table.
+4. Inspect the existing Cloudflare Worker API routes, especially:
+   - `worker/routes/applications.ts`
+   - `worker/routes/media.ts`
+5. Understand how application photographs and optional documents are stored in R2.
+6. Identify the existing API response structures, authentication mechanisms, and media-serving methods.
+7. Review the existing frontend architecture, routing, components, styling, and design system.
+8. Review `README.md` and `CHANGES.md` to understand the project's existing conventions and recent changes.
 
-Create five separate, structured, predefined Learning Roadmaps:
-1. play
-2. nursery
-3. Class 1
-4. Class 2
-5. Class 3
-6. Class 4
-7. Class 5
+**Critical requirements:**
+- Reuse the existing project architecture and infrastructure.
+- Do not create a second D1 database or R2 bucket.
+- Do not duplicate existing API functionality.
+- Do not break or modify the existing admission submission process.
+- Do not change unrelated pages or components.
+- Do not invent database columns, API endpoints, R2 object keys, or document fields.
+- Use the actual database schema and existing Worker implementation as the source of truth.
 
-Each roadmap must be appropriate for the student's respective academic level.
+---
 
-**Learning Roadmap requirements:**
+## 3. Page One: Application List
 
-- Include age- and class-appropriate learning activities.
-- Organize learning into logical steps or stages.
-- Include relevant subjects and foundational skills.
-- Define clear learning objectives for each step.
-- Include practical activities and exercises.
-- Progress from basic concepts to more advanced concepts.
-- Maintain an appropriate difficulty level for each class.
-- Make the roadmap educationally meaningful, structured, and achievable.
+Create a new application list webpage.
 
-Do not simply duplicate the same learning steps across all five classes. Each class must have its own appropriate learning progression.
+Suggested route:
 
-Store these predefined roadmaps in a maintainable and reusable structure, following the existing project architecture.
+`/applications`
 
-### Task 3: Implement Intelligent AI Fallback
+### 3.1 Application Table
 
-Update the Learning Roadmap generation workflow with the following logic:
+Fetch all available application records from the existing `iks-admissions` D1 database, using the `applications` table through the Cloudflare Worker API.
 
-**Primary approach: AI-generated Learning Roadmap**
+Display the applications in a professional data table.
 
-1. A student completes the assessment test.
-2. The system retrieves the student's class and test results.
-3. The system attempts to generate a personalized Learning Roadmap using the LLM.
-4. If the AI successfully generates a valid roadmap, use the AI-generated roadmap.
+Suggested columns:
 
-**Fallback approach: Default Learning Roadmap**
-
-If any of the following situations occur, automatically use the predefined roadmap for the student's class:
-
-- AI API credits are exhausted.
-- Insufficient API balance.
-- API rate limits are reached.
-- API timeout.
-- Network or connectivity problems.
-- AI provider is unavailable.
-- Invalid or malformed AI responses.
-- JSON parsing or response validation errors.
-- Any unexpected exception during AI generation.
-
-The fallback logic must select the correct roadmap based on the student's class.
-
-For example:
-- Class play student → Class play default roadmap.
-- Class nursery student → Class nursery default roadmap.
-- Class 1 student → Class 1 default roadmap.
-- Class 2 student → Class 2 default roadmap.
-- Class 3 student → Class 3 default roadmap.
-- Class 4 student → Class 4 default roadmap.
-- Class 5 student → Class 5 default roadmap.
-
-**Important:** Never allow an AI failure to prevent a student from receiving a Learning Roadmap.
-
-### Task 4: Validate AI Responses Before Using Them
-
-Do not assume that a successful API response always contains a valid Learning Roadmap.
-
-Before accepting an AI-generated roadmap:
-
-- Verify that the response is not empty.
-- Validate the expected data structure.
-- Check that required fields are present.
-- Ensure learning steps contain valid content.
-- Handle malformed or incomplete responses.
-- Reject invalid responses and trigger the class-based fallback.
-
-Only use the AI-generated roadmap when it passes validation.
-
-### Task 5: Maintain Consistent Learning Roadmap Output
-
-Both AI-generated and default roadmaps must follow the same expected data structure and format.
-
-Ensure that:
-
-- The frontend can display both roadmap types without additional conditional rendering problems.
-- The existing Learning Roadmap UI remains functional.
-- The download functionality works for both AI-generated and default roadmaps.
-- The student receives the correct roadmap associated with their assessment.
-- The roadmap is saved and retrieved consistently using the existing database architecture.
-
-## 3. Important Implementation Rules
-
-1. Do not remove or break the existing AI-powered personalized roadmap generation.
-2. Do not replace AI generation with default roadmaps permanently.
-3. AI generation must remain the primary approach.
-4. Default roadmaps must be used automatically whenever AI generation fails.
-5. Never return an empty roadmap because of an AI service failure.
-6. Never use a generic roadmap when a class-specific roadmap is available.
-7. Do not introduce unnecessary API calls, database migrations, or architectural changes.
-8. Avoid duplicating fallback logic across multiple files. Implement a centralized and reusable fallback mechanism.
-9. Log AI failures appropriately for debugging and monitoring, without exposing sensitive API information to students or guardians.
-10. Do not make unrelated changes to the existing application.
-
-## 4. Testing and Verification
-
-Verify the following scenarios:
-
-| Scenario | Expected Result |
+| Column | Information |
 |---|---|
-| AI API works correctly | Generate personalized AI roadmap |
-| AI API credits exhausted | Use the student's class-based default roadmap |
-| AI API rate limit reached | Use the default roadmap |
-| AI API timeout | Use the default roadmap |
-| Network connection fails | Use the default roadmap |
-| AI returns an empty response | Use the default roadmap |
-| AI returns invalid JSON | Use the default roadmap |
-| AI returns incomplete roadmap | Use the default roadmap |
-| Class 1 student | Receive Class 1 default roadmap |
-| Class 2 student | Receive Class 2 default roadmap |
-| Class 3 student | Receive Class 3 default roadmap |
-| Class 4 student | Receive Class 4 default roadmap |
-| Class 5 student | Receive Class 5 default roadmap |
-| Default roadmap is generated | Display and download successfully |
+| Photo | Student photograph or fallback avatar |
+| Reference No. | Application reference number |
+| Student Name | Full name of the applicant |
+| Class | Applied class |
+| Parent's Phone | Contact number |
+| Father's Name | Father/guardian name |
+| Mother's Name | Mother's name |
+| District | Applicant's district |
+| Submitted At | Application submission date |
+| Action | View Profile button |
 
-Also verify that the fallback mechanism works even when the AI API is completely unavailable.
+Use the actual available database fields. If a suggested field does not exist, do not invent it.
 
-## 5. Expected Final Result
+### 3.2 Table Functionality
 
-The application must have two reliable Learning Roadmap generation methods:
+Implement:
 
-- **Primary:** AI-powered personalized Learning Roadmap based on the student's assessment results.
-- **Fallback:** Predefined, class-specific Learning Roadmap for Class 1–5.
+- Fetch and display applications from the database.
+- Display the latest applications first.
+- Search by student name, reference number, or phone number.
+- Filter applications by class.
+- Filter applications by submission status, if supported by the database.
+- Pagination or efficient loading for large application datasets.
+- Loading skeleton while fetching data.
+- Empty state when no applications are available.
+- Proper error handling when the API fails.
+- Refresh functionality.
 
-The system must automatically switch to the appropriate default roadmap whenever AI generation fails for any reason.
+The table should be responsive. On mobile devices, use a suitable compact layout or horizontally scrollable table without breaking the interface.
 
-**Final priority: Every student who successfully completes the assessment must receive a valid Learning Roadmap, regardless of AI API credit availability or service reliability.**
+### 3.3 Application Navigation
 
-First investigate the existing implementation, then implement the solution, and finally test all five classes and the AI failure scenarios. Do not consider the task complete until the fallback mechanism has been verified.
+When a viewer clicks an application row or its View Profile action, navigate to the corresponding individual application profile.
+
+Suggested route:
+
+`/applications/:id`
+
+Use the actual unique identifier from the database.
+
+The profile page must load the selected application's information from the backend rather than relying on incomplete information passed through navigation state.
+
+---
+
+## 4. Page Two: Individual Application Profile
+
+Create a dedicated application profile webpage.
+
+Suggested route:
+
+`/applications/:id`
+
+This page should display the complete information associated with the selected application.
+
+Design it like a professional student admission profile.
+
+### 4.1 Profile Header
+
+Display:
+
+- Student photograph.
+- Student's full name.
+- Application reference number.
+- Applied class.
+- Application submission date.
+- Application status, if available.
+
+Include a Back to Applications button.
+
+### 4.2 Student Information
+
+Display all relevant student information available in the database.
+
+Organize the information into clearly separated sections.
+
+Suggested sections:
+
+**A. Student Information**
+- Student name.
+- Applied class.
+- Other student-related fields available in the database.
+
+**B. Parent / Guardian Information**
+- Father's name.
+- Mother's name.
+- Parent's mobile number.
+- Other available guardian information.
+
+**C. Address Information**
+- Area.
+- District.
+- Full address, if available.
+
+**D. Application Information**
+- Reference number.
+- Submission date.
+- Application status.
+- Other available application metadata.
+
+Do not omit existing database fields simply because they are not included in the suggested list.
+
+### 4.3 Student Photograph
+
+Display the student's uploaded photograph prominently.
+
+Requirements:
+
+- Load the photograph from the existing private Cloudflare R2 storage through the existing Worker media-serving mechanism.
+- Display the original image with the correct aspect ratio.
+- Provide a larger preview when the viewer clicks the photograph.
+- Provide a Download Image button.
+- Download the actual image file with a meaningful filename.
+- Handle missing, invalid, or unavailable images gracefully.
+
+The image should not appear stretched, distorted, or cropped unnecessarily.
+
+### 4.4 Uploaded Documents and PDF Files
+
+Display all uploaded documents associated with the application.
+
+This may include:
+
+- NID card.
+- Birth certificate.
+- Transfer certificate.
+- Other uploaded documents supported by the existing application schema.
+
+Requirements:
+
+1. Retrieve document metadata and R2 object keys from the actual application record.
+2. Load documents securely through the existing Cloudflare Worker.
+3. Allow viewers to preview supported image documents.
+4. Allow viewers to preview PDF documents directly within the webpage.
+5. Provide a Download button for every document.
+6. Download the original file without corrupting its contents.
+7. Preserve the original file type and a meaningful filename.
+8. Display the document name and file type.
+9. Show a friendly message when a document is unavailable.
+
+**Important:** PDFs must be viewable directly in the browser, preferably using an embedded PDF viewer or another suitable approach. Do not force viewers to download a PDF just to read it.
+
+### 4.5 Profile Actions
+
+Provide:
+
+- Back to Applications.
+- Download Student Photograph.
+- Download Individual Documents.
+- Print Profile (optional, if practical).
+
+Ensure that the profile remains readable when printed.
+
+---
+
+## 5. Access Protection: Shared Password Authentication
+
+For the MVP, I want a simple shared-password access mechanism.
+
+**The password is:**
+
+`bestofluck`
+
+All visitors must enter this password before accessing the application list or any individual application profile.
+
+### 5.1 Password Entry Page
+
+Create a professional password-protection screen.
+
+Requirements:
+
+- Show the school branding/logo.
+- Display a password input.
+- Provide a Show/Hide Password option.
+- Provide an Access Applications button.
+- Display an appropriate error message when the password is incorrect.
+- Support Enter-key submission.
+- Prevent access to protected application data before successful authentication.
+
+### 5.2 Authentication Logic
+
+When a visitor submits the password:
+
+1. Validate the password against `bestofluck`.
+2. If the password is incorrect, deny access and display an error.
+3. If the password is correct, grant access to the application interface.
+4. Persist the access permission in browser `localStorage`.
+5. On subsequent visits, check the saved access permission.
+6. If valid, automatically display the application list without asking for the password again.
+7. If access permission is missing or invalid, redirect the visitor to the password entry page.
+
+Use a clearly named localStorage key, such as:
+
+`iks_applications_access`
+
+### 5.3 Protected Routes
+
+The following routes must be protected:
+
+- `/applications`
+- `/applications/:id`
+
+Unauthenticated visitors must not be able to access application data by directly entering a URL.
+
+Protect both the application list and individual application profiles.
+
+Provide a Logout / Lock Access action that removes the saved permission and returns the visitor to the password entry screen.
+
+### 5.4 Important Security Consideration
+
+This is an MVP shared-password system, not individual user authentication.
+
+However, **do not rely exclusively on frontend password validation or localStorage for security.**
+
+Anything stored in localStorage can be inspected or modified by a visitor.
+
+Implement the password verification on the Cloudflare Worker as well:
+
+- Store the shared password securely as a Cloudflare Worker secret, not in frontend source code.
+- Create an appropriate password verification mechanism.
+- Return a short-lived signed access token after successful verification.
+- Require this token when requesting application records and private R2 media.
+- Validate the token in the Worker before returning application information or files.
+- Keep the token in localStorage if persistence across browser sessions is required.
+- Handle expired or invalid tokens by redirecting to the password entry page.
+
+Do not expose the shared password, private R2 object keys unnecessarily, or unrestricted media access to the browser.
+
+The frontend's localStorage entry should represent the saved access token/session, not be treated as the actual security boundary.
+
+---
+
+## 6. Backend API and Cloudflare Integration
+
+Reuse the existing Cloudflare Worker and Hono architecture.
+
+First determine whether suitable endpoints already exist.
+
+If new endpoints are required, implement them consistently with the existing API conventions.
+
+Suggested API functionality:
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/applications/auth` | Verify shared password and issue access token |
+| `GET /api/applications` | Retrieve application list |
+| `GET /api/applications/:id` | Retrieve an individual application profile |
+| Existing media endpoint | Securely retrieve or download R2 files |
+
+These are suggested endpoint responsibilities, not mandatory endpoint names. Reuse existing routes where possible.
+
+### Backend requirements
+
+- Query the existing `applications` table.
+- Support pagination and search where practical.
+- Return only the required application information.
+- Retrieve image and document files from the existing private R2 bucket.
+- Validate access tokens before returning protected data.
+- Set correct HTTP headers for image and PDF previews.
+- Set appropriate `Content-Disposition` headers for downloads.
+- Handle missing database records and missing R2 objects.
+- Validate all user-provided IDs and query parameters.
+- Avoid exposing internal server errors or sensitive infrastructure information.
+
+Do not make the R2 bucket public.
+
+---
+
+## 7. UI/UX and Design Requirements
+
+The interface should look like a modern, professional school admission management dashboard.
+
+Follow the existing project's design system.
+
+Important design guidelines:
+
+- Use the existing React + Vite + TypeScript architecture.
+- Use the existing Tailwind CSS styling conventions.
+- Reuse existing shared UI components.
+- Use the existing school logo and brand identity.
+- Use Lucide icons where appropriate.
+- Maintain consistent typography, spacing, borders, and colors.
+- Create a clean, minimal, professional layout.
+- Avoid unnecessary animations and visual clutter.
+- Ensure excellent readability on desktop, tablet, and mobile.
+- Provide clear loading, empty, error, and success states.
+- Follow accessibility best practices.
+
+The application list should feel like a modern administrative data dashboard, while the individual profile should feel like a well-organized student information record.
+
+---
+
+## 8. Suggested Frontend Structure
+
+Organize the implementation using reusable components.
+
+A suggested structure:
+
+```text
+src/
+  applications/
+    pages/
+      ApplicationAccessPage.tsx
+      ApplicationListPage.tsx
+      ApplicationProfilePage.tsx
+
+    components/
+      ApplicationTable.tsx
+      ApplicationTableRow.tsx
+      ApplicationSearch.tsx
+      ApplicationFilters.tsx
+      ApplicationPagination.tsx
+      ApplicationProfileHeader.tsx
+      StudentInformation.tsx
+      ParentInformation.tsx
+      AddressInformation.tsx
+      ApplicationDocuments.tsx
+      ImagePreview.tsx
+      PdfViewer.tsx
+
+    hooks/
+      useApplicationAccess.ts
+      useApplications.ts
+      useApplicationProfile.ts
+
+    services/
+      applicationsApi.ts
+
+    types/
+      application.ts
+
+    utils/
+      downloadFile.ts
+
+```
+
+This is a suggested organization. Adapt it to the existing project conventions rather than unnecessarily restructuring the codebase.
+
+---
+
+## 9. Testing and Verification
+
+After implementation, verify the complete workflow.
+
+### Authentication
+- Opening `/applications` without authentication redirects to the password page.
+- Opening `/applications/:id` without authentication redirects to the password page.
+- An incorrect password is rejected.
+- The correct password grants access.
+- Refreshing the browser preserves valid access.
+- Invalid or expired tokens are rejected.
+- Logout removes access and protects both routes.
+
+### Application List
+- Applications load from the actual D1 database.
+- Correct student information appears in the table.
+- Search works correctly.
+- Class filters work correctly.
+- Pagination works correctly.
+- Empty and error states work properly.
+
+### Application Profile
+- Clicking an application opens the correct profile.
+- All available database information is displayed.
+- The correct student photograph appears.
+- Image preview works.
+- Image download works.
+- PDF preview works.
+- PDF download works.
+- Missing files do not break the page.
+
+### Security
+- Application endpoints reject unauthenticated requests.
+- Media endpoints reject unauthenticated requests.
+- The shared password is not included in frontend JavaScript or build assets.
+- R2 remains private.
+- Changing localStorage manually does not grant access.
+- Direct URL access cannot bypass backend authorization.
+
+### Project Quality
+- TypeScript compilation passes.
+- ESLint passes.
+- Production build succeeds.
+- Existing admission submission functionality remains unchanged.
+- Existing public website and admission pages continue working.
+
+---
+
+## 10. Final Deliverables
+
+Implement the complete feature, including:
+
+1. Shared-password access page.
+2. Protected application list page.
+3. Protected individual application profile page.
+4. D1 integration for retrieving applications.
+5. Secure Cloudflare Worker authentication.
+6. Secure R2 image and document access.
+7. Image preview and download functionality.
+8. PDF preview and download functionality.
+9. Responsive UI for desktop and mobile.
+10. Proper loading, empty, and error states.
+
+Update documentation if new environment variables, Worker secrets, API routes, or deployment steps are introduced.
+
+## Final Instructions
+
+- Do not just create static UI mockups. Implement fully functional pages connected to the actual database and R2 storage.
+- Do not use mock applications or hardcoded student information.
+- Do not create a new database or storage bucket.
+- Do not break existing admission functionality.
+- Do not expose private application information before successful backend authentication.
+- Follow the existing code quality, architecture, and design conventions.
+- Implement the complete feature, not just the frontend.
+
+**Before finishing, provide a concise implementation report listing the files created or modified, new API endpoints, required Cloudflare secrets, and tests performed. Clearly identify anything that could not be completed.**

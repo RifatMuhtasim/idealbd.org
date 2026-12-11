@@ -35,6 +35,7 @@ export const bdPhoneSchema = z.string().transform((value, ctx) => {
 
 export const API_ERROR_CODES = [
   'bad_request',
+  'unauthorized',
   'not_found',
   'conflict',
   'rate_limited',
@@ -213,3 +214,19 @@ export const applicationRequestSchema = z.object({
 })
 
 export const applicationResponseSchema = z.object({ referenceNo: z.string() })
+
+// ---------- Application Management (Admin MVP) ----------
+
+export const adminAuthRequestSchema = z.object({
+  password: z.string().min(1, 'Password is required').max(200),
+})
+
+export const adminAuthResponseSchema = z.object({
+  token: z.string(),
+  expiresAt: z.number().int(),
+})
+
+export const adminAuthVerifyResponseSchema = z.object({
+  ok: z.literal(true),
+  expiresAt: z.number().int(),
+})
