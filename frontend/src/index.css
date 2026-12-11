@@ -46,9 +46,15 @@
   --animate-burst: burst 0.7s ease-out both;
   --animate-count: count 0.8s ease-out both;
   --animate-shimmer: shimmer 1.6s linear infinite;
-  /* Future Thinkers slide changes (only when reduced motion is off; see FutureThinkersPage.tsx). */
-  --animate-slide-next: slide-next 0.35s ease-out both;
-  --animate-slide-prev: slide-prev 0.35s ease-out both;
+  /* Future Thinkers slide transitions & motion (only when reduced motion is off). */
+  --animate-slide-next: slide-next 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-prev: slide-prev 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-enter: slide-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-einzo-float-a: einzo-float-a 6.5s ease-in-out infinite;
+  --animate-einzo-float-b: einzo-float-b 7s ease-in-out infinite;
+  --animate-draw-curve: draw-curve 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  --animate-slip-reveal: slip-reveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
+  --animate-cta-pulse: cta-pulse 3s ease-in-out infinite;
 
   @keyframes fade-up {
     from {
@@ -103,21 +109,76 @@
   @keyframes slide-next {
     from {
       opacity: 0;
-      transform: translateX(16px);
+      transform: translate3d(20px, 0, 0);
     }
     to {
       opacity: 1;
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
     }
   }
   @keyframes slide-prev {
     from {
       opacity: 0;
-      transform: translateX(-16px);
+      transform: translate3d(-20px, 0, 0);
     }
     to {
       opacity: 1;
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes slide-enter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 7px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes einzo-float-a {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+  @keyframes einzo-float-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, 6px, 0);
+    }
+  }
+  @keyframes draw-curve {
+    from {
+      stroke-dashoffset: var(--curve-len, 520);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes slip-reveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+  @keyframes cta-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(224 169 59 / 0.28);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgb(224 169 59 / 0);
     }
   }
   @keyframes shimmer {
@@ -260,4 +321,187 @@ html.menu-open body {
 .bg-dots {
   background-image: radial-gradient(rgb(138 139 156 / 0.28) 1px, transparent 1px);
   background-size: 22px 22px;
+}
+
+/* Future Thinkers staggered entrance & accessible reduced-motion reset. */
+.slide-stagger {
+  animation: var(--animate-slide-enter);
+  animation-delay: var(--stagger, 0ms);
+}
+
+.slide-draw-curve {
+  stroke-dasharray: var(--curve-len, 520);
+  stroke-dashoffset: 0;
+  animation: var(--animate-draw-curve);
+}
+
+.slide-slip-reveal {
+  animation: var(--animate-slip-reveal);
+}
+
+.slide-cta-emphasis {
+  animation: var(--animate-cta-pulse);
+}
+
+/* Slide 5: The 1% Growth Wheel continuous cycle (4.4s: ~2.2s expand, ~600ms hold, smooth return). */
+@keyframes growth-wheel-breathe {
+  0%,
+  100% {
+    transform: scale(0.955);
+  }
+  50%,
+  64% {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes growth-ring-expand {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  52% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+  66% {
+    opacity: 0.45;
+    transform: scale(1.09);
+  }
+  100% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes growth-core-pulse {
+  0%,
+  100% {
+    transform: scale(0.98);
+    box-shadow: 0 6px 20px -6px rgb(224 169 59 / 0.25);
+  }
+  50%,
+  64% {
+    transform: scale(1.055);
+    box-shadow: 0 12px 34px -4px rgb(224 169 59 / 0.52);
+  }
+}
+
+@keyframes growth-path-trace {
+  0% {
+    stroke-dashoffset: var(--wheel-circ, 880);
+    opacity: 0.35;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  92%,
+  100% {
+    stroke-dashoffset: calc(var(--wheel-circ, 880) * -0.15);
+    opacity: 0.15;
+  }
+}
+
+@keyframes growth-step-badge {
+  0%,
+  22%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  8% {
+    transform: scale(1.13);
+    filter: drop-shadow(0 4px 10px rgb(224 169 59 / 0.42));
+  }
+}
+
+@keyframes growth-step-card {
+  0%,
+  22%,
+  100% {
+    box-shadow: 0 1px 2px rgb(29 30 38 / 0.04);
+    border-color: rgb(214 215 222);
+  }
+  8% {
+    box-shadow: 0 10px 24px -8px rgb(74 75 89 / 0.24), 0 0 0 2px rgb(224 169 59 / 0.55);
+    border-color: rgb(224 169 59);
+  }
+}
+
+@keyframes growth-return-glow {
+  0%,
+  38%,
+  100% {
+    opacity: 0.72;
+  }
+  50%,
+  64% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgb(224 169 59 / 0.65));
+  }
+}
+
+.growth-wheel-breathe {
+  transform-origin: center;
+  animation: growth-wheel-breathe 4.4s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.growth-ring-expand {
+  transform-origin: center;
+  animation: growth-ring-expand 4.4s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.growth-core-pulse {
+  transform-origin: center;
+  animation: growth-core-pulse 4.4s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.growth-path-trace {
+  stroke-dasharray: var(--wheel-circ, 880);
+  stroke-dashoffset: 0;
+  animation: growth-path-trace 4.4s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.growth-step-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: growth-step-badge 4.4s ease-in-out infinite;
+  animation-delay: var(--step-delay, 0s);
+}
+
+.growth-step-card {
+  animation: growth-step-card 4.4s ease-in-out infinite;
+  animation-delay: var(--step-delay, 0s);
+}
+
+.growth-return-glow {
+  animation: growth-return-glow 4.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-stagger,
+  .slide-draw-curve,
+  .slide-slip-reveal,
+  .slide-cta-emphasis,
+  .animate-slide-next,
+  .animate-slide-prev,
+  .animate-einzo-float-a,
+  .animate-einzo-float-b,
+  .growth-wheel-breathe,
+  .growth-ring-expand,
+  .growth-core-pulse,
+  .growth-path-trace,
+  .growth-step-badge,
+  .growth-step-card,
+  .growth-return-glow {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
 }

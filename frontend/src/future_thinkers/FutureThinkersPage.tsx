@@ -1,5 +1,7 @@
-import { ArrowRight, Check, ChevronRight, Presentation, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Presentation, ShieldAlert, X } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router'
+import { fill } from '../admission/lib/text'
 import { LOGO_MARK_SVG } from '../brand'
 import PageCta from '../components/PageCta'
 import { ButtonLink } from '../components/ui/Button'
@@ -8,341 +10,572 @@ import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import Section from '../components/ui/Section'
 import SectionHeading from '../components/ui/SectionHeading'
-import { fill } from '../admission/lib/text'
 import { formatNumber } from '../format'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useLang } from '../lang-context'
-import { EinzoDiagram } from './components/layouts'
-import { TINTS } from './components/tints'
+import { EinzoDiagram } from './components/illustrations'
 import { DeckIconBadge } from './components/SlideFrame'
-import { PRESENTATION_PATH, SLIDE_NAMES, SLIDE_ORDER, slideHref, slideNumber, type SlideKey } from './outline'
-import { deck, deckUi } from './slides'
-
-const POLICIES = ['policy8', 'policy1', 'policy2', 'policy19', 'policy5'] as const satisfies readonly SlideKey[]
-
-/** "View slide 6": opens the presentation on the slide that covers this part of the page. */
-function SlideLink({ slide, className }: { slide: SlideKey; className?: string }) {
-  const { lang } = useLang()
-  const ui = deckUi[lang]
-  const n = slideNumber(slide)
-  return (
-    <Link
-      to={slideHref(n)}
-      className={cx(
-        'inline-flex min-h-11 items-center gap-2 rounded-xl px-1 font-semibold text-brand-800 underline-offset-4 hover:underline',
-        'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
-        className,
-      )}
-    >
-      <Presentation aria-hidden className="h-4.5 w-4.5" />
-      {fill(ui.page.viewSlide, { n: formatNumber(n, lang) })}
-    </Link>
-  )
-}
+import { TINTS } from './components/tints'
+import { getDeckOutline, PRESENTATION_PATH } from './outline'
+import { researchData, type PolicyId } from './researchData'
+import { deckSlides } from './slides'
 
 /**
- * /future-thinkers: the Future Thinkers project as an ordinary page of the site (navbar and footer),
- * built from the same text as the presentation (slides.ts). "View the presentation" opens the
- * full-screen deck at /future-thinkers/presentation, and every section links to its own slide.
+ * /future-thinkers: The detailed Future Thinkers programme & research resource.
+ * Preserves all five pilot policy designs, 2027–2028 evaluation methodology,
+ * child-protection & AI governance rules, and full bibliography, while linking to
+ * the 9-slide parent-facing presentation (/future-thinkers/presentation).
  */
 export default function FutureThinkersPage() {
   const { t, lang } = useLang()
-  const d = deck[lang]
-  const ui = deckUi[lang]
-  const p = ui.page
+  const r = researchData[lang]
+  const cover = deckSlides[lang][0]
+  const outline = getDeckOutline(lang)
+  const [activePolicy, setActivePolicy] = useState<PolicyId>('policy8')
+
   useDocumentTitle(t.meta.futureThinkersTitle, t.meta.futureThinkersDescription)
 
-  const presentationButton = (
-    <ButtonLink to={PRESENTATION_PATH} size="lg" wrap icon={<Presentation aria-hidden className="h-5 w-5" />}>
-      {p.viewPresentation}
-    </ButtonLink>
-  )
+  const selectedPolicy = r.policiesSection.policies.find((p) => p.id === activePolicy) ?? r.policiesSection.policies[0]
+  const selectedTint = TINTS[selectedPolicy.tint]
+  const L = r.policiesSection.labels
+
+  const jumpLinks = [
+    { href: '#ft-partnership', label: r.partnership.eyebrow },
+    { href: '#ft-policies', label: r.policiesSection.title },
+    { href: '#ft-evaluation', label: r.evaluation.eyebrow },
+    { href: '#ft-governance', label: r.governance.eyebrow },
+    { href: '#ft-references', label: r.references.eyebrow },
+    { href: '#ft-outline', label: r.outlineSection.eyebrow },
+  ]
 
   return (
     <>
       <PageHero
-        eyebrow={d.cover.eyebrow}
-        title={d.cover.title}
-        crumbs={[{ label: p.crumb }]}
+        eyebrow={r.hero.eyebrow}
+        title={r.hero.title}
+        crumbs={[{ label: r.hero.crumb }]}
         side={
-          <div className="rounded-3xl bg-white p-6 ring-1 ring-brand-100">
-            <EinzoDiagram venn={d.cover.venn} />
+          <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-brand-200/80">
+            <EinzoDiagram venn={cover.venn} />
           </div>
         }
       >
-        <p className="mt-4 font-display text-xl font-bold text-brand-800 md:text-2xl">{d.cover.tagline}</p>
-        <p className="mt-1 max-w-2xl text-lg text-ink/75 md:text-xl">{d.cover.taglineSub}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="rounded-xl bg-white px-3.5 py-2 font-display font-bold text-ink ring-1 ring-brand-200">{d.cover.partnerA}</span>
-          <span aria-hidden className="text-xl text-brand-600">
+        <p className="mt-4 inline-flex items-center rounded-xl bg-accent-50 px-3.5 py-1.5 font-display text-base font-bold text-accent-800 ring-1 ring-accent/40 md:text-lg">
+          {r.hero.tagline}
+        </p>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink/80 md:text-lg">{r.hero.subtitle}</p>
+
+        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          <span className="inline-flex items-center gap-2 rounded-xl bg-white py-1.5 pr-3.5 pl-2 font-display text-sm font-bold text-ink ring-1 ring-brand-200">
+            <img src={LOGO_MARK_SVG} alt="" width={28} height={28} className="h-7 w-7" />
+            {t.school.name}
+          </span>
+          <span aria-hidden className="text-lg text-brand-600">
             ×
           </span>
-          <span className="inline-flex items-center gap-2 rounded-xl bg-white py-1 pr-3.5 pl-1.5 font-display font-bold text-ink ring-1 ring-brand-200">
-            <img src={LOGO_MARK_SVG} alt="" width={32} height={32} className="h-8 w-8" />
-            {d.cover.partnerB}
+          <span className="rounded-xl bg-white px-3.5 py-2 font-display text-sm font-bold text-ink ring-1 ring-brand-200">
+            Tablab Research
           </span>
         </div>
-        <p className="mt-3 text-sm text-ink/70">{d.cover.note}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          {presentationButton}
-          <ButtonLink to="/admission" variant="secondary" size="lg" wrap icon={<ArrowRight aria-hidden className="order-last h-5 w-5" />}>
-            {t.common.applyOnline}
+
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <ButtonLink to={PRESENTATION_PATH} size="lg" wrap icon={<Presentation aria-hidden className="h-5 w-5" />}>
+            {r.hero.viewPresentation}
+          </ButtonLink>
+          <ButtonLink
+            to="/admission"
+            variant="secondary"
+            size="lg"
+            wrap
+            icon={<ArrowRight aria-hidden className="order-last h-5 w-5" />}
+          >
+            {r.hero.applyOnline}
           </ButtonLink>
         </div>
-        <p className="mt-3 text-sm text-ink/70">{p.presentationNote}</p>
+        <p className="mt-2.5 text-sm text-ink/70">{r.hero.presentationNote}</p>
+
+        <nav aria-label={r.hero.jumpNavTitle} className="mt-6 flex flex-wrap gap-2">
+          {jumpLinks.map((j) => (
+            <a
+              key={j.href}
+              href={j.href}
+              className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-brand-800 ring-1 ring-brand-200 transition-colors hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-brand-500"
+            >
+              {j.label}
+            </a>
+          ))}
+        </nav>
       </PageHero>
 
-      {/* The problem */}
-      <Section labelledBy="ft-problem">
-        <SectionHeading id="ft-problem" eyebrow={d.problem.eyebrow} title={d.problem.title} subtitle={d.problem.intro} />
-        <ul className="grid gap-5 md:grid-cols-2">
-          {d.problem.points.map((x) => (
-            <li key={x.title} className="flex gap-4 rounded-2xl bg-surface p-6 ring-1 ring-brand-100">
-              <DeckIconBadge icon={x.icon} className="bg-white" />
-              <div>
-                <h3 className="font-display text-h3 font-bold text-ink">{x.title}</h3>
-                <p className="mt-1.5 text-ink/75">{x.text}</p>
-                <p className="mt-2 text-sm text-brand-700">
-                  <span className="font-semibold">{ui.sourceLabel}:</span> {x.source}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 rounded-2xl border-l-4 border-accent bg-accent-50 px-6 py-4 font-semibold text-accent-800">{d.problem.closing}</p>
-        <SlideLink slide="problem" className="mt-4" />
-      </Section>
+      {/* Partnership, Roles & Team */}
+      <Section id="ft-partnership-section" labelledBy="ft-partnership">
+        <SectionHeading
+          id="ft-partnership"
+          eyebrow={r.partnership.eyebrow}
+          title={r.partnership.title}
+          subtitle={r.partnership.subtitle}
+        />
 
-      {/* Our approach and how the system works */}
-      <Section tone="tint" labelledBy="ft-approach">
-        <SectionHeading id="ft-approach" eyebrow={d.solution.eyebrow} title={d.solution.headline} subtitle={d.solution.sub} />
-        <ul className="flex flex-wrap justify-center gap-3">
-          {d.solution.chips.map((c) => (
-            <li key={c} className="inline-flex items-center gap-2 rounded-full bg-leaf-50 px-4 py-2 font-semibold text-leaf-700 ring-1 ring-leaf/30">
-              <Check aria-hidden className="h-4 w-4" />
-              {c}
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl bg-surface p-6 ring-1 ring-brand-200/80">
+            <div className="flex items-center gap-3">
+              <img src={LOGO_MARK_SVG} alt="" width={36} height={36} className="h-9 w-9" />
+              <h3 className="font-display text-h3 font-bold text-ink">{r.partnership.iksRoleTitle}</h3>
+            </div>
+            <ul className="mt-4 space-y-2.5">
+              {r.partnership.iksRoles.map((role) => (
+                <li key={role} className="flex gap-2.5 text-ink/85">
+                  <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-leaf-700" />
+                  <span>{role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <h3 className="mt-16 font-display text-h3 font-bold text-ink">{d.system.title}</h3>
-        <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          {d.system.flow.map((f, i) => (
-            <li key={f.title} className="relative rounded-2xl bg-white p-5 ring-1 ring-brand-200">
-              <div className="flex items-center gap-2.5">
-                <DeckIconBadge icon={f.icon} size="sm" />
-                <span className="font-display font-bold text-ink">
-                  {formatNumber(i + 1, lang)}. {f.title}
-                </span>
-              </div>
-              <p className="mt-2 text-sm text-ink/75">{f.text}</p>
-              {i < d.system.flow.length - 1 && (
-                <ChevronRight aria-hidden className="absolute top-1/2 -right-3.5 z-10 hidden h-5 w-5 -translate-y-1/2 text-brand-400 lg:block" />
-              )}
-            </li>
-          ))}
-        </ol>
-
-        <h3 className="mt-12 font-display text-h3 font-bold text-ink">{d.system.piecesTitle}</h3>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {d.system.pieces.map((x) => (
-            <li key={x.title} className="rounded-2xl bg-white p-5 ring-1 ring-brand-100">
-              <DeckIconBadge icon={x.icon} />
-              <h4 className="mt-3 font-display text-lg font-bold text-ink">{x.title}</h4>
-              <p className="mt-1 text-sm text-ink/75">{x.text}</p>
-              {x.todo && (
-                <span className="mt-2 inline-block rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700 ring-1 ring-brand-200">
-                  {ui.todoBadge}
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-4 flex flex-wrap gap-x-6">
-          <SlideLink slide="solution" />
-          <SlideLink slide="system" />
+          <div className="rounded-2xl bg-surface p-6 ring-1 ring-brand-200/80">
+            <div className="flex items-center gap-3">
+              <DeckIconBadge icon="flask" size="sm" className="bg-white" />
+              <h3 className="font-display text-h3 font-bold text-ink">{r.partnership.tablabRoleTitle}</h3>
+            </div>
+            <ul className="mt-4 space-y-2.5">
+              {r.partnership.tablabRoles.map((role) => (
+                <li key={role} className="flex gap-2.5 text-ink/85">
+                  <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-brand-700" />
+                  <span>{role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </Section>
 
-      {/* A day in the life (an illustration) */}
-      <Section labelledBy="ft-story">
-        <SectionHeading id="ft-story" eyebrow={d.story.eyebrow} title={d.story.title} subtitle={d.story.intro} />
-        <p className="mx-auto -mt-6 mb-10 w-fit rounded-full bg-sun/20 px-4 py-1.5 text-center text-sm font-semibold text-accent-800 ring-1 ring-sun/50">
-          {d.story.label}
-        </p>
-        <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {d.story.steps.map((s, i) => {
-            const isSlip = s.icon === 'paper'
-            return (
-              <li
-                key={s.title}
-                className={cx('rounded-2xl p-6', isSlip ? 'border-2 border-dashed border-brand-300 bg-white' : 'bg-surface ring-1 ring-brand-100')}
-              >
-                <div className="flex items-center gap-3">
-                  <DeckIconBadge icon={s.icon} size="sm" className="bg-white" />
-                  <span className="text-sm font-bold text-brand-700">{formatNumber(i + 1, lang)}</span>
-                </div>
-                <h3 className="mt-3 font-display text-lg font-bold text-ink">{s.title}</h3>
-                <p className={cx('mt-1.5', isSlip ? 'font-display text-lg font-semibold text-brand-900' : 'text-ink/75')}>{s.text}</p>
-              </li>
-            )
-          })}
-        </ol>
-        <p className="mt-6 rounded-2xl border-l-4 border-leaf bg-leaf-50 px-6 py-4 font-semibold text-leaf-700">{d.story.closing}</p>
-        <SlideLink slide="story" className="mt-4" />
-      </Section>
-
-      {/* The five pilot policies */}
-      <Section tone="tint" labelledBy="ft-policies">
-        <SectionHeading id="ft-policies" eyebrow={p.policiesEyebrow} title={p.policiesTitle} subtitle={p.policiesSub} />
-        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {POLICIES.map((key) => {
-            const s = d[key]
-            const tint = TINTS[s.tint]
-            return (
-              <li key={key} className="relative flex flex-col overflow-hidden rounded-2xl bg-white p-6 ring-1 ring-brand-100">
-                <span aria-hidden className={cx('absolute inset-x-0 top-0 h-1', tint.bar)} />
-                <div className="flex items-center gap-3">
-                  <DeckIconBadge icon={s.icon} className={tint.soft} />
-                  <div>
-                    <p className="text-sm font-semibold text-brand-700">{s.number}</p>
-                    <h3 className="font-display text-h3 font-bold text-ink">{s.title}</h3>
-                  </div>
-                </div>
-                <p className="mt-3 text-sm text-ink/70">
-                  {s.classes} · {s.anchor}
-                </p>
-                <h4 className="mt-4 text-sm font-bold text-ink">{ui.policy.forChild}</h4>
-                <ul className="mt-2 space-y-1.5">
-                  {s.forChild.map((x) => (
-                    <li key={x} className="flex gap-2 text-ink/85">
-                      <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-leaf-700" />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-3 flex gap-2 text-sm text-ink/75">
-                  <X aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-danger" />
-                  <span>
-                    <span className="font-semibold">{ui.policy.aiNever}:</span> {s.aiNever[0]}
-                  </span>
-                </p>
-                <SlideLink slide={key} className="mt-auto pt-3" />
-              </li>
-            )
-          })}
-        </ul>
-      </Section>
-
-      {/* Research and measurement */}
-      <Section labelledBy="ft-evidence">
-        <SectionHeading id="ft-evidence" eyebrow={d.evidence.eyebrow} title={d.evidence.title} />
-        <h3 className="eyebrow text-brand-700">{d.evidence.researchTitle}</h3>
-        <ul className="mt-4 grid gap-4 md:grid-cols-3">
-          {d.evidence.studies.map((s) => (
-            <li key={s.source} className="rounded-2xl bg-surface p-6 ring-1 ring-brand-100">
-              <p className="text-ink/85">{s.finding}</p>
-              <p className="mt-2 text-sm text-brand-700">
-                <span className="font-semibold">{ui.sourceLabel}:</span> {s.source}
-              </p>
-            </li>
-          ))}
-        </ul>
-        <h3 className="mt-12 eyebrow text-brand-700">{d.evidence.measureTitle}</h3>
-        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {d.evidence.waves.map((w, i) => (
-            <li key={w.label} className="rounded-2xl bg-white p-5 ring-1 ring-brand-200">
-              <p className="text-sm font-bold text-brand-700">{formatNumber(i + 1, lang)}</p>
-              <p className="mt-1 font-display text-lg font-bold text-ink">{w.label}</p>
-              <p className="font-semibold text-brand-800">{w.when}</p>
-              <p className="mt-1 text-sm text-ink/75">{w.text}</p>
-            </li>
-          ))}
-        </ol>
-        <ul className="mt-6 flex flex-wrap gap-2.5">
-          {d.evidence.safeguards.map((s) => (
-            <li key={s} className="inline-flex items-center gap-1.5 rounded-full bg-leaf-50 px-3.5 py-1.5 text-sm font-semibold text-leaf-700 ring-1 ring-leaf/30">
-              <Check aria-hidden className="h-4 w-4" />
-              {s}
-            </li>
-          ))}
-        </ul>
-        {/* TODO(research): hidden until the number of children taking part is known. */}
-        {d.evidence.participants && <p className="mt-4 text-sm text-brand-700">{d.evidence.participants}</p>}
-        <SlideLink slide="evidence" className="mt-4" />
-      </Section>
-
-      {/* For parents */}
-      <Section tone="tint" labelledBy="ft-benefits">
-        <SectionHeading id="ft-benefits" eyebrow={d.benefits.eyebrow} title={d.benefits.title} subtitle={d.benefits.intro} />
-        <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {d.benefits.points.map((x) => (
-            <li key={x.title} className="flex gap-4 rounded-2xl bg-white p-6 ring-1 ring-brand-100">
-              <DeckIconBadge icon={x.icon} />
-              <div>
-                <h3 className="font-display text-lg font-bold text-ink">{x.title}</h3>
-                <p className="mt-1 text-ink/75">{x.text}</p>
-              </div>
-            </li>
-          ))}
-          <li className="flex flex-col justify-center gap-2 rounded-2xl border border-dashed border-brand-300 p-6 text-sm text-brand-800 sm:col-span-2 xl:col-span-4 lg:flex-row lg:gap-8">
-            <p>{d.benefits.goalNote}</p>
-            <p>{d.benefits.fairNote}</p>
-          </li>
-        </ul>
-        <SlideLink slide="benefits" className="mt-4" />
-      </Section>
-
-      {/* Team and principles */}
-      <Section labelledBy="ft-team">
-        <SectionHeading id="ft-team" eyebrow={d.team.eyebrow} title={d.team.title} />
-        <div className="grid gap-10 lg:grid-cols-2">
-          <ul className="space-y-4">
-            {d.team.people.map((x) => (
-              <li key={x.name} className="rounded-2xl bg-surface p-5 ring-1 ring-brand-100">
-                <p className="text-sm font-semibold text-brand-700">{x.role}</p>
-                <p className="font-display text-lg font-bold text-ink">{x.name}</p>
-                <p className="text-sm text-ink/75">{x.position}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-10 grid gap-8 lg:grid-cols-2">
           <div>
-            <h3 className="font-display text-h3 font-bold text-ink">{d.team.principlesTitle}</h3>
-            <ul className="mt-4 space-y-3">
-              {d.team.principles.map((x) => (
-                <li key={x.title} className="flex gap-3">
-                  <span aria-hidden className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-leaf-50 ring-1 ring-leaf/40">
+            <h3 className="font-display text-h3 font-bold text-ink">{r.partnership.teamTitle}</h3>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {r.partnership.team.map((m) => (
+                <li key={m.name} className="rounded-2xl bg-white p-4 ring-1 ring-brand-200/80">
+                  <p className="text-xs font-bold text-brand-700">{m.role}</p>
+                  <p className="mt-1 font-display text-base font-bold text-ink">{m.name}</p>
+                  <p className="text-sm text-ink/75">{m.position}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-display text-h3 font-bold text-ink">{r.partnership.principlesTitle}</h3>
+            <ul className="mt-4 space-y-2.5">
+              {r.partnership.principles.map((p) => (
+                <li key={p.title} className="flex gap-3 rounded-xl bg-white p-3.5 ring-1 ring-brand-100">
+                  <span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-leaf-50 ring-1 ring-leaf/40">
                     <Check className="h-3.5 w-3.5 text-leaf-700" />
                   </span>
-                  <p className="text-ink/85">
-                    <span className="font-bold text-ink">{x.title}:</span> {x.text}
+                  <p className="text-sm leading-relaxed text-ink/85">
+                    <span className="font-bold text-ink">{p.title}:</span> {p.text}
                   </p>
                 </li>
               ))}
             </ul>
           </div>
         </div>
-        <SlideLink slide="team" className="mt-4" />
       </Section>
 
-      {/* The presentation: open it, or go straight to one slide */}
-      <Section tone="tint" labelledBy="ft-outline">
-        <SectionHeading id="ft-outline" eyebrow={p.outlineEyebrow} title={p.outlineTitle} subtitle={p.outlineSub} />
-        <div className="mb-8 flex justify-center">{presentationButton}</div>
-        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {SLIDE_ORDER.map((key, i) => (
-            <li key={key}>
-              <Link
-                to={slideHref(i + 1)}
+      {/* Five Pilot Policies (Interactive Tabs + Full Experiment Details) */}
+      <Section tone="tint" id="ft-policies-section" labelledBy="ft-policies">
+        <SectionHeading
+          id="ft-policies"
+          eyebrow={r.policiesSection.eyebrow}
+          title={r.policiesSection.title}
+          subtitle={r.policiesSection.subtitle}
+        />
+
+        <p className="mb-4 text-center text-sm font-medium text-brand-700">{r.policiesSection.selectPrompt}</p>
+
+        {/* Policy Selector Tabs */}
+        <div
+          role="tablist"
+          aria-label={r.policiesSection.title}
+          className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5"
+        >
+          {r.policiesSection.policies.map((p) => {
+            const active = p.id === selectedPolicy.id
+            const tint = TINTS[p.tint]
+            return (
+              <button
+                key={p.id}
+                role="tab"
+                type="button"
+                aria-selected={active}
+                aria-controls={`panel-${p.id}`}
+                id={`tab-${p.id}`}
+                onClick={() => setActivePolicy(p.id)}
                 className={cx(
-                  'flex h-full min-h-14 items-center gap-3 rounded-xl bg-white px-4 py-3 ring-1 ring-brand-200 transition-colors',
+                  'relative flex flex-col items-start gap-1.5 overflow-hidden rounded-2xl p-4 text-left transition-all',
+                  'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
+                  active
+                    ? 'bg-white shadow-md ring-2 ring-brand-700'
+                    : 'bg-white/80 ring-1 ring-brand-200 hover:bg-white hover:ring-brand-400',
+                )}
+              >
+                <span aria-hidden className={cx('absolute inset-x-0 top-0 h-1', tint.bar)} />
+                <div className="flex w-full items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-brand-700">{p.number}</span>
+                  <DeckIconBadge icon={p.icon} size="xs" className={tint.soft} />
+                </div>
+                <span className="font-display text-sm font-bold text-ink">{p.title}</span>
+                <span className="text-xs text-ink/70">{p.classesAndSubjects}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Active Policy Detailed Experiment Panel */}
+        <article
+          role="tabpanel"
+          id={`panel-${selectedPolicy.id}`}
+          aria-labelledby={`tab-${selectedPolicy.id}`}
+          className="relative mt-6 overflow-hidden rounded-3xl bg-white p-6 shadow-sm ring-1 ring-brand-200 md:p-8"
+        >
+          <span aria-hidden className={cx('absolute inset-x-0 top-0 h-1.5', selectedTint.bar)} />
+
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-brand-100 pb-6">
+            <div className="flex items-start gap-4">
+              <DeckIconBadge icon={selectedPolicy.icon} size="lg" className={selectedTint.soft} />
+              <div>
+                <p className="text-sm font-bold text-brand-700">
+                  {selectedPolicy.number} · {selectedPolicy.tag}
+                </p>
+                <h3 className="mt-1 font-display text-h3 font-extrabold text-ink md:text-2xl">{selectedPolicy.title}</h3>
+                <p className="mt-1 text-sm font-semibold text-brand-800">{selectedPolicy.classesAndSubjects}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            {/* Left summary blocks */}
+            <div className="space-y-4">
+              <div className="rounded-2xl bg-surface p-4 ring-1 ring-brand-100">
+                <h4 className="text-xs font-bold tracking-wide text-brand-700 uppercase">{L.proposal}</h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink/85">{selectedPolicy.proposalSummary}</p>
+              </div>
+
+              <div className="rounded-2xl bg-surface p-4 ring-1 ring-brand-100">
+                <h4 className="text-xs font-bold tracking-wide text-brand-700 uppercase">{L.anchors}</h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink/80">{selectedPolicy.policyAnchors}</p>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl bg-surface p-4 ring-1 ring-brand-100">
+                  <h4 className="text-xs font-bold tracking-wide text-brand-700 uppercase">{L.delivery}</h4>
+                  <p className="mt-1.5 text-sm leading-snug text-ink/85">{selectedPolicy.deliveryMethod}</p>
+                </div>
+                <div className="rounded-2xl bg-surface p-4 ring-1 ring-brand-100">
+                  <h4 className="text-xs font-bold tracking-wide text-brand-700 uppercase">{L.duration}</h4>
+                  <p className="mt-1.5 text-sm leading-snug text-ink/85">{selectedPolicy.durationAndFrequency}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: AI responsibilities & Experiment arms */}
+            <div className="space-y-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl bg-leaf-50/70 p-4 ring-1 ring-leaf/30">
+                  <h4 className="text-xs font-bold tracking-wide text-leaf-700 uppercase">{L.aiDoes}</h4>
+                  <ul className="mt-2 space-y-1.5 text-sm text-ink/85">
+                    {selectedPolicy.aiDoes.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-leaf-700" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-2xl bg-brand-50 p-4 ring-1 ring-brand-200">
+                  <h4 className="text-xs font-bold tracking-wide text-brand-800 uppercase">{L.aiNever}</h4>
+                  <ul className="mt-2 space-y-1.5 text-sm text-ink/85">
+                    {selectedPolicy.aiNever.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <X aria-hidden className="mt-1 h-4 w-4 shrink-0 text-danger" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-surface p-4 ring-1 ring-brand-100">
+                <h4 className="text-xs font-bold tracking-wide text-brand-700 uppercase">{L.arms}</h4>
+                <ul className="mt-2.5 space-y-2">
+                  {selectedPolicy.experimentArms.map((a) => (
+                    <li key={a.arm} className="rounded-xl bg-white p-3 ring-1 ring-brand-100">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-display text-sm font-bold text-ink">
+                          {a.arm}: {a.name}
+                        </span>
+                        <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">
+                          {a.assignment}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm text-ink/80">{a.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Outcomes, Measures, Analysis, Risks, Stop Rules & Workload */}
+          <div className="mt-6 grid gap-4 border-t border-brand-100 pt-6 md:grid-cols-2">
+            <details open className="group rounded-2xl bg-surface p-4 ring-1 ring-brand-200/80">
+              <summary className="flex cursor-pointer list-none items-center justify-between font-display text-sm font-bold text-ink">
+                <span>
+                  {L.primaryOutcome} & {L.measures}
+                </span>
+                <ChevronDown aria-hidden className="h-4 w-4 text-brand-700 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-3 space-y-3 text-sm text-ink/85">
+                <p>
+                  <span className="font-bold text-ink">{L.primaryOutcome}:</span> {selectedPolicy.primaryOutcome}
+                </p>
+                <div>
+                  <p className="font-bold text-ink">{L.secondaryOutcomes}:</p>
+                  <ul className="mt-1 flex flex-wrap gap-1.5">
+                    {selectedPolicy.secondaryOutcomes.map((s) => (
+                      <li key={s} className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium ring-1 ring-brand-200">
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-bold text-ink">{L.measures}:</p>
+                  <ul className="mt-1 list-disc space-y-1 pl-5">
+                    {selectedPolicy.measures.map((m) => (
+                      <li key={m}>{m}</li>
+                    ))}
+                  </ul>
+                </div>
+                <p>
+                  <span className="font-bold text-ink">{L.analysis}:</span> {selectedPolicy.analysisApproach}
+                </p>
+                <div>
+                  <p className="font-bold text-ink">{L.researchQuestions}:</p>
+                  <ul className="mt-1 list-disc space-y-1 pl-5">
+                    {selectedPolicy.researchQuestions.map((rq) => (
+                      <li key={rq}>{rq}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details open className="group rounded-2xl bg-surface p-4 ring-1 ring-brand-200/80">
+              <summary className="flex cursor-pointer list-none items-center justify-between font-display text-sm font-bold text-ink">
+                <span>
+                  {L.risks}, {L.stopRules} & {L.workload}
+                </span>
+                <ChevronDown aria-hidden className="h-4 w-4 text-brand-700 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-3 space-y-3 text-sm text-ink/85">
+                <div>
+                  <p className="font-bold text-ink">{L.risks}:</p>
+                  <ul className="mt-1.5 space-y-2">
+                    {selectedPolicy.risksAndMitigations.map((rm) => (
+                      <li key={rm.risk} className="rounded-xl bg-white p-2.5 ring-1 ring-brand-100">
+                        <p className="font-semibold text-ink">{rm.risk}</p>
+                        <p className="mt-0.5 text-xs text-ink/80">{rm.mitigation}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="rounded-xl border-l-4 border-danger/70 bg-white p-3">
+                  <span className="font-bold text-ink">{L.stopRules}:</span> {selectedPolicy.stopRules}
+                </p>
+                <p>
+                  <span className="font-bold text-ink">{L.workload}:</span> {selectedPolicy.teacherWorkload}
+                </p>
+                <p>
+                  <span className="font-bold text-ink">{L.requirements}:</span> {selectedPolicy.implementationRequirements}
+                </p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </Section>
+
+      {/* Evaluation Timeline & Comparison Design */}
+      <Section id="ft-evaluation-section" labelledBy="ft-evaluation">
+        <SectionHeading
+          id="ft-evaluation"
+          eyebrow={r.evaluation.eyebrow}
+          title={r.evaluation.title}
+          subtitle={r.evaluation.subtitle}
+        />
+
+        <div className="grid gap-5 md:grid-cols-3">
+          {r.evaluation.designHighlights.map((h) => (
+            <div key={h.title} className="rounded-2xl bg-surface p-6 ring-1 ring-brand-200/80">
+              <h3 className="font-display text-lg font-bold text-ink">{h.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink/80">{h.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="mt-12 font-display text-h3 font-bold text-ink">{r.evaluation.wavesTitle}</h3>
+        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {r.evaluation.waves.map((w) => (
+            <li key={w.wave} className="flex flex-col rounded-2xl bg-white p-5 ring-1 ring-brand-200">
+              <p className="font-display text-lg font-bold text-ink">{w.wave}</p>
+              <p className="mt-1 text-sm font-bold text-brand-800">{w.timing}</p>
+              <p className="mt-1.5 rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">{w.perPolicyNote}</p>
+              <p className="mt-2.5 text-sm leading-snug text-ink/80">{w.scope}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-6 space-y-3">
+          <p className="rounded-2xl border-l-4 border-leaf bg-leaf-50 px-5 py-4 text-sm font-semibold text-leaf-700">
+            {r.evaluation.waitlistNote}
+          </p>
+          <p className="rounded-2xl bg-brand-50 px-5 py-3 text-sm text-brand-800 ring-1 ring-brand-200">
+            {r.evaluation.participantsRoll ?? r.evaluation.participantsPendingNote}
+          </p>
+        </div>
+      </Section>
+
+      {/* Child Protection, Consent, Screen-Time & Limitations */}
+      <Section tone="tint" id="ft-governance-section" labelledBy="ft-governance">
+        <SectionHeading
+          id="ft-governance"
+          eyebrow={r.governance.eyebrow}
+          title={r.governance.title}
+          subtitle={r.governance.subtitle}
+        />
+
+        <div className="grid gap-5 lg:grid-cols-3">
+          {r.governance.safeguards.map((s) => (
+            <div key={s.title} className="rounded-2xl bg-white p-6 ring-1 ring-brand-200/80">
+              <div className="flex items-center gap-3">
+                <DeckIconBadge icon={s.icon} size="sm" className="bg-leaf-50 text-leaf-700 ring-leaf/30" />
+                <h3 className="font-display text-lg font-bold text-ink">{s.title}</h3>
+              </div>
+              <ul className="mt-4 space-y-2.5 text-sm text-ink/85">
+                {s.points.map((pt) => (
+                  <li key={pt} className="flex gap-2">
+                    <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-leaf-700" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 rounded-3xl bg-white p-6 ring-1 ring-brand-200 md:p-8">
+          <h3 className="font-display text-h3 font-bold text-ink">{r.governance.screenBudgetTitle}</h3>
+          <p className="mt-2 max-w-3xl text-sm text-ink/80">{r.governance.screenBudgetSubtitle}</p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-brand-200 text-xs font-bold text-brand-700 uppercase">
+                  <th className="py-2.5 pr-4">{lang === 'bn' ? 'পরীক্ষা / দল' : 'Experiment & Arm'}</th>
+                  <th className="py-2.5 pr-4">{lang === 'bn' ? 'ব্যবহৃত মাধ্যম' : 'Screen Use'}</th>
+                  <th className="py-2.5">{lang === 'bn' ? 'সাপ্তাহিক সীমা' : 'Weekly Budget'}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-brand-100">
+                {r.governance.screenBudgetRows.map((row) => (
+                  <tr key={row.experiment}>
+                    <td className="py-3 pr-4 font-semibold text-ink">{row.experiment}</td>
+                    <td className="py-3 pr-4 text-ink/80">{row.deviceType}</td>
+                    <td className="py-3 font-bold text-brand-800">{row.weeklyBudget}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="mt-10">
+          <h3 className="flex items-center gap-2 font-display text-h3 font-bold text-ink">
+            <ShieldAlert aria-hidden className="h-5 w-5 text-accent-800" />
+            {r.governance.limitationsTitle}
+          </h3>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {r.governance.limitations.map((lim) => (
+              <div key={lim.title} className="rounded-2xl bg-white p-5 ring-1 ring-brand-200/80">
+                <h4 className="font-display text-base font-bold text-ink">{lim.title}</h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink/80">{lim.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* Organised Research & Policy References */}
+      <Section id="ft-references-section" labelledBy="ft-references">
+        <SectionHeading
+          id="ft-references"
+          eyebrow={r.references.eyebrow}
+          title={r.references.title}
+          subtitle={r.references.subtitle}
+        />
+
+        <div className="mx-auto max-w-4xl space-y-3">
+          {r.references.groups.map((grp, i) => (
+            <details
+              key={grp.id}
+              open={i === 0}
+              className="group rounded-2xl bg-surface p-5 ring-1 ring-brand-200/80"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-ink">
+                <span>{grp.title}</span>
+                <ChevronDown aria-hidden className="h-5 w-5 shrink-0 text-brand-700 transition-transform group-open:rotate-180" />
+              </summary>
+              <ul className="mt-3 list-disc space-y-2 border-t border-brand-200/70 pt-3 pl-5 text-sm leading-relaxed text-ink/85">
+                {grp.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </Section>
+
+      {/* Dynamic 9-Slide Presentation Outline */}
+      <Section tone="tint" id="ft-outline-section" labelledBy="ft-outline">
+        <SectionHeading
+          id="ft-outline"
+          eyebrow={r.outlineSection.eyebrow}
+          title={r.outlineSection.title}
+          subtitle={r.outlineSection.subtitle}
+        />
+
+        <div className="mb-8 flex justify-center">
+          <ButtonLink to={PRESENTATION_PATH} size="lg" wrap icon={<Presentation aria-hidden className="h-5 w-5" />}>
+            {r.hero.viewPresentation}
+          </ButtonLink>
+        </div>
+
+        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {outline.map((item) => (
+            <li key={item.kind}>
+              <Link
+                to={item.href}
+                className={cx(
+                  'flex h-full items-center gap-3.5 rounded-2xl bg-white p-4 ring-1 ring-brand-200 transition-colors',
                   'hover:bg-brand-50 hover:ring-brand-400 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
                 )}
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-sm font-bold text-white">
-                  {formatNumber(i + 1, lang)}
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-sm font-bold text-white tabular-nums">
+                  {formatNumber(item.number, lang)}
                 </span>
-                <span className="font-semibold text-ink">{SLIDE_NAMES[lang][key]}</span>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-brand-700">
+                    {fill(r.outlineSection.slideLabel, { n: formatNumber(item.number, lang) })} · {item.eyebrow}
+                  </p>
+                  <p className="font-display text-sm font-bold text-ink">{item.menuTitle}</p>
+                </div>
               </Link>
             </li>
           ))}

@@ -93,10 +93,10 @@ const en = {
       '{class} ({age}) at Ideal Kindergarten School, Osmaninagar, Sylhet. {description} See the subjects, how we teach and how to apply.',
     futureThinkersTitle: 'Future Thinkers: The Next Einzo Project | Ideal Kindergarten School',
     futureThinkersDescription:
-      'Tablab Research × Ideal Kindergarten School: a research partnership testing AI as a helper for teachers, so every child thinks like a scientist and creates like an artist. Admission open, Play to Class 5.',
+      'Ideal Kindergarten School × Tablab Research: how Future Thinkers helps children think like scientists and create like artists. Explore the 2027 pilot policies and admission for Play to Class 5.',
     futureThinkersDeckTitle: 'Presentation | Future Thinkers | Ideal Kindergarten School',
     futureThinkersDeckDescription:
-      'The Future Thinkers presentation in 15 slides: the problem, our approach, the five pilot policies, what it means for your child, and how to apply.',
+      'The Future Thinkers parent presentation in 9 slides: why learning needs balance, Ayaan’s journey, the five pillars, research foundations, and 2027 admission at Ideal Kindergarten School.',
   },
   school: {
     name: 'Ideal Kindergarten School',
@@ -806,10 +806,10 @@ const bn: Content = {
       'আইডিয়াল কিন্ডারগার্টেন স্কুল, ওসমানীনগর, সিলেটে {class} ({age})। {description} বিষয়সমূহ, পাঠদান পদ্ধতি ও আবেদনের নিয়ম দেখুন।',
     futureThinkersTitle: 'Future Thinkers: The Next Einzo Project | আইডিয়াল কিন্ডারগার্টেন স্কুল',
     futureThinkersDescription:
-      'ট্যাবল্যাব রিসার্চ × আইডিয়াল কিন্ডারগার্টেন স্কুল: শিক্ষকের সহকারী হিসেবে এআই যাচাইয়ের একটি গবেষণা অংশীদারত্ব, যাতে প্রতিটি শিশু ভাবে বিজ্ঞানীর মতো আর সৃষ্টি করে শিল্পীর মতো। ভর্তি চলছে, প্লে থেকে পঞ্চম শ্রেণি।',
+      'আইডিয়াল কিন্ডারগার্টেন স্কুল × Tablab Research: প্রতিটি শিশু যেন বিজ্ঞানীর মতো ভাবে আর শিল্পীর মতো সৃষ্টি করে। জানুন ২০২৭ সালের পাইলট কর্মসূচি ও প্লে থেকে পঞ্চম শ্রেণিতে ভর্তির তথ্য।',
     futureThinkersDeckTitle: 'উপস্থাপনা | ফিউচার থিংকার্স | আইডিয়াল কিন্ডারগার্টেন স্কুল',
     futureThinkersDeckDescription:
-      '১৫টি স্লাইডে ফিউচার থিংকার্স উপস্থাপনা: সমস্যা, আমাদের পথ, পাঁচটি পাইলট নীতি, আপনার সন্তানের জন্য এর মানে, এবং আবেদনের উপায়।',
+      'অভিভাবকদের জন্য ৯টি স্লাইডে ফিউচার থিংকার্স উপস্থাপনা: শেখায় ভারসাম্যের প্রয়োজন, আয়ানের গল্প, পাঁচটি স্তম্ভ, গবেষণার ভিত্তি ও ২০২৭ শিক্ষাবর্ষে ভর্তি।',
   },
   school: {
     name: 'আইডিয়াল কিন্ডারগার্টেন স্কুল',
