@@ -6,14 +6,12 @@ const KEY = 'iks-admission-v1'
 /** Repairs a restored state so the flow never resumes on a step it can't render. */
 function normalize(s: AdmissionState): AdmissionState {
   const base = initialState()
-  const state: AdmissionState = { ...base, ...s, roadmap: { ...base.roadmap, ...s.roadmap }, poster: { ...base.poster, ...s.poster } }
+  const state: AdmissionState = { ...base, ...s, roadmap: { ...base.roadmap, ...s.roadmap } }
   if (!state.student || !state.applicationId) return { ...state, step: 'student' }
   if (state.step === 'test' && !state.test) return { ...state, step: 'handoff' }
   if ((state.step === 'result' || state.step === 'form') && !state.results) return { ...state, step: 'handoff', test: null }
   if (state.step === 'success' && !state.referenceNo) return { ...state, step: 'form' }
-  // A roadmap request that was in flight when the page was closed is restarted by the result step.
   if (state.roadmap.status === 'loading') state.roadmap = { ...state.roadmap, status: 'idle' }
-  if (state.poster.status === 'starting') state.poster = { ...state.poster, status: 'none' }
   return state
 }
 

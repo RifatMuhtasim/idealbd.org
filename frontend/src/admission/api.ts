@@ -9,7 +9,6 @@ import {
   documentResponseSchema,
   okResponseSchema,
   photoResponseSchema,
-  posterResponseSchema,
   roadmapResponseSchema,
   sessionResponseSchema,
   type ApplicationFormInput,
@@ -149,12 +148,6 @@ export const api = {
       timeoutMs: 30_000,
       retries: 1,
     }),
-
-  startPoster: (applicationId: string) =>
-    request('/api/poster', { method: 'POST', body: { applicationId }, schema: posterResponseSchema }),
-
-  getPoster: (applicationId: string, signal?: AbortSignal) =>
-    request(`/api/poster/${applicationId}`, { schema: posterResponseSchema, timeoutMs: 10_000, retries: 0, signal }),
 
   submitApplication: (body: {
     applicationId: string

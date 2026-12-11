@@ -16,6 +16,7 @@ import { useStepFocus } from '../hooks/useStepFocus'
 import { fill } from '../lib/text'
 import { useAdmission } from '../state/admission-context'
 import DocumentUploads from './DocumentUploads'
+import PhotoPicker from './PhotoPicker'
 import Turnstile from './Turnstile'
 
 const FIELD_ORDER: FormField[] = [
@@ -120,6 +121,7 @@ export default function ApplicationFormStep() {
   const [turnstileReset, setTurnstileReset] = useState(0)
   const [needToken, setNeedToken] = useState(false)
   const [uploading, setUploading] = useState(false)
+  const [photoBusy, setPhotoBusy] = useState(false)
   /** Set synchronously, so a fast double tap can't send two requests before React re-renders. */
   const inFlight = useRef(false)
 
@@ -173,8 +175,13 @@ export default function ApplicationFormStep() {
       setError(f.fixErrors)
       return
     }
-    if (uploading) {
+    if (uploading || photoBusy) {
       setError(f.documents.waitUploads)
+      return
+    }
+    if (!state.photoUrl) {
+      document.getElementById('photo-upload-btn')?.focus()
+      setError(f.fixErrors)
       return
     }
     if (!token) {
@@ -196,6 +203,9 @@ export default function ApplicationFormStep() {
       if (err2 instanceof ApiError && err2.kind === 'turnstile_failed') {
         setTurnstileReset((n) => n + 1)
         setNeedToken(true)
+      } else if (err2 instanceof ApiError && err2.kind === 'no_photo') {
+        dispatch({ type: 'photo/set', photoUrl: null })
+        setError(t.admissionFlow.student.photo.requiredError)
       } else {
         setError(errorMessage(err2, t.admissionFlow.common.errors))
       }
@@ -374,6 +384,12 @@ export default function ApplicationFormStep() {
           />
         </Field>
       </div>
+
+      <PhotoPicker
+        onBusyChange={setPhotoBusy}
+        disabled={busy}
+        error={submitted && !state.photoUrl ? t.admissionFlow.student.photo.requiredError : undefined}
+      />
 
       <DocumentUploads onBusyChange={setUploading} />
 

@@ -2,13 +2,13 @@ import { Hono } from 'hono'
 import type { AppEnv } from '../env'
 import { HttpError } from '../http'
 
-const KIND_RE = /^(photos|posters)$/
+const KIND_RE = /^photos$/
 const FILE_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp)$/
 
 export const media = new Hono<AppEnv>()
 
 /**
- * GET /api/media/:kind/:file streams a photo or poster from the private R2 bucket.
+ * GET /api/media/:kind/:file streams a photo from the private R2 bucket.
  * The unguessable application id in the file name is what grants access.
  * Same-origin, so the browser can draw it on a canvas and export it.
  */

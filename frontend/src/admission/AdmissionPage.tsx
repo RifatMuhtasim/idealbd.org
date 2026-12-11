@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useLang } from '../lang-context'
 import Stepper from './components/Stepper'
-import { usePosterPolling } from './hooks/usePosterPolling'
 import { AdmissionProvider } from './state/AdmissionProvider'
 import { useAdmission } from './state/admission-context'
 import HandoffStep from './steps/HandoffStep'
@@ -27,8 +26,6 @@ function StepSkeleton() {
 function AdmissionFlow() {
   const { state } = useAdmission()
   const { step } = state
-  // Keeps checking on the poster even while the parent fills in the form.
-  usePosterPolling()
 
   return (
     <section className="relative overflow-x-clip bg-brand-50">

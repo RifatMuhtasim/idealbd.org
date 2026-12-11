@@ -7,17 +7,16 @@ import Button from '../components/Button'
 import Confetti from '../components/Confetti'
 import StepHeader from '../components/StepHeader'
 import { useStepFocus } from '../hooks/useStepFocus'
-import { fetchRoadmap, startPoster } from '../lib/jobs'
+import { fetchRoadmap } from '../lib/jobs'
 import { fill } from '../lib/text'
 import { useAdmission } from '../state/admission-context'
-import PosterCard from './PosterCard'
 import RoadmapCard from './RoadmapCard'
 import ShareImages from './ShareImages'
 import StrengthsSummary from './StrengthsSummary'
 
 /**
- * Saves the results, then starts the roadmap and the poster in parallel.
- * Also resumes after a refresh (a lost roadmap request is restarted; polling resumes on its own).
+ * Saves the results, then fetches the personalized roadmap.
+ * Also resumes after a refresh (a lost roadmap request is restarted).
  */
 function useResultJobs() {
   const { state, dispatch } = useAdmission()
@@ -31,8 +30,6 @@ function useResultJobs() {
     ran.current = true
 
     const needRoadmap = state.roadmap.status !== 'ready'
-    // POST /api/poster is idempotent, so restarting after a refresh is safe.
-    const needPoster = !!state.photoUrl && state.poster.status === 'none'
     const fallback = { classId: student.classId, firstName: firstNameOf(student.name), results: results.skills, lang }
 
     void (async () => {
@@ -41,10 +38,7 @@ function useResultJobs() {
         await api.saveResults(applicationId, results).catch(() => undefined)
         dispatch({ type: 'jobs/started' })
       }
-      await Promise.all([
-        needRoadmap ? fetchRoadmap(dispatch, applicationId, lang, fallback) : null,
-        needPoster ? startPoster(dispatch, applicationId) : null,
-      ])
+      if (needRoadmap) await fetchRoadmap(dispatch, applicationId, lang, fallback)
     })()
     // Runs once per visit to this step; the ref guards StrictMode's double effect.
   }, [state, dispatch, lang])
@@ -85,7 +79,6 @@ function ParentResults() {
     <div className="space-y-6">
       <StepHeader headingRef={headingRef} title={fill(r.title, { name })} subtitle={r.subtitle} />
       {state.results && <StrengthsSummary results={state.results.skills} />}
-      <PosterCard />
       <RoadmapCard />
       <ShareImages title={r.images.title} />
 
@@ -111,7 +104,7 @@ function ParentResults() {
   )
 }
 
-/** Step 4: strengths, the AI roadmap, the future poster, shareable images, and "Admit Now". */
+/** Step 4: strengths, the AI roadmap, shareable roadmap image, and "Admit Now". */
 export default function ResultStep() {
   const { state } = useAdmission()
   // After a refresh the parent is already holding the phone.
