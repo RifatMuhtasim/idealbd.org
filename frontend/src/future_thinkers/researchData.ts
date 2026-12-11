@@ -821,10 +821,10 @@ const bn: ResearchPageData = {
     ],
     teamTitle: 'নেতৃত্ব ও গবেষক দল',
     team: [
-      { role: 'প্রধান গবেষক', name: 'খন্দকার রিফাত মুহতাসিম', position: 'সিইও, Tablab Research' },
-      { role: 'সহ-গবেষক', name: 'মোহাম্মদ আরশ আলী', position: 'পরিচালক, আইডিয়াল কিন্ডারগার্টেন স্কুল' },
-      { role: 'সহ-গবেষক', name: 'রুপক কান্তি দেব', position: 'সিইও, StudyInfo.app' },
-      { role: 'সহ-গবেষক', name: 'মো. আজিজুল হাকিম রাহী', position: 'সিইও, ব্লু স্কাই ইন্টারন্যাশনাল' },
+      { role: 'প্রধান গবেষক', name: 'খন্দকার রিফাত মুহতাসিম', position: 'CEO, Tablab Research' },
+      { role: 'সহ-গবেষক', name: 'মোহাম্মদ আরশ আলী', position: 'Director, Ideal Kindergarten School' },
+      { role: 'সহ-গবেষক', name: 'রুপক কান্তি দেব', position: 'CEO, StudyInfo.app' },
+      { role: 'সহ-গবেষক', name: 'মো. আজিজুল হাকিম রাহী', position: 'CEO, BLUE SKYE International' },
     ],
     principlesTitle: 'অংশীদারত্বের পাঁচটি মূল নীতি',
     principles: [

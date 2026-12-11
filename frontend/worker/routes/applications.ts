@@ -19,6 +19,7 @@ applications.post('/applications', jsonLimit, async (c) => {
   const log = c.get('log')
   const app = await requireApplication(db, body.applicationId)
   if (app.status === 'requested' && app.reference_no) return c.json({ referenceNo: app.reference_no })
+  if (!app.photo_key) throw new HttpError(400, 'no_photo', 'Student photo is required')
 
   const human = await verifyTurnstile(c.env.TURNSTILE_SECRET_KEY, body.turnstileToken, clientIp(c), body.idempotencyKey)
   if (!human) throw new HttpError(403, 'turnstile_failed', 'The security check failed. Please try again.')

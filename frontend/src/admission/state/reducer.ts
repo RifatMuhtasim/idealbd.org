@@ -1,8 +1,6 @@
 import { uuid } from '../lib/uuid'
 import type { AdmissionAction, AdmissionState } from './types'
 
-export const MAX_POSTER_ATTEMPTS = 3
-
 export function initialState(): AdmissionState {
   return {
     version: 1,
@@ -14,14 +12,6 @@ export function initialState(): AdmissionState {
     results: null,
     jobsStarted: false,
     roadmap: { status: 'idle', data: null, source: null, lang: null },
-    poster: {
-      status: 'none',
-      profession: null,
-      reason: null,
-      imageUrl: null,
-      attemptsLeft: MAX_POSTER_ATTEMPTS,
-      startedAt: null,
-    },
     form: {},
     documents: {},
     idempotencyKey: uuid(),
@@ -37,8 +27,9 @@ export function admissionReducer(state: AdmissionState, action: AdmissionAction)
         step: 'handoff',
         student: action.student,
         applicationId: action.applicationId,
-        photoUrl: action.photoUrl,
       }
+    case 'photo/set':
+      return { ...state, photoUrl: action.photoUrl }
     case 'step/set':
       return { ...state, step: action.step }
     case 'test/start':
@@ -76,8 +67,6 @@ export function admissionReducer(state: AdmissionState, action: AdmissionAction)
       return { ...state, roadmap: { ...state.roadmap, status: 'loading' } }
     case 'roadmap/ready':
       return { ...state, roadmap: { status: 'ready', data: action.data, source: action.source, lang: action.lang } }
-    case 'poster/set':
-      return { ...state, poster: { ...state.poster, ...action.poster } }
     case 'form/field':
       return { ...state, form: { ...state.form, [action.field]: action.value } }
     case 'document/set': {

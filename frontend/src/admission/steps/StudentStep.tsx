@@ -14,7 +14,6 @@ import StepHeader from '../components/StepHeader'
 import { useStepFocus } from '../hooks/useStepFocus'
 import { useAdmission } from '../state/admission-context'
 import ClassCards from './ClassCards'
-import PhotoPicker, { type PhotoChoice } from './PhotoPicker'
 
 type FieldName = 'name' | 'classId' | 'phone'
 
@@ -31,7 +30,7 @@ function usePrefetchActivity() {
   }, [])
 }
 
-/** Step 1: student name, class, parent's phone and an optional photo. */
+/** Step 1: student name, class and parent's phone. */
 export default function StudentStep() {
   const { state, dispatch } = useAdmission()
   const { t, lang } = useLang()
@@ -48,28 +47,12 @@ export default function StudentStep() {
     return fromLink.success ? fromLink.data : null
   })
   const [phone, setPhone] = useState(state.student?.phone ?? '')
-  const [photo, setPhoto] = useState<PhotoChoice>(
-    state.photoUrl ? { kind: 'existing', url: state.photoUrl } : { kind: 'none' },
-  )
   const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({})
   const [submitted, setSubmitted] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  /** Set when the draft was saved but the photo upload failed. */
-  const [photoFailedFor, setPhotoFailedFor] = useState<string | null>(null)
   /** Set synchronously, so a double tap can't create two drafts. */
   const inFlight = useRef(false)
-
-  // Free the preview's memory when it is replaced or the step closes.
-  const previewRef = useRef<string | null>(null)
-  useEffect(() => {
-    const url = photo.kind === 'new' ? photo.previewUrl : null
-    if (previewRef.current && previewRef.current !== url) URL.revokeObjectURL(previewRef.current)
-    previewRef.current = url
-  }, [photo])
-  useEffect(() => () => {
-    if (previewRef.current) URL.revokeObjectURL(previewRef.current)
-  }, [])
 
   const phoneNormalized = normalizeBdPhone(phone)
   const errors: Record<FieldName, string | undefined> = {
@@ -80,13 +63,12 @@ export default function StudentStep() {
   const shown = (f: FieldName) => (submitted || touched[f] ? errors[f] : undefined)
   const blur = (f: FieldName) => setTouched((prev) => ({ ...prev, [f]: true }))
 
-  const finish = (applicationId: string, photoUrl: string | null) => {
+  const finish = (applicationId: string) => {
     if (!classId || !phoneNormalized) return
     dispatch({
       type: 'student/saved',
       student: { name: name.trim(), classId, phone: phoneNormalized },
       applicationId,
-      photoUrl,
     })
   }
 
@@ -105,7 +87,6 @@ export default function StudentStep() {
     inFlight.current = true
     setBusy(true)
     setError(null)
-    setPhotoFailedFor(null)
     try {
       const { applicationId } = await api.saveSession({
         applicationId: state.applicationId ?? undefined,
@@ -114,23 +95,7 @@ export default function StudentStep() {
         phone: phoneNormalized,
         lang,
       })
-      const sameDraft = applicationId === state.applicationId
-      let photoUrl: string | null = null
-
-      if (photo.kind === 'new') {
-        try {
-          photoUrl = (await api.uploadPhoto(applicationId, photo.blob)).photoUrl
-        } catch {
-          setPhotoFailedFor(applicationId)
-          setError(s.photo.uploadError)
-          return
-        }
-      } else if (photo.kind === 'existing' && sameDraft) {
-        photoUrl = photo.url
-      } else if (photo.kind === 'none' && state.photoUrl && sameDraft) {
-        await api.deletePhoto(applicationId).catch(() => undefined)
-      }
-      finish(applicationId, photoUrl)
+      finish(applicationId)
     } catch (err) {
       setError(errorMessage(err, t.admissionFlow.common.errors))
     } finally {
@@ -194,29 +159,7 @@ export default function StudentStep() {
         </Field>
       </div>
 
-      <PhotoPicker
-        value={photo}
-        disabled={busy}
-        onChange={(next) => {
-          setPhoto(next)
-          setPhotoFailedFor(null)
-          setError(null)
-        }}
-      />
-
-      {error && (
-        <Notice
-          action={
-            photoFailedFor ? (
-              <Button variant="secondary" onClick={() => finish(photoFailedFor, null)}>
-                {s.photo.continueWithout}
-              </Button>
-            ) : undefined
-          }
-        >
-          {error}
-        </Notice>
-      )}
+      {error && <Notice>{error}</Notice>}
 
       <div className="space-y-3">
         <Button type="submit" block loading={busy} className="min-h-14 text-lg" icon={<ArrowRight aria-hidden className="order-last h-5 w-5" />}>

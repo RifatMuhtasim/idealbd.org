@@ -1,11 +1,9 @@
 import { CLASS_IDS, type ClassId } from '../shared/classes'
-import type { Bi } from '../shared/i18n'
 import { testResultsSchema } from '../shared/schemas'
 import type { SkillResults } from '../shared/skills'
 import { HttpError } from './http'
 
 export type ApplicationStatus = 'draft' | 'tested' | 'requested'
-export type PosterDbStatus = 'none' | 'pending' | 'ready' | 'failed'
 
 /** One row of the `applications` table (see migrations/0001_init.sql). */
 export type ApplicationRow = {
@@ -27,13 +25,6 @@ export type ApplicationRow = {
   roadmap_lang: string | null
   roadmap_source: string | null
   roadmap_attempts: number
-  profession: string | null
-  profession_reason: string | null
-  poster_status: PosterDbStatus
-  poster_key: string | null
-  poster_attempts: number
-  poster_error: string | null
-  poster_started_at: number | null
   date_of_birth: string | null
   /** The date of birth exactly as the parent typed it. */
   date_of_birth_text: string | null
@@ -69,17 +60,4 @@ export function storedResults(json: string | null): SkillResults {
 
 export function storedClassId(value: string): ClassId {
   return (CLASS_IDS as readonly string[]).includes(value) ? (value as ClassId) : 'play'
-}
-
-export function storedBi(json: string | null): Bi | null {
-  if (!json) return null
-  try {
-    const v: unknown = JSON.parse(json)
-    if (v && typeof v === 'object' && 'en' in v && 'bn' in v && typeof v.en === 'string' && typeof v.bn === 'string') {
-      return { en: v.en, bn: v.bn }
-    }
-  } catch {
-    // fall through
-  }
-  return null
 }

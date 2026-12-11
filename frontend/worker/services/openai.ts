@@ -132,15 +132,20 @@ export async function generateRoadmapAI(env: Env, input: RoadmapPromptInput, sig
   })
   if (!res.ok) throw await failure(res)
 
-  const data: {
+  let data: {
     status?: string
     output?: Array<{ type: string; content?: Array<{ type: string; text?: string }> }>
-  } = await res.json()
+  }
+  try {
+    data = await res.json()
+  } catch {
+    throw new OpenAIError(200, 'invalid_response_body')
+  }
   if (data.status && data.status !== 'completed') throw new OpenAIError(200, `status_${data.status}`)
   const parts = data.output?.flatMap((o) => (o.type === 'message' ? (o.content ?? []) : [])) ?? []
   if (parts.some((p) => p.type === 'refusal')) throw new OpenAIError(200, 'refusal')
   const text = parts.find((p) => p.type === 'output_text')?.text
-  if (!text) throw new OpenAIError(200, 'empty_output')
+  if (!text || !text.trim()) throw new OpenAIError(200, 'empty_output')
 
   let raw: unknown
   try {
@@ -153,14 +158,22 @@ export async function generateRoadmapAI(env: Env, input: RoadmapPromptInput, sig
 
 const clip = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 
-/** Clips over-long strings and renumbers months, then validates strictly. */
+/** Validates structure, clips over-long strings, renumbers months, and validates strictly with zod. */
 function normalizeRoadmap(raw: unknown): Roadmap {
-  const r = (raw ?? {}) as { summary?: unknown; months?: unknown }
-  const months = Array.isArray(r.months) ? r.months : []
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new OpenAIError(200, 'schema_mismatch')
+  }
+  const r = raw as { summary?: unknown; months?: unknown }
+  if (!Array.isArray(r.months) || r.months.length !== 12) {
+    throw new OpenAIError(200, 'schema_mismatch')
+  }
   const candidate = {
     summary: clip(r.summary, 600),
-    months: months.slice(0, 12).map((m: unknown, i) => {
-      const mm = (m ?? {}) as { theme?: unknown; learn?: unknown; homeActivity?: unknown; milestone?: unknown }
+    months: r.months.map((m: unknown, i) => {
+      if (!m || typeof m !== 'object' || Array.isArray(m)) {
+        throw new OpenAIError(200, 'schema_mismatch')
+      }
+      const mm = m as { theme?: unknown; learn?: unknown; homeActivity?: unknown; milestone?: unknown }
       return {
         month: i + 1,
         theme: clip(mm.theme, 120),
@@ -173,79 +186,4 @@ function normalizeRoadmap(raw: unknown): Roadmap {
   const parsed = roadmapSchema.safeParse(candidate)
   if (!parsed.success) throw new OpenAIError(200, 'schema_mismatch')
   return parsed.data
-}
-
-// ---------- Poster (Images API: edit) ----------
-
-/** A high-quality 1024×1536 edit usually takes 1–3 minutes. */
-export const EDIT_TIMEOUT_MS = 270_000
-
-function base64ToBytes(b64: string): Uint8Array {
-  const bin = atob(b64)
-  const out = new Uint8Array(bin.length)
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
-  return out
-}
-
-/**
- * Optional edit settings, dropped one by one if the configured model rejects them:
- * - input_fidelity "high" keeps the child's real face, so the poster is clearly this child (same age), just dressed up
- *   (without it the model only loosely follows the photo).
- * - moderation "low" stops ordinary photos of children being blocked as false positives;
- *   the prompt itself stays wholesome and OpenAI's usage policies still apply.
- */
-const OPTIONAL_EDIT_PARAMS: Record<string, string> = { input_fidelity: 'high', moderation: 'low' }
-
-function editForm(
-  env: Env,
-  photo: { data: ArrayBuffer; type: string; filename: string },
-  prompt: string,
-  optional: Record<string, string>,
-): FormData {
-  const form = new FormData()
-  form.set('model', env.OPENAI_IMAGE_MODEL)
-  form.set('prompt', prompt)
-  form.append('image[]', new Blob([photo.data], { type: photo.type }), photo.filename)
-  form.set('size', '1024x1536')
-  form.set('quality', env.OPENAI_IMAGE_QUALITY || 'high')
-  form.set('output_format', 'jpeg')
-  form.set('output_compression', '90')
-  form.set('n', '1')
-  for (const [k, v] of Object.entries(optional)) form.set(k, v)
-  return form
-}
-
-/**
- * Edits the child's photo into a portrait. Returns JPEG bytes.
- * JPEG output keeps the response small, which keeps Worker CPU time low.
- */
-export async function generatePosterImage(
-  env: Env,
-  photo: { data: ArrayBuffer; type: string; filename: string },
-  prompt: string,
-  signal: AbortSignal = AbortSignal.timeout(EDIT_TIMEOUT_MS),
-): Promise<Uint8Array> {
-  const optional = { ...OPTIONAL_EDIT_PARAMS }
-  for (;;) {
-    const res = await fetch(`${API}/images/edits`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` },
-      body: editForm(env, photo, prompt, optional),
-      signal,
-    })
-    if (!res.ok) {
-      const err = await failure(res)
-      // A model that does not take an optional setting: retry once per setting without it.
-      const rejected = err.status === 400 && err.param && err.param in optional ? err.param : null
-      if (rejected) {
-        delete optional[rejected]
-        continue
-      }
-      throw err
-    }
-    const data: { data?: Array<{ b64_json?: string }> } = await res.json()
-    const b64 = data.data?.[0]?.b64_json
-    if (!b64) throw new OpenAIError(200, 'no_image')
-    return base64ToBytes(b64)
-  }
 }

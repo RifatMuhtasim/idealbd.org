@@ -4,14 +4,12 @@ import { Hono } from 'hono'
 import { HTTPException } from 'hono/http-exception'
 import type { AppEnv } from './env'
 import { HttpError, jsonError, requestContext } from './http'
-import { handlePosterQueue, type PosterJob } from './jobs/poster'
 import { errorCode } from './log'
 import { applications } from './routes/applications'
 import { config } from './routes/config'
 import { documents } from './routes/documents'
 import { media } from './routes/media'
 import { photo } from './routes/photo'
-import { poster } from './routes/poster'
 import { results } from './routes/results'
 import { roadmap } from './routes/roadmap'
 import { session } from './routes/session'
@@ -32,7 +30,6 @@ app.route('/', photo)
 app.route('/', documents)
 app.route('/', results)
 app.route('/', roadmap)
-app.route('/', poster)
 app.route('/', media)
 app.route('/', applications)
 
@@ -49,5 +46,4 @@ app.onError((err, c) => {
 
 export default {
   fetch: app.fetch,
-  queue: (batch, env) => handlePosterQueue(batch, env),
-} satisfies ExportedHandler<Env, PosterJob>
+} satisfies ExportedHandler<Env>

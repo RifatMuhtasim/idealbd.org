@@ -139,22 +139,6 @@ export const roadmapResponseSchema = z.object({
 })
 export type RoadmapResponse = z.infer<typeof roadmapResponseSchema>
 
-// ---------- Poster (Step 4) ----------
-
-export const posterStatusSchema = z.enum(['none', 'pending', 'ready', 'failed'])
-export type PosterStatus = z.infer<typeof posterStatusSchema>
-
-export const posterRequestSchema = z.object({ applicationId: applicationIdSchema })
-
-export const posterResponseSchema = z.object({
-  status: posterStatusSchema,
-  profession: z.object({ id: z.string(), label: biSchema }).nullable(),
-  reason: biSchema.nullable(),
-  attemptsLeft: z.number().int().min(0),
-  imageUrl: z.string().nullable(),
-})
-export type PosterResponse = z.infer<typeof posterResponseSchema>
-
 // ---------- Application form (Step 5) ----------
 
 const optionalText = (max: number) =>

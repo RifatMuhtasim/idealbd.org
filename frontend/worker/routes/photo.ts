@@ -48,7 +48,7 @@ photo.post(
 
     const db = c.env.ADMISSIONS_DB
     const app = await requireApplication(db, id)
-    if (app.status !== 'draft') throw new HttpError(409, 'conflict', 'The photo can no longer be changed')
+    if (app.status === 'requested') throw new HttpError(409, 'conflict', 'The photo can no longer be changed')
     if (app.photo_uploads >= MAX_UPLOADS) throw new HttpError(429, 'rate_limited', 'Too many photo uploads')
 
     const key = `photos/${id}.${type.ext}`
@@ -63,12 +63,12 @@ photo.post(
   },
 )
 
-/** DELETE /api/photo/:id removes the photo while the application is still a draft. */
+/** DELETE /api/photo/:id removes the photo until the application is submitted. */
 photo.delete('/photo/:id', async (c) => {
   const id = parseWith(applicationIdSchema, c.req.param('id'), 'id')
   const db = c.env.ADMISSIONS_DB
   const app = await requireApplication(db, id)
-  if (app.status !== 'draft') throw new HttpError(409, 'conflict', 'The photo can no longer be changed')
+  if (app.status === 'requested') throw new HttpError(409, 'conflict', 'The photo can no longer be changed')
   if (app.photo_key) await c.env.ADMISSION_MEDIA.delete(app.photo_key)
   await db.prepare('UPDATE applications SET photo_key = NULL, updated_at = ?2 WHERE id = ?1').bind(id, nowIso()).run()
   return c.json({ ok: true as const })
