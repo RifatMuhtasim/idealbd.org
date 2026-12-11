@@ -20,6 +20,8 @@ const AdmissionPage = lazy(() => import('./admission/AdmissionPage'))
 // Future Thinkers: a web page inside the site, and its full-screen presentation (each its own chunk).
 const FutureThinkersPage = lazy(() => import('./future_thinkers/FutureThinkersPage'))
 const PresentationPage = lazy(() => import('./future_thinkers/PresentationPage'))
+// Applications management portal (own chunk, password-protected).
+const ApplicationsLayout = lazy(() => import('./applications/ApplicationsLayout'))
 
 function SkipLink() {
   const { t } = useLang()
@@ -95,6 +97,16 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route
+          path="/applications/*"
+          element={
+            <ErrorBoundary>
+              <Suspense fallback={<div className="min-h-svh bg-brand-50" />}>
+                <ApplicationsLayout />
+              </Suspense>
+            </ErrorBoundary>
+          }
+        />
         <Route
           path="/future-thinkers/presentation"
           element={

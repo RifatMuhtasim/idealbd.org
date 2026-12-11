@@ -25,9 +25,26 @@ export type ApplicationRow = {
   roadmap_lang: string | null
   roadmap_source: string | null
   roadmap_attempts: number
+  profession: string | null
+  profession_reason: string | null
+  poster_status: string
+  poster_key: string | null
+  poster_attempts: number
+  poster_error: string | null
+  poster_started_at: number | null
   date_of_birth: string | null
   /** The date of birth exactly as the parent typed it. */
   date_of_birth_text: string | null
+  gender: string | null
+  father_name: string | null
+  mother_name: string | null
+  applicant: string | null
+  guardian_relation: string | null
+  address_area: string | null
+  address_district: string | null
+  alt_phone: string | null
+  previous_school: string | null
+  notes: string | null
   doc_nid_key: string | null
   doc_birth_certificate_key: string | null
   doc_transfer_certificate_key: string | null

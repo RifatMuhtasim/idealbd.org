@@ -142,6 +142,7 @@ npx wrangler queues create iks-poster-jobs
 | `OPENAI_API_KEY` | secret | OpenAI key, Worker only |
 | `TURNSTILE_SECRET_KEY` | secret | Turnstile server secret |
 | `IP_HASH_SALT` | secret | any long random string; IPs are stored only as salted hashes |
+| `APPLICATIONS_ADMIN_PASSWORD` | secret | shared password for the `/applications` management portal |
 | `TURNSTILE_SITE_KEY` | var | Turnstile site key (public), sent to the browser by `GET /api/config` |
 | `OPENAI_TEXT_MODEL`, `OPENAI_TEXT_REASONING_EFFORT` | var | roadmap model (default `gpt-6-luna`: fast enough for the 20 s limit; effort `none`) |
 | `OPENAI_IMAGE_MODEL`, `OPENAI_IMAGE_QUALITY` | var | poster model (default `gpt-image-2.5-sunburst`, quality `high`) |
@@ -151,16 +152,16 @@ npx wrangler queues create iks-poster-jobs
 npx wrangler secret put OPENAI_API_KEY
 npx wrangler secret put TURNSTILE_SECRET_KEY
 npx wrangler secret put IP_HASH_SALT
+npx wrangler secret put APPLICATIONS_ADMIN_PASSWORD
 ```
 
 The GitHub Actions token (`CLOUDFLARE_API_TOKEN`) needs Workers Scripts, D1, R2 and Queues edit permissions. `deploy.yml` runs lint and build, applies D1 migrations, then deploys.
 
-**Reading applications** (no admin page yet):
+**Reading applications** (staff portal at `/applications` and `/applications/:id`, protected by `APPLICATIONS_ADMIN_PASSWORD`):
 
-```bash
-npx wrangler d1 execute iks-admissions --remote --command \
-  "SELECT reference_no, submitted_at, student_name, class_id, phone, father_name, mother_name, address_area, address_district FROM applications WHERE status = 'requested' ORDER BY submitted_at DESC LIMIT 50"
-```
+- `POST /api/applications/auth` verifies the shared password and returns a short-lived HMAC-signed token.
+- `GET /api/applications` and `GET /api/applications/:id` return paginated application lists and full student profiles.
+- `GET /api/applications/:id/photo` and `GET /api/applications/:id/documents/:kind` stream or download private R2 files.
 
 **Optional documents** (NID card, birth certificate, transfer certificate) are stored privately in the `iks-admission-media` R2 bucket under `documents/`, never behind a public URL. Their keys are in `doc_nid_key`, `doc_birth_certificate_key` and `doc_transfer_certificate_key`; download one with:
 
