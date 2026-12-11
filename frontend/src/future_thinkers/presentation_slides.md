@@ -6,778 +6,528 @@ Source files:
 - [`PresentationPage.tsx`](./PresentationPage.tsx)
 - [`FutureThinkersPage.tsx`](./FutureThinkersPage.tsx)
 - [`components/layouts.tsx`](./components/layouts.tsx)
+- [`components/GrowthWheel.tsx`](./components/GrowthWheel.tsx)
 
 Deck footer (shown on every slide):
-- **English:** `Tablab Research × Ideal Kindergarten School`
-- **Bangla:** `ট্যাবল্যাব রিসার্চ × আইডিয়াল কিন্ডারগার্টেন স্কুল`
+- **English:** `Ideal Kindergarten School × Tablab Research`
+- **Bangla:** `আইডিয়াল কিন্ডারগার্টেন স্কুল × Tablab Research`
 
 ---
+
+
+
+
 
 ## Slide Order
 
-1. `cover` — Introduction / পরিচিতি
-2. `overview` — At a glance / এক নজরে
-3. `problem` — The problem / সমস্যা
-4. `solution` — Our approach / আমাদের পথ
-5. `evidence` — Data and evidence / তথ্য ও প্রমাণ
-6. `story` — A day in the life / একটি দিনের গল্প
-7. `system` — How it works / যেভাবে কাজ করে
-8. `policy8` — Real-time feedback / তাৎক্ষণিক ফিডব্যাক
-9. `policy1` — Personalised learning / ব্যক্তিগত মাপে শেখা
-10. `policy2` — Learning through play / খেলার মাধ্যমে শেখা
-11. `policy19` — Creativity and the arts / সৃজনশীলতা ও শিল্পকলা
-12. `policy5` — Asking good questions / ভালো প্রশ্ন করতে শেখা
-13. `benefits` — For parents / অভিভাবকদের জন্য
-14. `team` — Our team and principles / আমাদের দল ও নীতি
-15. `cta` — Admission open / ভর্তি চলছে
+1. `cover` — The Promise / আমাদের প্রতিশ্রুতি
+2. `problem` — The Classroom Challenge / Classroom-এর চ্যালেঞ্জ
+3. `solution` — A Better Balance / প্রযুক্তি ও শেখার সঠিক ভারসাম্য
+4. `fatherStory` — Ayaan's Father's Story / আয়ানের বাবার গল্প
+5. `atomicStory` — Ayaan's 1% Growth Wheel / আয়ানের 1% Growth Wheel
+6. `pillars` — Five Learning Pillars / পাঁচটি Learning Pillar
+7. `schoolBenefits` — Why IKS / কেন Ideal Kindergarten School?
+8. `researchFaq` — Research & Trust / Research ও Trust
+9. `cta` — Admission 2027 / Admission 2027
 
 ---
 
-# Part 1: English Slides (1–15)
+# Part 1: English Slides (1–9)
 
-## Slide 1: Introduction (`cover`)
+## Slide 1: The Promise (`cover`)
 
-- **Eyebrow:** A research partnership
+- **Eyebrow:** Admission Open 2027 · Play to Class 5
 - **Title:** Future Thinkers: The Next Einzo Project
 - **Tagline:** Einzo = Einstein × Picasso
-- **Subtitle:** A child who thinks like a scientist and creates like an artist.
+- **Subtitle:** Give your child a mind that thinks like a scientist and creates like an artist.
+- **Partner line:** Presented at Ideal Kindergarten School · In partnership with Tablab Research
 - **Diagram (Venn):**
   - Left circle: Thinks like a scientist
   - Right circle: Creates like an artist
   - Center: Einzo
-- **Partners:** Tablab Research × Ideal Kindergarten School
-- **Note:** Ideal Kindergarten School is the first pilot school of the project.
+- **Brand hierarchy:**
+  - **School:** Ideal Kindergarten School
+  - **Programme:** Future Thinkers
+  - **Philosophy:** Einzo
+  - **Research Partner:** Tablab Research
 
 ---
 
-## Slide 2: At a glance (`overview`)
+## Slide 2: The Classroom Challenge (`problem`)
 
-- **Header:** Future Thinkers · At a glance
-- **Title:** Problem, solution, and what your child gets
+- **Eyebrow:** The problem
+- **Title:** Every child is different. But every child doesn't learn in the same way.
+- **Intro:** Caring teachers work hard every day, yet traditional classroom routines leave little room for individual pace.
 
-### The problem
-- Classes of 40–60 children leave little time for each child.
-- Over 60% of Class 3 children are below grade level in maths, yet all learn from one book.
-- Lessons lean on memorising, so children ask few questions.
+### Cards
+1. **Limited individual attention**
+   - In a large classroom, it can be difficult for one teacher to understand every child's learning needs every day.
+   - *Note:* Across Bangladesh, classes of 40–60 pupils make daily tracking difficult (Pilot Design §3.3).
+2. **Different learning levels**
+   - Some children understand quickly. Others need more time, practice, or a different explanation.
+   - *Note:* NSA 2022 found over 60% of Grade 3 and 70% of Grade 5 pupils assessed were below grade level in maths.
+3. **Memorising versus understanding**
+   - Remembering an answer is not the same as understanding why it works.
 
-### Our solution
-AI as a personal helper for every teacher, so every child gets the next right step.
+### Progression: From memorising to true thinking
+1. Memorising an answer
+2. Understanding a concept
+3. Applying knowledge
+4. Asking a question
 
-- Paper first, screen last
-- Teacher reviews everything
-- Fair, measured comparison
-
-### Admit your child to IKS: what they get
-
-**School services:**
-- **Arrival and leaving alerts** · by WhatsApp or SMS
-- **Results published online** · check them from anywhere
-- **CCTV camera access** · for guardians
-
-**Project & learning benefits:**
-- Attention at your child’s own level
-- Progress updates, no labels or ranks
-- Learning through play and questions
-- Teachers trained by Tablab Research
-- Safe, limited screen time
-- New learning tools first, as pilot school
-
-### Admission note
-- Admission open for 2027: Play to Class 5
+- **Bottom message:** Children need more than answers. They need opportunities to understand, explore, and think.
 
 ---
 
-## Slide 3: The problem (`problem`)
+## Slide 3: A Better Balance (`solution`)
 
-- **Header:** Future Thinkers · The problem
-- **Title:** Good policies on paper. Too little room to think in class.
-- **Intro:** Bangladesh’s education policies ask for more than memory, but classrooms find it hard to deliver.
+- **Eyebrow:** Our philosophy
+- **Title:** Smart support for teachers. More thinking, playing, and creating for children.
+- **Intro:** Technology stays quietly behind the scenes to assist teachers—so children spend their energy on paper, play, and curiosity.
 
-### Points
-1. **Learning by heart**
-   - Policy asks schools to discourage rote learning and move away from memorisation-based exams.
-   - *Source:* NEP 2010 Aim 10; NCF 2021 §2.16
-2. **Big classes, one teacher**
-   - Teachers with 40–60 children say they cannot keep a continuous record for every child.
-   - *Source:* Pilot design document §3.3
-3. **Children at very different levels**
-   - Over 60% of Grade 3 and 70% of Grade 5 children are below grade level in maths, yet everyone is taught from the same book.
-   - *Source:* NSA 2022, cited in the pilot design document §4.3
-4. **Few questions, little creativity**
-   - Children ask very few questions in ordinary classrooms, far fewer than in one-to-one tutoring.
-   - *Source:* Graesser & Person (1994), cited in §7.5
+### Principles
+1. **Paper First, Screen-Light Learning**
+   - Children learn through printed activities, physical materials, conversation, and hands-on experiences.
+2. **Teacher Always in Charge**
+   - Teachers guide learning, review AI-assisted suggestions, and decide what happens next.
+3. **Every Child Has a Next Step**
+   - Activities and feedback can help teachers identify where children may need further support.
 
-- **Closing:** And no one yet knows clearly whether current policy is growing children’s thinking. Our research will test it.
+### How the classroom loop stays human
+1. **Step 1 — Learn and Explore:** Children work on paper, play, ask questions, and participate in activities.
+2. **Step 2 — Teacher Reviews Learning:** The teacher may use programme tools to review children's work and identify possible learning gaps.
+3. **Step 3 — Personal Next Step:** The teacher plans suitable practice, feedback, or group activities.
 
 ---
 
-## Slide 4: Our approach (`solution`)
+## Slide 4: Ayaan's Father's Story (`fatherStory`)
 
-- **Header:** Future Thinkers · Our approach
-- **Title:** The idea
-- **Headline:** AI as a personal helper for every teacher, so every child gets the next right step.
-- **Subtitle:** Tested properly in a real classroom: children work on paper, the teacher stays in charge, and the research compares it fairly with today’s teaching.
-- **Highlights:**
-  - Paper first, screen last
-  - Teacher reviews everything
-  - Fair, measured comparison
+- **Eyebrow:** Why change?
+- **Title:** The world has changed. Shouldn't learning evolve too?
+- **Label:** Ayaan's father's story · Illustrative example
+- **Story intro:** When Ayaan's father was in school, learning followed one straight line to the examination hall.
 
----
+### Left panel: Ayaan's father's linear path
+- **Caption:** A familiar system where last-minute memory could still bring good marks.
+- **Linear steps:**
+  1. **01 · Listen & copy:** Read textbook & copy teacher notes
+  2. **02 · Memorise:** Repeat fixed answers by heart
+  3. **03 · Night before exam:** Study hard the night before *(Highlight: Can still score well)*
+  4. **04 · Exam & forget:** Pass the test, then move on
+- **Footnote:** One could do well in exams by studying the night before—without deep understanding.
 
-## Slide 5: Data and evidence (`evidence`)
+### Right panel: Ayaan's technological world today
+- **Caption:** Children are growing up in a very different era.
+- **Realities:** Smartphones · Computers · Artificial intelligence · New kinds of work · Rapidly changing knowledge
+- **Insight:** Today, memorised answers are on every screen—what sets a child apart is thinking, questioning, and creating.
 
-- **Header:** Future Thinkers · Data and evidence
-- **Title:** Built on research. Measured with care.
+### Central reflective question
+> “In today’s technological world, do you think Ayaan should be taught like that—studying just the night before an exam?”
 
-### What earlier research found
-- Better everyday feedback in class raises achievement, and helps children who are behind most.
-  - *Source:* Black & Wiliam (1998)
-- Matching work to each child’s actual level produced large gains in maths and language.
-  - *Source:* Muralidharan, Singh & Ganimian (2019)
-- Guided play helped early maths and self-control more than direct teaching on some outcomes.
-  - *Source:* Skene et al. (2022)
-
-### How the pilot will be measured
-1. **Baseline** — Jan–Feb 2027: Every child, before anything starts
-2. **Midline** — Jun–Jul 2027: Progress and safety check
-3. **Endline** — Sep–Nov 2027: Full set of tests again
-4. **Retention** — Dec 2027–Feb 2028: Does the learning last?
-
-### Safeguards
-- Control groups for a fair comparison
-- Blind assessors who don’t know a child’s group
-- Plans registered before results are seen
-
-### Why these five policies first
-- Low cost, low risk
-- Little or no screen time
-- Cover thinking, creativity and learning
-- Each anchored in current policy
+- **Bottom bridge:** A fair question. Our answer replaces the one-night sprint with steady daily growth.
 
 ---
 
-## Slide 6: A day in the life (`story`)
+## Slide 5: Ayaan's 1% Growth Wheel (`atomicStory`)
 
-- **Header:** Future Thinkers · A day in the life
-- **Title:** Meet Ayaan, 7
-- **Label:** Illustration: Ayaan is not a real child. This is how a week could look.
-- **Intro:** Ayaan is in Class 2. He is quiet in class and rarely puts his hand up.
+- **Eyebrow:** Ayaan's learning journey · Illustrative example
+- **Title:** The 1% Growth Wheel
+- **Subtitle:** A continuous cycle where teachers guide, technology supports, and Ayaan keeps growing.
+- **Label:** Ayaan's story (illustrative) · Not measured IKS data
 
-### Steps
-1. **Five minutes on paper**
-   - At the end of maths he answers 3–4 questions on a small printed sheet. No marks, no screen.
-2. **The right group tomorrow**
-   - His teacher scans the sheets. Next day Ayaan joins the “River” group for a 10-minute activity on the step he missed.
-3. **A slip just for him**
-   - “You added the tens correctly. Next: check the ones column first.”
-4. **A squiggle becomes an idea**
-   - In art he turns a squiggle into his own invention. A printed card asks him: “What if it could…?”
+### Centre of the wheel
+- **1% GROWTH**
+- **Supporting text:** Small steps. Every day. Continuous learning.
+- **Philosophy note:** Learning philosophy — not a guaranteed daily rate.
 
-- **Closing:** Small steps, every day. Over the weeks, Ayaan starts to ask his own questions.
+### Five steps of the wheel
+1. **01 · TEACH — Teacher teaches the lesson**
+   - *Short text:* Learning begins with the teacher.
+   - *Ayaan's story:* Teacher explains tens & ones on the board; Ayaan listens and asks questions.
+   - *Label:* Classroom lesson · Question & curiosity
+2. **02 · PREPARE — Prepare class activities**
+   - *Short text:* Choose the class. Select the subject. Print the activities.
+   - *Ayaan's story:* In Classwork, the teacher picks Class 2, selects Maths, and clicks Print.
+   - *Label:* Class 2 · Maths · Print
+3. **03 · PRINT & DISTRIBUTE — Individual QR sheets**
+   - *Short text:* Every child receives an activity sheet with their own QR code.
+   - *Ayaan's story:* Ayaan gets a printed sheet with a fictional QR tag—no screen required.
+   - *Label:* Fictional ID: AYN-02 · Paper sheet
+4. **04 · COMPLETE & SCAN — Complete & teacher scans**
+   - *Short text:* Students complete the work. The teacher scans their responses.
+   - *Ayaan's story:* Ayaan writes & draws on paper; his teacher scans sheets with a camera.
+   - *Label:* Teacher camera scan · Software-assisted
+5. **05 · ANALYSE & PERSONALISE — AI & Machine Learning insights**
+   - *Short text:* AI & ML collect Ayaan’s data, prepare the next activity, and show the teacher what the student is missing.
+   - *Ayaan's story:* AI & ML collect Ayaan’s responses, highlight what he is missing, and prepare the next activity for the teacher to review.
+   - *Label:* Teacher reviews · Next activity
 
----
-
-## Slide 7: How it works (`system`)
-
-- **Header:** Future Thinkers · How it works
-- **Title:** One simple loop, from paper to the next lesson
-
-### The print-and-scan loop
-1. **Print:** The teacher prints QR worksheets (no names on them)
-2. **Paper:** Children work on paper, with no screen
-3. **Scan:** The teacher scans the stack with a phone; works offline
-4. **Read:** AI reads the answers; the teacher confirms unsure ones
-5. **Record:** Each child’s skills record is updated
-6. **Next step:** Feedback slip and small groups for the next lesson
-
-### Five pieces of the system
-- **Teacher Assistant:** Drafts worksheets, play plans and prompts. Teachers review every item before use.
-- **Smart Grouping:** Suggests 3–4 flexible groups for the next lesson, never named by ability.
-- **Progress Dashboard:** Shows the teacher which skill each child has, and who is stuck.
-- **Answer Card Scanner:** Reads bubbles, digits, circled pictures and short words from a phone scan.
-- **Oral Check:** Short spoken checks with a child. Details to be confirmed by the research team. *(Details coming)*
+### Continuous loop
+- **Repeat label:** Repeats continuously
+- **Cycle:** `Teach → Prepare → Print & Distribute → Complete & Scan → Analyse & Personalise → Teach Again`
+- **Summary:** Every learning cycle helps the teacher understand Ayaan better, and helps Ayaan take the next small step towards becoming more knowledgeable, thoughtful, and creative.
 
 ---
 
-## Slide 8: Real-time feedback (`policy8`)
+## Slide 6: Five Learning Pillars (`pillars`)
 
-- **Header:** Future Thinkers · Pilot policy 1 of 5
-- **Title:** Real-time feedback
-- **Policy:** Policy 8 — *Policy anchor:* NCF 2021 §2.16; NEP 2010 Ch. 21
-- **Classes:** Class 1–5 · Bangla and maths
+- **Eyebrow:** How Future Thinkers works
+- **Title:** Five ways to help children become Future Thinkers
+- **Subtitle:** Five teacher-led educational practices anchored in national education policy—designed around thinking, play, and creativity.
 
-### How it works
-1. 3 times a week, children spend 5 minutes on a short paper “exit ticket”, with no marks
-2. The teacher scans the tickets with a phone after class
-3. Next lesson: a 10-minute activity in small groups, matched to what each child needs
+### Pillars
+1. **Real-Time Check-Ins** (`Class 1–5`)
+   - Regular short activities help teachers notice learning gaps before examination time.
+   - *In class:* 5-minute paper check-in, no marks
+2. **Own-Pace Practice** (`Class 2–5`)
+   - Children receive practice suited to their current understanding and learning needs.
+   - *In class:* Step-by-step ladder in Bangla & maths
+3. **Learning Through Play** (`Play–Class 1`)
+   - Children explore counting, sounds, patterns, and focus through enjoyable hands-on activities.
+   - *In class:* Seeds, stones, cups & guided games
+4. **Creativity and Arts** (`Class 1–5`)
+   - Children develop original ideas through drawing, storytelling, making, and creative challenges.
+   - *Local prompt:* A talking rickshaw or new Sundarbans animal
+5. **Asking Good Questions** (`Class 2–5`)
+   - Children practise asking why, how, and what-if questions through guided exploration.
+   - *Local inquiry:* Why does a boat float while a stone sinks?
 
-### The AI does
-- Reads and scores closed answers
-- Suggests groups and an activity for each
-
-### The AI never does
-- Shows a mark, rank or comparison to any child
-- Finalises an unsure score without the teacher
-
-### What this means for your child
-- Gaps are noticed within days, not at exam time
-- Help that fits what your child missed today
-- A short, kind next-step note, never a score
-
----
-
-## Slide 9: Personalised learning (`policy1`)
-
-- **Header:** Future Thinkers · Pilot policy 2 of 5
-- **Title:** Personalised learning
-- **Policy:** Policy 1 — *Policy anchor:* NCF 2021 §2.14; NEP 2010 Aim 12
-- **Classes:** Class 2–5 · Bangla and maths
-
-### How it works
-1. A short placement finds the right step for each child on a learning ladder
-2. 15-minute practice, 3 times a week, in class with the teacher present
-3. Each child moves up after mastering a step; hints come only after a first try
-
-### The AI does
-- Picks the next item from a teacher-reviewed bank
-- Gives hints and worked examples in a fixed order
-
-### The AI never does
-- Chats with the child or answers open questions
-- Runs without the teacher in the room
-
-### What this means for your child
-- Work at your child’s own level, not too easy, not too hard
-- Help to fill gaps from earlier classes
-- Screen time kept short, with a teacher always present
+- **Teacher note:** Every pillar is a classroom teaching practice led by your child’s teacher—never an unsupervised app.
 
 ---
 
-## Slide 10: Learning through play (`policy2`)
+## Slide 7: Why IKS (`schoolBenefits`)
 
-- **Header:** Future Thinkers · Pilot policy 3 of 5
-- **Title:** Learning through play
-- **Policy:** Policy 2 — *Policy anchor:* NEP 2010 Ch. 2A; NCF 2021 §2.14
-- **Classes:** Pre-primary: Play and Nursery (and Class 1)
+- **Eyebrow:** Why Ideal Kindergarten School?
+- **Title:** Peace of mind for parents. Care and support for every child.
 
-### How it works
-1. A one-page daily play plan, printed in Bangla, with one learning goal
-2. 30–40 minutes of guided play with seeds, stones, cups and leaves
-3. Children share what they made or found; the teacher notices, never grades
+### Parent communication & school services
+1. **Caring supervision all day** *(Available now)*
+   - Children are looked after at every step of the school day, from arrival to pick-up.
+2. **Direct office & WhatsApp contact** *(Available now)*
+   - Reach the school office directly by phone or WhatsApp for any parent enquiry.
+3. **Online admission & activity** *(Available now)*
+   - Simple online admission form with a playful, stress-free picture activity.
+4. **Monthly play & progress updates** *(Planned for 2027 pilot)*
+   - Short notes sharing what your child practised—without marks, ranks, or labels.
 
-### The AI does
-- Drafts each day’s plan from reviewed activity templates
-- Suggests local materials and teacher prompts
+### The Future Thinkers learning environment
+1. **Teacher-guided learning:** Warm, disciplined classrooms from Play to Class 5 with teachers in charge.
+2. **Individual attention:** More opportunities to spot who needs help or an extra challenge.
+3. **Play, creativity & inquiry:** Hands-on play in early years alongside questioning and arts across primary.
+4. **Screen-light activities:** Paper-first daily tasks; any classroom screen time is brief, capped, and supervised.
+5. **2027 teacher training & support:** Participating IKS teachers are scheduled to receive Tablab Research training in 2027.
 
-### The AI never does
-- Produces content for children to use directly
-- Scores or ranks children
-
-### What this means for your child
-- Counting, sounds and patterns learned through joyful play
-- Builds self-control and focus with simple games
-- A short monthly note on what your child practised
-
----
-
-## Slide 11: Creativity and the arts (`policy19`)
-
-- **Header:** Future Thinkers · Pilot policy 4 of 5
-- **Title:** Creativity and the arts
-- **Policy:** Policy 19 — *Policy anchor:* NCF 2021 §2.6 (core competency 6)
-- **Classes:** Class 1–5 · Arts and Culture period
-
-### How it works
-1. The child creates their own idea first, with no AI and no examples
-2. Next week, a printed card asks open “what if” questions about their idea
-3. They extend the idea, and every child’s work is shown in a gallery walk
-
-### The AI does
-- Reads the child’s own title and scanned work
-- Writes 2–3 open questions in simple Bangla
-
-### The AI never does
-- Draws, writes or completes any part of the child’s work
-- Judges, scores or compares children
-
-### What this means for your child
-- Your child’s own ideas come first, always
-- Questions that stretch imagination, not answers to copy
-- Local tasks: a new Sundarbans animal, a talking rickshaw
+### Programme & school leadership
+- **IKS Director:** Mohammed Arosh Ali
+- **Principal Investigator:** Khandokar Rifat Muhtasim
+- **Co-Investigators:** Rupak Kanti Deb · MD Azizul Hakim Rahi
 
 ---
 
-## Slide 12: Asking good questions (`policy5`)
+## Slide 8: Research & Trust (`researchFaq`)
 
-- **Header:** Future Thinkers · Pilot policy 5 of 5
-- **Title:** Asking good questions
-- **Policy:** Policy 5 — *Policy anchor:* NCF 2021 §2.14; NEP 2010 Aim 10
-- **Classes:** Class 2–5 · Science or Global Studies
+- **Eyebrow:** Trust, research, and parent questions
+- **Title:** Built on research. Designed around children.
+- **Subtitle:** Built on published educational research. Evaluated through the IKS pilot starting in 2027.
 
-### How it works
-1. A picture from local life: why does a boat float but a stone sink?
-2. Children ask as many questions as they can, then sort and improve them
-3. The class finds out with a quick hands-on test, and the teacher explains
+### Published research foundation
+1. **Feedback Supports Learning**
+   - Timely, task-focused feedback helps children understand what to improve next, especially those needing extra support.
+   - *Reference:* Black & Wiliam (1998)
+2. **Learning at the Right Level**
+   - Matching practice to a child's actual understanding produced significant gains in maths and language.
+   - *Reference:* Muralidharan, Singh & Ganimian (2019); Banerjee et al. (2007)
+3. **Small, Regular Practice**
+   - Brief, low-stakes retrieval practice builds stronger long-term memory than passive re-reading.
+   - *Reference:* Roediger & Karpicke (2006)
+4. **Guided Play and Questioning**
+   - Guided play supports early maths and self-control, while teaching question-asking strengthens reasoning.
+   - *Reference:* Skene et al. (2022); King (1994)
 
-### The AI does
-- Organises the class’s questions on the screen
-- Asks “How could we find out?”
+### Clear assurances for parents
+1. **Curriculum Alignment:** Mapped to national competencies (NCF 2021 & NEP 2010) and integrated into school periods alongside core subjects.
+2. **Teacher Guidance:** Teachers review suggestions before class and remain responsible for every educational decision.
+3. **Screen-Light Learning:** Prioritises paper, physical materials, and conversation; children never need personal smartphones.
+4. **Child Privacy and Consent:** Written parent consent is required for pilot data; pseudonymised IDs protect privacy, and children’s work never trains AI models without explicit consent.
 
-### The AI never does
-- Answers the question; the class finds out
-- Picks a single “best” child for praise
+### 2027–2028 IKS pilot evaluation stages
+1. **Baseline:** Jan–Feb 2027
+2. **Midline:** Jun–Jul 2027
+3. **Endline:** Sep–Nov 2027
+4. **Retention:** Dec 2027–Feb 2028
 
-### What this means for your child
-- Curiosity treated as a strength, not a disruption
-- Learns to ask “why” and “what if”, like a scientist
-- Hands-on finding out, led by the teacher
-
----
-
-## Slide 13: For parents (`benefits`)
-
-- **Header:** Future Thinkers · For parents
-- **Title:** What your child gains
-- **Intro:** What being a Future Thinkers pilot school means for your family.
-
-### Points
-1. **Arrival and leaving alerts:** A WhatsApp or SMS message when your child arrives at school, and again when they leave.
-2. **Results published online:** See your child’s results online, from anywhere.
-3. **CCTV camera access:** Guardians get access to the school’s CCTV cameras.
-4. **Personal attention:** Work and help matched to your child’s own level, in every lesson.
-5. **Regular progress updates:** What your child is practising and how they are growing, without labels, scores or ranks.
-6. **Safe, limited screen time:** Most activities use paper only. Any screen use is short, capped, logged and supervised.
-7. **A research partner school:** Early access to new learning tools, and teachers trained by Tablab Research.
-8. **A 1%-a-day mindset:** Small steps every day: 1% better. Our guiding goal for every child.
-
-### Notes
-- “1% better every day” is the project’s guiding goal, not a measured result or a promise.
-- To compare fairly, some classes or children keep today’s teaching during the study year. Afterwards, every child is offered the approach that worked best.
+- **Timeline note:** Individual pilot policies follow distinct schedules. See the full methodology, wait-list plan, and references on the programme page.
+- **Link label:** Explore full research & 5 pilot policies
 
 ---
 
-## Slide 14: Our team and principles (`team`)
+## Slide 9: Admission 2027 (`cta`)
 
-- **Header:** Future Thinkers · Our team and principles
-- **Title:** Who is behind Future Thinkers
+- **Eyebrow:** Admission Open 2027 · Play to Class 5
+- **Title:** Admission Open: Play to Class 5
+- **Headline:** Give your child a Future Thinker start in 2027.
+- **Closing message:** Every child has a unique way of learning. Let's help them discover it.
 
-### Team
-- **Principal Investigator:** Khandokar Rifat Muhtasim — CEO, Tablab Research
-- **Co-Investigator:** Rupak Kanti Deb — CEO, StudyInfo.app
-- **Co-Investigator:** Mohammed Arosh Ali — Director, Ideal Kindergarten School
-- **Co-Investigator:** MD Azizul Hakim Rahi — CEO, Blue Skye International
+### Three simple steps to join IKS
+1. **1 · Call or Apply Online:** Fill in the online form (including a friendly picture activity) or call our office.
+2. **2 · Visit the Campus:** Meet our teachers and visit Ideal Kindergarten School at Tajpur Bazar, Osmaninagar.
+3. **3 · Complete Admission:** Finish enrolment and prepare for a confident start to the 2027 session.
 
-### Our five promises
-- **Children first:** Safety and wellbeing come before everything else.
-- **Parents’ consent:** No child takes part without written permission.
-- **Data privacy:** Children’s data stays confidential and is used only for this research.
-- **Shared credit:** Both partners are recognised in publications.
-- **Transparency:** Plans, problems and results are shared openly.
-
----
-
-## Slide 15: Admission open (`cta`)
-
-- **Header:** Future Thinkers · Session 2027
-- **Title:** Admission open: Play to Class 5
-- **Headline:** Give your child a head start as a Future Thinker.
-- **Subtitle:** Apply online in a few minutes, or call the school office.
-- **Button:** Apply online
-- **Talk to us:**
-  - 01728-112-030
-  - WhatsApp
-  - Facebook
-- **QR Card:**
-  - **Title:** Scan to apply
-  - **Text:** Point your phone camera at the code.
-  - **QR Alt:** QR code that opens the online admission form
+- **Primary CTA:** Apply Online
+- **Secondary CTA:** Contact the School
+- **Contact title:** Speak with our school office
+- **QR title:** Scan to Apply
+- **QR text:** Point your phone camera at the QR code to open the online admission form.
+- **Research link label:** Read the full 5-policy research plan
 
 ---
 
-# Part 2: Bangla Slides (স্লাইড ১–১৫)
+# Part 2: Bangla Slides (১–৯)
 
-## স্লাইড ১: পরিচিতি (`cover`)
+## স্লাইড ১: আমাদের প্রতিশ্রুতি (`cover`)
 
-- **আইব্রো:** একটি গবেষণা অংশীদারত্ব
-- **শিরোনাম:** Future Thinkers: The Next Einzo Project
-- **ট্যাগলাইন:** Einzo = আইনস্টাইন × পিকাসো
-- **উপ-শিরোনাম:** যে শিশু ভাবে বিজ্ঞানীর মতো, আর সৃষ্টি করে শিল্পীর মতো।
-- **চিত্র (ভেন ডায়াগ্রাম):**
+- **Eyebrow:** ২০২৭ শিক্ষাবর্ষে ভর্তি চলছে · Play থেকে Class 5
+- **Title:** Future Thinkers: The Next Einzo Project
+- **Tagline:** Einzo = আইনস্টাইন × পিকাসো
+- **Subtitle:** আপনার সন্তানকে গড়ে তুলুন এমনভাবে, যেন সে ভাবে একজন Scientist-এর মতো, আর তৈরি করে একজন Artist-এর মতো।
+- **Partner line:** Ideal Kindergarten School-এ উপস্থাপিত · Research ও Technology Partner: Tablab Research
+- **Diagram (Venn):**
   - বাম বৃত্ত: ভাবে বিজ্ঞানীর মতো
   - ডান বৃত্ত: সৃষ্টি করে শিল্পীর মতো
   - কেন্দ্র: Einzo
-- **অংশীদার:** ট্যাবল্যাব রিসার্চ × আইডিয়াল কিন্ডারগার্টেন স্কুল
-- **নোট:** এই প্রকল্পের প্রথম পাইলট স্কুল আইডিয়াল কিন্ডারগার্টেন স্কুল।
+- **Brand hierarchy:**
+  - **School:** আইডিয়াল কিন্ডারগার্টেন স্কুল
+  - **Programme:** ফিউচার থিংকার্স
+  - **Learning Philosophy:** Einzo
+  - **Research Partner:** Tablab Research
 
 ---
 
-## স্লাইড ২: এক নজরে (`overview`)
+## স্লাইড ২: Classroom-এর চ্যালেঞ্জ (`problem`)
 
-- **হেডার:** ফিউচার থিংকার্স · এক নজরে
-- **শিরোনাম:** সমস্যা, সমাধান আর আপনার সন্তান যা পাবে
+- **Eyebrow:** সমস্যা
+- **Title:** প্রতিটি শিশু আলাদা—তাই সবার শেখার ধরনও এক নয়।
+- **Intro:** শিক্ষকেরা প্রতিদিন আন্তরিকভাবে চেষ্টা করেন। কিন্তু প্রচলিত Classroom-এ প্রতিটি Student-কে তার নিজের গতিতে শেখার জন্য পর্যাপ্ত সময় দেওয়া কঠিন।
 
-### সমস্যা
-- ৪০–৬০ জন শিশুর ক্লাসে প্রতিটি শিশুর জন্য সময় খুব কম।
-- তৃতীয় শ্রেণির ৬০%-এর বেশি শিশু গণিতে শ্রেণি-মানের নিচে, অথচ সবাই একই বই থেকে পড়ে।
-- পাঠ মুখস্থনির্ভর, তাই শিশুরা খুব কম প্রশ্ন করে।
+### মূল পয়েন্ট
+1. **প্রতিটি Student-কে আলাদা সময় দেওয়া কঠিন**
+   - বড় Class-এ একজন Teacher-এর পক্ষে প্রতিদিন প্রতিটি Student-এর শেখার প্রয়োজন আলাদাভাবে বুঝে ওঠা কঠিন।
+   - *নোট:* বাংলাদেশে ৪০–৬০ জন Student-এর Class-এ প্রতিদিন সবার Progress track করা কঠিন (Pilot Design §3.3)।
+2. **সবার Learning Level এক নয়**
+   - কেউ দ্রুত বুঝতে পারে, আবার কারও বেশি সময়, Practice বা অন্যভাবে বুঝিয়ে দেওয়ার প্রয়োজন হয়।
+   - *নোট:* National Student Assessment (NSA) 2022 অনুযায়ী, মূল্যায়নে অংশ নেওয়া Class 3-এর ৬০%-এর বেশি এবং Class 5-এর ৭০% Student গণিতে Grade Level-এর নিচে ছিল।
+3. **মুখস্থ করা বনাম সত্যিকারের বোঝা**
+   - শুধু উত্তর মনে রাখা আর উত্তরটি কেন বা কীভাবে কাজ করে, তা বোঝা এক বিষয় নয়।
 
-### আমাদের সমাধান
-প্রত্যেক শিক্ষকের পাশে ব্যক্তিগত সহকারী হিসেবে এআই, যাতে প্রতিটি শিশু পায় তার সঠিক পরের ধাপ।
+### মুখস্থ থেকে বোঝা, প্রয়োগ ও চিন্তার পথে
+1. উত্তর মুখস্থ করা
+2. মূল ধারণা বোঝা
+3. বাস্তবে প্রয়োগ করা
+4. নিজে প্রশ্ন করা
 
-- আগে কাগজ, পর্দা শেষে
-- সবকিছু শিক্ষক যাচাই করেন
-- ন্যায্য ও পরিমাপযোগ্য তুলনা
-
-### আইডিয়াল কিন্ডারগার্টেনে ভর্তির সুবিধা
-
-**স্কুলের সেবা:**
-- **স্কুলে পৌঁছানো ও ছুটির বার্তা** · হোয়াটসঅ্যাপ বা এসএমএসে
-- **অনলাইনে ফলাফল প্রকাশ** · যেকোনো জায়গা থেকে দেখুন
-- **সিসিটিভি ক্যামেরা দেখার সুযোগ** · অভিভাবকদের জন্য
-
-**প্রকল্প ও শিক্ষার সুবিধা:**
-- সন্তানের নিজের স্তর অনুযায়ী মনোযোগ
-- তকমা বা স্থান ছাড়া অগ্রগতির খবর
-- খেলা ও প্রশ্নের মাধ্যমে শেখা
-- ট্যাবল্যাব রিসার্চের প্রশিক্ষিত শিক্ষক
-- নিরাপদ ও সীমিত পর্দার সময়
-- পাইলট স্কুল হিসেবে নতুন সরঞ্জাম আগে
-
-### ভর্তি তথ্য
-- শিক্ষাবর্ষ ২০২৭-এ ভর্তি চলছে: প্লে থেকে পঞ্চম শ্রেণি
+- **মূল বার্তা:** শিশুদের শুধু উত্তর মুখস্থ করলেই হবে না—তাদের বুঝতে, Explore করতে এবং নিজের মতো করে ভাবতে শেখার সুযোগ দিতে হবে।
 
 ---
 
-## স্লাইড ৩: সমস্যা (`problem`)
+## স্লাইড ৩: প্রযুক্তি ও শেখার সঠিক ভারসাম্য (`solution`)
 
-- **হেডার:** ফিউচার থিংকার্স · সমস্যা
-- **শিরোনাম:** কাগজে ভালো নীতি, ক্লাসে ভাবার সুযোগ কম
-- **ভূমিকা:** বাংলাদেশের শিক্ষানীতি মুখস্থের চেয়ে বেশি কিছু চায়, কিন্তু ক্লাসে তা বাস্তবায়ন করা কঠিন।
+- **Eyebrow:** আমাদের Learning Philosophy
+- **Title:** শিক্ষকের জন্য Smart Support; শিশুদের জন্য আরও বেশি চিন্তা, খেলা ও Creativity।
+- **Intro:** Technology নীরবে শিক্ষকের কাজ সহজ করে। ফলে শিশুরা Screen-এর সামনে কম সময় দিয়ে কাগজে-কলমে, খেলাধুলায় ও কৌতূহল নিয়ে শেখার বেশি সুযোগ পায়।
 
-### মূল বিষয়সমূহ
-১. **মুখস্থনির্ভর শেখা**
-   - নীতিতে মুখস্থবিদ্যা নিরুৎসাহিত করতে এবং মুখস্থনির্ভর পরীক্ষা থেকে সরে আসতে বলা হয়েছে।
-   - *সূত্র:* জাতীয় শিক্ষানীতি ২০১০, লক্ষ্য ১০; জাতীয় শিক্ষাক্রম রূপরেখা ২০২১ §২.১৬
-২. **বড় ক্লাস, একজন শিক্ষক**
-   - ৪০–৬০ জন শিশুর ক্লাসে শিক্ষকেরা বলেন, প্রতিটি শিশুর ধারাবাহিক রেকর্ড রাখা সম্ভব হয় না।
-   - *সূত্র:* পাইলট নকশা দলিল §৩.৩
-৩. **শিশুরা ভিন্ন ভিন্ন স্তরে**
-   - তৃতীয় শ্রেণির ৬০%-এর বেশি এবং পঞ্চম শ্রেণির ৭০% শিশু গণিতে শ্রেণি-মানের নিচে, অথচ সবাইকে একই বই থেকে পড়ানো হয়।
-   - *সূত্র:* জাতীয় শিক্ষার্থী মূল্যায়ন (NSA) ২০২২, পাইলট নকশা দলিল §৪.৩-এ উদ্ধৃত
-৪. **প্রশ্ন কম, সৃজনশীলতা কম**
-   - সাধারণ ক্লাসে শিশুরা খুব কম প্রশ্ন করে, একক টিউটরিংয়ের চেয়ে অনেক কম।
-   - *সূত্র:* Graesser ও Person (১৯৯৪), §৭.৫-এ উদ্ধৃত
+### মূল নীতি
+1. **Paper-first Learning, Screen Time সীমিত**
+   - শিশুরা Printed Activity Sheet, হাতে-কলমে উপকরণ, আলোচনা ও বাস্তব অভিজ্ঞতার মাধ্যমে শেখে।
+2. **শেখার সিদ্ধান্ত নেন Teacher**
+   - Teacher-ই Lesson পরিচালনা করেন, AI-এর Suggestion যাচাই করেন এবং পরবর্তী পদক্ষেপ ঠিক করেন।
+3. **প্রতিটি Student-এর জন্য Next Step**
+   - নিয়মিত Activity ও Feedback দেখে Teacher বুঝতে পারেন, কোন Student-এর কোন বিষয়ে আরও Support দরকার।
 
-- **উপসংহার:** আর বর্তমান নীতি শিশুদের চিন্তাশক্তি বাড়াচ্ছে কি না, তা এখনো স্পষ্ট জানা নেই। আমাদের গবেষণা সেটাই যাচাই করবে।
+### মানবিক Classroom Learning Cycle
+1. **ধাপ ১ — শেখা ও Explore করা:** Students কাগজে কাজ করে, খেলায় অংশ নেয়, প্রশ্ন করে এবং বিভিন্ন Activity-এর মাধ্যমে শেখে।
+2. **ধাপ ২ — Teacher-এর Review:** Teacher Programme-এর Tools ব্যবহার করে Students-এর কাজ Review করেন এবং কোথায় শেখার ঘাটতি আছে তা চিহ্নিত করেন।
+3. **ধাপ ৩ — প্রতিটি Student-এর Next Step:** Student-এর প্রয়োজন অনুযায়ী Teacher Practice, Feedback বা Group Activity-এর পরিকল্পনা করেন।
 
 ---
 
-## স্লাইড ৪: আমাদের পথ (`solution`)
+## স্লাইড ৪: আয়ানের বাবার গল্প (`fatherStory`)
 
-- **হেডার:** ফিউচার থিংকার্স · আমাদের পথ
-- **শিরোনাম:** মূল ভাবনা
-- **শিরোনাম বাক্য:** প্রত্যেক শিক্ষকের পাশে ব্যক্তিগত সহকারী হিসেবে এআই, যাতে প্রতিটি শিশু পায় তার সঠিক পরের ধাপ।
-- **উপ-শিরোনাম:** সত্যিকারের ক্লাসে যথাযথভাবে যাচাই করা: শিশুরা কাজ করে কাগজে, নিয়ন্ত্রণ থাকে শিক্ষকের হাতে, আর গবেষণা একে আজকের পাঠদানের সঙ্গে ন্যায্যভাবে তুলনা করে।
-- **মূল বৈশিষ্ট্য:**
-  - আগে কাগজ, পর্দা শেষে
-  - সবকিছু শিক্ষক যাচাই করেন
-  - ন্যায্য ও পরিমাপযোগ্য তুলনা
+- **Eyebrow:** কেন পরিবর্তন দরকার?
+- **Title:** পৃথিবী বদলেছে। আমাদের শেখানোর পদ্ধতিও কি সময়ের সঙ্গে বদলানো উচিত নয়?
+- **Label:** আয়ানের বাবার গল্প · ধারণাগত উদাহরণ
+- **Story intro:** আয়ানের বাবা যখন School-এ পড়তেন, তখন শেখার লক্ষ্য ছিল মূলত পরীক্ষার প্রস্তুতি—একটি সোজা পথে পড়া, মুখস্থ করা, পরীক্ষা দেওয়া।
 
----
+### বাম প্যানেল: আয়ানের বাবার সময়ের Learning Process
+- **Caption:** এটি ছিল পরিচিত একটি পদ্ধতি—পরীক্ষার আগের রাতে ভালোভাবে পড়েও ভালো Marks পাওয়া সম্ভব ছিল।
+- **Linear steps:**
+  1. **০১ · শোনা ও Notes লেখা:** Textbook পড়া এবং খাতায় Notes লেখা
+  2. **০২ · মুখস্থ করা:** প্রশ্নের নির্দিষ্ট উত্তর বারবার মুখস্থ করা
+  3. **০৩ · Exam-এর আগের রাত:** আগের রাতে অনেকক্ষণ পড়াশোনা করা *(Highlight: তবুও ভালো Result সম্ভব)*
+  4. **০৪ · Exam দেওয়া, তারপর ভুলে যাওয়া:** Exam শেষ হলে পরের Class-এ এগিয়ে যাওয়া
+- **Footnote:** অনেক সময় গভীরভাবে না বুঝেও পরীক্ষার আগের রাতে পড়ে ভালো Result করা যেত।
 
-## স্লাইড ৫: তথ্য ও প্রমাণ (`evidence`)
+### ডান প্যানেল: আজকের Technology-নির্ভর পৃথিবী
+- **Caption:** আয়ান বড় হচ্ছে সম্পূর্ণ ভিন্ন এক সময়ে।
+- **বাস্তবতা:** স্মার্টফোন · কম্পিউটার · Artificial Intelligence (AI) · নতুন ধরনের কাজ · দ্রুত বদলে যাওয়া Knowledge ও Skills
+- **মূল ভাবনা:** আজ অনেক উত্তরই Screen-এ পাওয়া যায়। তাই ভবিষ্যতে এগিয়ে থাকতে দরকার Critical Thinking, প্রশ্ন করার অভ্যাস ও Creativity।
 
-- **হেডার:** ফিউচার থিংকার্স · তথ্য ও প্রমাণ
-- **শিরোনাম:** গবেষণার ওপর দাঁড়ানো, যত্ন নিয়ে মাপা
+### মূল প্রশ্ন
+> “আজকের এই প্রযুক্তিনির্ভর পৃথিবীতে, আপনার কি মনে হয় আয়ানকেও কি সেভাবে—শুধু পরীক্ষার আগের রাতের পড়াশোনার মতো করে শেখানো উচিত?”
 
-### আগের গবেষণা যা পেয়েছে
-- ক্লাসে প্রতিদিনের ভালো ফিডব্যাক অর্জন বাড়ায়, আর যারা পিছিয়ে তাদের সবচেয়ে বেশি সাহায্য করে।
-  - *সূত্র:* Black ও Wiliam (১৯৯৮)
-- প্রতিটি শিশুর প্রকৃত স্তর অনুযায়ী কাজ দেওয়ায় গণিত ও ভাষায় বড় অগ্রগতি হয়েছে।
-  - *সূত্র:* Muralidharan, Singh ও Ganimian (২০১৯)
-- কিছু ক্ষেত্রে সরাসরি পড়ানোর চেয়ে নির্দেশিত খেলা প্রাথমিক গণিত ও আত্মনিয়ন্ত্রণে বেশি সাহায্য করেছে।
-  - *সূত্র:* Skene ও সহকর্মী (২০২২)
-
-### পাইলট যেভাবে মাপা হবে
-১. **শুরুর মূল্যায়ন** — জানু–ফেব্রু ২০২৭: কিছু শুরুর আগে প্রতিটি শিশু
-২. **মধ্যবর্তী** — জুন–জুলাই ২০২৭: অগ্রগতি ও নিরাপত্তা যাচাই
-৩. **শেষ মূল্যায়ন** — সেপ্টে–নভে ২০২৭: আবার পূর্ণ পরীক্ষা
-৪. **স্থায়িত্ব** — ডিসে ২০২৭–ফেব্রু ২০২৮: শেখা কি টিকে থাকে?
-
-### সুরক্ষা ব্যবস্থা
-- ন্যায্য তুলনার জন্য নিয়ন্ত্রণ দল
-- মূল্যায়নকারী জানেন না শিশু কোন দলে
-- ফল দেখার আগেই পরিকল্পনা নিবন্ধিত
-
-### কেন প্রথমে এই পাঁচটি নীতি
-- কম খরচ, কম ঝুঁকি
-- পর্দার সময় খুব কম বা শূন্য
-- চিন্তা, সৃজনশীলতা ও শেখা—তিনটিই
-- প্রতিটি চলমান নীতির ওপর ভিত্তি করে
+- **Bottom bridge:** এটি খুবই গুরুত্বপূর্ণ প্রশ্ন। আমাদের লক্ষ্য এক রাতের প্রস্তুতি নয়—প্রতিদিন অল্প অল্প করে শেখা ও এগিয়ে যাওয়া।
 
 ---
 
-## স্লাইড ৬: একটি দিনের গল্প (`story`)
+## স্লাইড ৫: আয়ানের 1% Growth Wheel (`atomicStory`)
 
-- **হেডার:** ফিউচার থিংকার্স · একটি দিনের গল্প
-- **শিরোনাম:** পরিচয় করুন আয়ানের সাথে, বয়স ৭
-- **লেবেল:** উদাহরণ: আয়ান কোনো বাস্তব শিশু নয়। একটি সপ্তাহ এমন হতে পারে।
-- **ভূমিকা:** আয়ান দ্বিতীয় শ্রেণিতে পড়ে। ক্লাসে সে চুপচাপ, খুব কমই হাত তোলে।
+- **Eyebrow:** আয়ানের Learning Journey · উদাহরণ
+- **Title:** 1% Growth Wheel
+- **Subtitle:** Teacher-এর Guidance, Technology-এর Support এবং আয়ানের প্রতিদিনের শেখা—সব মিলিয়ে একটি Continuous Learning Cycle।
+- **Label:** আয়ানের গল্প (শুধু উদাহরণ) · IKS-এর পরিমাপ করা ফলাফল নয়
 
-### ধাপসমূহ
-১. **কাগজে পাঁচ মিনিট**
-   - গণিত ক্লাসের শেষে ছোট একটি ছাপা কাগজে সে ৩–৪টি প্রশ্নের উত্তর দেয়। কোনো নম্বর নেই, কোনো পর্দা নেই।
-২. **পরদিন সঠিক দলে**
-   - শিক্ষক কাগজগুলো স্ক্যান করেন। পরদিন আয়ান “নদী” দলে যোগ দেয়, যে ধাপটি সে ভুল করেছিল তা নিয়ে ১০ মিনিটের একটি কাজে।
-৩. **শুধু তার জন্য একটি চিরকুট**
-   - “তুমি দশকগুলো ঠিকভাবে যোগ করেছ। এরপর: আগে এককের ঘরটি দেখো।”
-৪. **আঁকিবুঁকি থেকে নতুন ভাবনা**
-   - আঁকার ক্লাসে সে একটি আঁকিবুঁকিকে নিজের আবিষ্কারে বদলে দেয়। একটি ছাপা কার্ড তাকে জিজ্ঞেস করে: “যদি এটা… পারত?”
+### Wheel-এর কেন্দ্র
+- **১% GROWTH**
+- **সহায়ক বার্তা:** প্রতিদিনের ছোট ছোট অগ্রগতি। শেখা চলতে থাকে প্রতিদিন।
+- **Philosophy note:** এটি একটি Learning Philosophy—প্রতিদিন 1% উন্নতির কোনো Guarantee নয়।
 
-- **উপসংহার:** প্রতিদিন ছোট ছোট পদক্ষেপ। কয়েক সপ্তাহে আয়ান নিজেই প্রশ্ন করতে শুরু করে।
+### Wheel-এর পাঁচটি ধাপ
+1. **০১ · TEACH — Teacher Lesson বুঝিয়ে দেন**
+   - *সংক্ষিপ্ত বিবরণ:* Learning শুরু হয় Teacher-এর কাছ থেকেই।
+   - *আয়ানের গল্প:* Teacher বোর্ডে Tens ও Ones বুঝিয়ে দেন। আয়ান মনোযোগ দিয়ে শোনে এবং প্রশ্ন করে।
+   - *Label:* Classroom Lesson · কৌতূহল ও প্রশ্ন
+2. **০২ · Prepare — Classwork থেকে Activity তৈরি**
+   - *সংক্ষিপ্ত বিবরণ:* Teacher প্রথমে Class Select করেন, এরপর Subject Select করে Print-এ Click করেন।
+   - *আয়ানের গল্প:* Classwork-এ Teacher প্রথমে Class 2 নির্বাচন করেন, এরপর Subject হিসেবে Maths বেছে Print Button-এ Click করেন।
+   - *Label:* Class 2 · Maths · Print
+3. **০৩ · Print & Distribute — প্রতিটি Student-এর জন্য QR Code Sheet**
+   - *সংক্ষিপ্ত বিবরণ:* প্রতিটি Student নিজের QR Code-সহ আলাদা Activity Sheet পায়।
+   - *আয়ানের গল্প:* আয়ান একটি Printed Activity Sheet পায়, যেখানে তার জন্য আলাদা একটি QR Code আছে। এই কাজের জন্য Screen দরকার হয় না।
+   - *Label:* Sample ID: AYN-02 · Printed Sheet
+4. **০৪ · Complete & Scan — Student-এর কাজ, Teacher-এর Scan**
+   - *সংক্ষিপ্ত বিবরণ:* Students Activity Sheet-এ কাজ শেষ করে। এরপর Teacher Camera দিয়ে তাদের Answer Sheet Scan করেন।
+   - *আয়ানের গল্প:* আয়ান Activity Sheet-এ লিখে ও এঁকে কাজ শেষ করে। এরপর Teacher Camera দিয়ে Sheet Scan করেন, আর Software উত্তরগুলো পড়তে সাহায্য করে।
+   - *Label:* Teacher-এর Camera Scan · Software Support
+5. **০৫ · Analyse & Next Step — AI ও Machine Learning-এর Analysis**
+   - *সংক্ষিপ্ত বিবরণ:* AI ও Machine Learning আয়ানের উত্তর Analyze করে। কোন বিষয়গুলোতে তার আরও Practice দরকার, তা Teacher-কে জানায় এবং পরবর্তী Activity-এর Suggestion দেয়।
+   - *আয়ানের গল্প:* AI ও Machine Learning আয়ানের উত্তর Analyze করে। কোন জায়গায় তার আরও Practice দরকার, তা চিহ্নিত করে Teacher-এর Review-এর জন্য পরবর্তী Activity Suggest করে।
+   - *Label:* Teacher Review করেন · Next Activity
 
----
-
-## স্লাইড ৭: যেভাবে কাজ করে (`system`)
-
-- **হেডার:** ফিউচার থিংকার্স · যেভাবে কাজ করে
-- **শিরোনাম:** কাগজ থেকে পরের ক্লাস পর্যন্ত একটি সহজ চক্র
-
-### ছাপা ও স্ক্যানের চক্র
-১. **ছাপা:** শিক্ষক কিউআর কোডসহ কাজের কাগজ ছাপেন (কোনো নাম ছাড়া)
-২. **কাগজে কাজ:** শিশুরা কাগজে কাজ করে, কোনো পর্দা নেই
-৩. **স্ক্যান:** শিক্ষক ফোনে কাগজগুলো স্ক্যান করেন; ইন্টারনেট ছাড়াও চলে
-৪. **পড়া:** এআই উত্তর পড়ে; অনিশ্চিত উত্তর শিক্ষক নিশ্চিত করেন
-৫. **রেকর্ড:** প্রতিটি শিশুর দক্ষতার রেকর্ড হালনাগাদ হয়
-৬. **পরের ধাপ:** ফিডব্যাক চিরকুট ও পরের ক্লাসের ছোট দল
-
-### ব্যবস্থার পাঁচটি অংশ
-- **শিক্ষক সহকারী:** কাজের কাগজ, খেলার পরিকল্পনা ও প্রশ্ন তৈরি করে। ব্যবহারের আগে শিক্ষকেরা প্রতিটি যাচাই করেন।
-- **স্মার্ট গ্রুপিং:** পরের ক্লাসের জন্য ৩–৪টি নমনীয় দল প্রস্তাব করে, কখনো দক্ষতা অনুযায়ী নাম দেয় না।
-- **অগ্রগতি ড্যাশবোর্ড:** শিক্ষককে দেখায় কোন শিশু কোন দক্ষতা অর্জন করেছে, আর কে আটকে আছে।
-- **উত্তরপত্র স্ক্যানার:** ফোনের স্ক্যান থেকে বৃত্ত, অঙ্ক, চিহ্নিত ছবি ও ছোট শব্দ পড়ে।
-- **মৌখিক যাচাই:** শিশুর সাথে ছোট মৌখিক যাচাই। বিস্তারিত গবেষণা দল নিশ্চিত করবে। *(বিস্তারিত শিগগিরই)*
+### অবিরাম শেখার চক্র
+- **Repeat label:** এই Cycle চলতে থাকে
+- **চক্র:** `Teach → Prepare → Print & Distribute → Complete & Scan → Analyse & Next Step → Teach Again`
+- **সারসংক্ষেপ:** প্রতিটি Cycle Teacher-কে আয়ানের শেখার অবস্থা আরও ভালোভাবে বুঝতে সাহায্য করে। সেই অনুযায়ী আয়ান পায় তার পরবর্তী ছোট Learning Step—যা তাকে আরও জ্ঞানী, চিন্তাশীল ও সৃজনশীল হতে সাহায্য করে।
 
 ---
 
-## স্লাইড ৮: তাৎক্ষণিক ফিডব্যাক (`policy8`)
+## স্লাইড ৬: পাঁচটি Learning Pillar (`pillars`)
 
-- **হেডার:** ফিউচার থিংকার্স · পাইলট নীতি ৫টির ১ম
-- **শিরোনাম:** তাৎক্ষণিক ফিডব্যাক
-- **নীতি:** নীতি ৮ — *নীতির ভিত্তি:* জাতীয় শিক্ষাক্রম রূপরেখা ২০২১ §২.১৬; শিক্ষানীতি ২০১০ অধ্যায় ২১
-- **শ্রেণি:** ১ম–৫ম শ্রেণি · বাংলা ও গণিত
+- **Eyebrow:** Future Thinkers যেভাবে কাজ করে
+- **Title:** শিশুদের Future Thinker হিসেবে গড়ে তোলার পাঁচটি উপায়
+- **Subtitle:** জাতীয় শিক্ষানীতির সঙ্গে সামঞ্জস্য রেখে Teacher-এর নেতৃত্বে পরিচালিত পাঁচটি Classroom Practice—যেখানে গুরুত্ব পায় চিন্তা, খেলা ও Creativity।
 
-### যেভাবে চলে
-১. সপ্তাহে ৩ দিন, শিশুরা ৫ মিনিট একটি ছোট কাগজের “এক্সিট টিকিটে” কাজ করে, কোনো নম্বর ছাড়া
-২. ক্লাসের পর শিক্ষক ফোনে টিকিটগুলো স্ক্যান করেন
-৩. পরের ক্লাসে: প্রতিটি শিশুর প্রয়োজন অনুযায়ী ছোট দলে ১০ মিনিটের একটি কাজ
+### পাঁচটি Pillar
+1. **নিয়মিত Learning Check-in** (`১ম–৫ম শ্রেণি`)
+   - নিয়মিত ছোট Activity-এর মাধ্যমে Teacher পরীক্ষার আগেই বুঝতে পারেন, কোথায় Student-এর আরও Support দরকার।
+   - *Classroom Example:* ৫ মিনিটের Paper Activity · কোনো Marks নয়
+2. **নিজের গতিতে Practice** (`২য়–৫ম শ্রেণি`)
+   - প্রতিটি Student তার বর্তমান বোঝাপড়া ও প্রয়োজন অনুযায়ী Practice করার সুযোগ পায়।
+   - *Classroom Example:* Bangla ও Maths-এ Step-by-step Practice
+3. **Play-এর মাধ্যমে Learning** (`প্লে–১ম শ্রেণি`)
+   - আনন্দময় Hands-on Activity-এর মাধ্যমে শিশুরা Counting, Sounds, Patterns ও মনোযোগের চর্চা করে।
+   - *Classroom Example:* বীজ, পাথর, কাপ ও Teacher-guided Games
+4. **Creativity ও Arts** (`১ম–৫ম শ্রেণি`)
+   - আঁকা, Storytelling, কিছু তৈরি করা ও Creative Challenge-এর মাধ্যমে শিশুরা নিজের নতুন ভাবনা প্রকাশ করে।
+   - *Local Creative Idea:* কথা বলা রিকশা বা সুন্দরবনের কল্পিত নতুন প্রাণী
+5. **প্রশ্ন করতে শেখা** (`২য়–৫ম শ্রেণি`)
+   - Teacher-এর Guidance-এ শিশুরা ‘কেন’, ‘কীভাবে’ এবং ‘যদি এমন হতো’—এ ধরনের প্রশ্ন করতে শেখে।
+   - *Local Exploration:* নৌকা ভাসে, কিন্তু পাথর ডুবে যায় কেন?
 
-### এআই যা করে
-- বন্ধ প্রশ্নের উত্তর পড়ে ও যাচাই করে
-- দল ও প্রতিটি দলের জন্য একটি কাজ প্রস্তাব করে
-
-### এআই যা কখনো করে না
-- কোনো শিশুকে নম্বর, স্থান বা তুলনা দেখায় না
-- শিক্ষক ছাড়া অনিশ্চিত নম্বর চূড়ান্ত করে না
-
-### আপনার সন্তানের জন্য এর মানে
-- ঘাটতি ধরা পড়ে কয়েক দিনের মধ্যেই, পরীক্ষার সময় নয়
-- আজ যা বোঝেনি, ঠিক সেই বিষয়ে সাহায্য
-- ছোট ও সদয় পরের-ধাপের চিরকুট, কখনো নম্বর নয়
-
----
-
-## স্লাইড ৯: ব্যক্তিগত মাপে শেখা (`policy1`)
-
-- **হেডার:** ফিউচার থিংকার্স · পাইলট নীতি ৫টির ২য়
-- **শিরোনাম:** ব্যক্তিগত মাপে শেখা
-- **নীতি:** নীতি ১ — *নীতির ভিত্তি:* জাতীয় শিক্ষাক্রম রূপরেখা ২০২১ §২.১৪; শিক্ষানীতি ২০১০ লক্ষ্য ১২
-- **শ্রেণি:** ২য়–৫ম শ্রেণি · বাংলা ও গণিত
-
-### যেভাবে চলে
-১. ছোট একটি যাচাই শেখার সিঁড়িতে প্রতিটি শিশুর সঠিক ধাপ খুঁজে দেয়
-২. সপ্তাহে ৩ দিন ১৫ মিনিটের অনুশীলন, ক্লাসে শিক্ষকের উপস্থিতিতে
-৩. একটি ধাপ আয়ত্ত হলে শিশু ওপরে ওঠে; প্রথমবার চেষ্টার পরই কেবল ইঙ্গিত মেলে
-
-### এআই যা করে
-- শিক্ষক-যাচাইকৃত প্রশ্নভান্ডার থেকে পরের প্রশ্ন বাছাই করে
-- নির্দিষ্ট ক্রমে ইঙ্গিত ও সমাধান করা উদাহরণ দেয়
-
-### এআই যা কখনো করে না
-- শিশুর সাথে চ্যাট করে না বা খোলা প্রশ্নের উত্তর দেয় না
-- ক্লাসে শিক্ষক না থাকলে চলে না
-
-### আপনার সন্তানের জন্য এর মানে
-- আপনার সন্তানের নিজের স্তরে কাজ: খুব সহজও নয়, খুব কঠিনও নয়
-- আগের ক্লাসের ঘাটতি পূরণে সাহায্য
-- পর্দার সময় সংক্ষিপ্ত, সবসময় শিক্ষকের উপস্থিতিতে
+- **Teacher note:** প্রতিটি Pillar হলো Teacher-এর পরিচালনায় বাস্তব Classroom Practice—এগুলো আলাদা কোনো Software Game নয়।
 
 ---
 
-## স্লাইড ১০: খেলার মাধ্যমে শেখা (`policy2`)
+## স্লাইড ৭: কেন Ideal Kindergarten School? (`schoolBenefits`)
 
-- **হেডার:** ফিউচার থিংকার্স · পাইলট নীতি ৫টির ৩য়
-- **শিরোনাম:** খেলার মাধ্যমে শেখা
-- **নীতি:** নীতি ২ — *নীতির ভিত্তি:* শিক্ষানীতি ২০১০ অধ্যায় ২ক; জাতীয় শিক্ষাক্রম রূপরেখা ২০২১ §২.১৪
-- **শ্রেণি:** প্রাক-প্রাথমিক: প্লে ও নার্সারি (এবং ১ম শ্রেণি)
+- **Eyebrow:** কেন Ideal Kindergarten School?
+- **Title:** অভিভাবকদের নিশ্চিন্ততা, প্রতিটি Student-এর জন্য যত্ন ও Support।
 
-### যেভাবে চলে
-১. বাংলায় ছাপা এক পাতার দৈনিক খেলার পরিকল্পনা, একটি শেখার লক্ষ্যসহ
-২. বীজ, পাথর, কাপ ও পাতা দিয়ে ৩০–৪০ মিনিটের নির্দেশিত খেলা
-৩. শিশুরা যা বানিয়েছে বা পেয়েছে তা দেখায়; শিক্ষক লক্ষ করেন, কখনো নম্বর দেন না
+### Parent Communication ও School Services
+1. **নিরাপদ ও যত্নশীল তত্ত্বাবধান** *(Currently Available)*
+   - School-এ আসা থেকে ছুটি পর্যন্ত শিশুদের প্রতি যত্নশীল নজর রাখা হয়।
+2. **Phone ও WhatsApp-এ যোগাযোগ** *(Currently Available)*
+   - প্রয়োজনে School Office-এ Phone বা WhatsApp-এর মাধ্যমে সরাসরি যোগাযোগ করা যায়।
+3. **Online Admission ও মজার Activity** *(Currently Available)*
+   - সহজ Online Application Form-এর সঙ্গে শিশুর জন্য একটি ছোট, আনন্দদায়ক Picture Activity।
+4. **মাসিক Progress Update ও Learning Note** *(২০২৭ সালের Pilot-এ পরিকল্পিত)*
+   - Marks বা Ranking ছাড়াই Student Class-এ কী শিখছে ও Practice করছে, সে বিষয়ে সংক্ষিপ্ত Update।
 
-### এআই যা করে
-- যাচাই করা কার্যক্রমের নমুনা থেকে প্রতিদিনের পরিকল্পনা তৈরি করে
-- স্থানীয় উপকরণ ও শিক্ষকের প্রশ্ন প্রস্তাব করে
+### Future Thinkers Learning Environment
+1. **Teacher-led Learning:** Play থেকে Class 5 পর্যন্ত যত্ন ও শৃঙ্খলার সঙ্গে Teacher-এর নেতৃত্বে Class পরিচালনা।
+2. **ব্যক্তিগত Support-এর সুযোগ:** কোন Student-এর Support দরকার এবং কে আরও এগিয়ে যাওয়ার জন্য প্রস্তুত—তা বুঝতে সাহায্য করে।
+3. **Play, Creativity ও Exploration:** ছোটদের জন্য Play-based Learning এবং বড় Class-এর জন্য প্রশ্ন করা ও Creative Practice।
+4. **Screen Time সীমিত:** বেশির ভাগ Activity কাগজে হয়। Digital Tool ব্যবহার করা হলে তা সীমিত সময়ের জন্য এবং Teacher-এর তত্ত্বাবধানে।
+5. **২০২৭ সালে Teacher Training ও Support:** Pilot Programme-এর অংশ হিসেবে ২০২৭ সালে Tablab Research, Teacher-দের Training ও Support দেবে।
 
-### এআই যা কখনো করে না
-- শিশুদের সরাসরি ব্যবহারের জন্য কিছু তৈরি করে না
-- শিশুদের নম্বর বা স্থান দেয় না
-
-### আপনার সন্তানের জন্য এর মানে
-- আনন্দের খেলায় গোনা, ধ্বনি ও নকশা শেখা
-- সহজ খেলায় আত্মনিয়ন্ত্রণ ও মনোযোগ গড়ে ওঠে
-- আপনার সন্তান কী অনুশীলন করল, প্রতি মাসে একটি ছোট নোট
-
----
-
-## স্লাইড ১১: সৃজনশীলতা ও শিল্পকলা (`policy19`)
-
-- **হেডার:** ফিউচার থিংকার্স · পাইলট নীতি ৫টির ৪র্থ
-- **শিরোনাম:** সৃজনশীলতা ও শিল্পকলা
-- **নীতি:** নীতি ১৯ — *নীতির ভিত্তি:* জাতীয় শিক্ষাক্রম রূপরেখা ২০২১ §২.৬ (মূল যোগ্যতা ৬)
-- **শ্রেণি:** ১ম–৫ম শ্রেণি · শিল্প ও সংস্কৃতি ক্লাস
-
-### যেভাবে চলে
-১. শিশু প্রথমে নিজের ভাবনা তৈরি করে, এআই বা কোনো নমুনা ছাড়াই
-২. পরের সপ্তাহে একটি ছাপা কার্ড তার ভাবনা নিয়ে খোলা “যদি…” প্রশ্ন করে
-৩. সে ভাবনাটি আরও বাড়ায়, আর প্রদর্শনীতে প্রতিটি শিশুর কাজ দেখানো হয়
-
-### এআই যা করে
-- শিশুর দেওয়া শিরোনাম ও স্ক্যান করা কাজ পড়ে
-- সহজ বাংলায় ২–৩টি খোলা প্রশ্ন লেখে
-
-### এআই যা কখনো করে না
-- শিশুর কাজের কোনো অংশ আঁকে, লেখে বা শেষ করে না
-- শিশুদের বিচার, নম্বর বা তুলনা করে না
-
-### আপনার সন্তানের জন্য এর মানে
-- আপনার সন্তানের নিজের ভাবনাই সবসময় আগে
-- কল্পনা বাড়ানোর প্রশ্ন, নকল করার উত্তর নয়
-- স্থানীয় কাজ: সুন্দরবনের নতুন প্রাণী, কথা বলা রিকশা
+### School ও Research Leadership
+- **Director, Ideal Kindergarten School:** মোহাম্মদ আরশ আলী
+- **Lead Researcher:** খন্দকার রিফাত মুহতাসিম
+- **Co-Researchers:** রুপক কান্তি দেব · মো. আজিজুল হাকিম রাহী
 
 ---
 
-## স্লাইড ১২: ভালো প্রশ্ন করতে শেখা (`policy5`)
+## স্লাইড ৮: Research ও Trust (`researchFaq`)
 
-- **হেডার:** ফিউচার থিংকার্স · পাইলট নীতি ৫টির ৫ম
-- **শিরোনাম:** ভালো প্রশ্ন করতে শেখা
-- **নীতি:** নীতি ৫ — *নীতির ভিত্তি:* জাতীয় শিক্ষাক্রম রূপরেখা ২০২১ §২.১৪; শিক্ষানীতি ২০১০ লক্ষ্য ১০
-- **শ্রেণি:** ২য়–৫ম শ্রেণি · বিজ্ঞান বা বাংলাদেশ ও বিশ্বপরিচয়
+- **Eyebrow:** Research, আস্থা ও অভিভাবকদের প্রশ্ন
+- **Title:** প্রকাশিত Research-এর ভিত্তিতে, শিশুদের শেখার কথা মাথায় রেখে তৈরি।
+- **Subtitle:** প্রকাশিত Education Research-এর ভিত্তিতে Programme-টি তৈরি করা হয়েছে। ২০২৭ সালে Ideal Kindergarten School-এর Pilot Programme-এ এটি স্বচ্ছভাবে মূল্যায়ন করা হবে।
 
-### যেভাবে চলে
-১. স্থানীয় জীবনের একটি ছবি: নৌকা ভাসে কিন্তু পাথর ডোবে কেন?
-২. শিশুরা যত পারে প্রশ্ন করে, তারপর সেগুলো সাজায় ও আরও ভালো করে
-৩. ক্লাস হাতে-কলমে ছোট পরীক্ষায় উত্তর খোঁজে, আর শিক্ষক ব্যাখ্যা করেন
+### প্রকাশিত Research-এর ভিত্তি
+1. **Feedback শেখার উন্নতিতে সাহায্য করে**
+   - সময়মতো এবং নির্দিষ্ট কাজের ওপর Feedback পেলে শিশুরা বুঝতে পারে পরের ধাপে কী করতে হবে—বিশেষ করে যাদের আরও Support দরকার।
+   - *তথ্যসূত্র:* Black ও Wiliam (১৯৯৮)
+2. **শিশুর Learning Level অনুযায়ী শেখা**
+   - শিশু বর্তমানে কতটুকু বুঝেছে, সেই অনুযায়ী Practice সাজালে Maths ও Language Learning-এ উন্নতি হতে পারে।
+   - *তথ্যসূত্র:* Muralidharan, Singh ও Ganimian (২০১৯); Banerjee ও সহকর্মী (২০০৭)
+3. **ছোট ছোট নিয়মিত Practice**
+   - চাপমুক্ত ছোট ছোট Practice, শুধু বারবার পড়ার তুলনায়, দীর্ঘ সময় মনে রাখতে এবং ধারণা পরিষ্কার করতে সাহায্য করতে পারে।
+   - *তথ্যসূত্র:* Roediger ও Karpicke (২০০৬)
+4. **Guided Play ও প্রশ্ন করার অভ্যাস**
+   - Teacher-এর Guidance-এ খেলা প্রাথমিক গণিত ও Self-regulation-এ সাহায্য করতে পারে। প্রশ্ন করতে শেখাও বিষয়টি ভালোভাবে বুঝতে সাহায্য করে।
+   - *তথ্যসূত্র:* Skene ও সহকর্মী (২০২২); King (১৯৯৪)
 
-### এআই যা করে
-- পর্দায় ক্লাসের প্রশ্নগুলো গুছিয়ে দেখায়
-- জিজ্ঞেস করে, “আমরা কীভাবে জানতে পারি?”
+### অভিভাবকদের জন্য গুরুত্বপূর্ণ নিশ্চয়তা
+1. **National Curriculum-এর সঙ্গে সামঞ্জস্য:** National Curriculum Framework (NCF 2021) ও National Education Policy 2010-এর Competency-এর সঙ্গে মিল রেখে নিয়মিত Class-এর অংশ হিসেবে পরিচালিত হবে।
+2. **Teacher-এর পূর্ণ সিদ্ধান্ত:** Class-এ কোনো Suggestion ব্যবহার করার আগে Teacher তা Review করেন। চূড়ান্ত সিদ্ধান্ত সবসময় Teacher-এর।
+3. **Paper-first, Screen-light Learning:** Paper Activity, Hands-on Play ও আলোচনা শেখার মূল অংশ। শিশুদের নিজস্ব Smartphone-এর প্রয়োজন নেই।
+4. **Student Privacy ও Parent Consent:** Pilot Research-এ অংশ নিতে Parent-এর Written Consent প্রয়োজন। Privacy রক্ষায় Pseudonymous ID ব্যবহার করা হবে। স্পষ্ট সম্মতি ছাড়া Student-দের কাজ কোনো AI Model প্রশিক্ষণে ব্যবহার করা হবে না।
 
-### এআই যা কখনো করে না
-- প্রশ্নের উত্তর দেয় না; ক্লাস নিজেই খুঁজে বের করে
-- প্রশংসার জন্য একজন “সেরা” শিশু বাছাই করে না
+### ২০২৭–২০২৮ IKS Pilot Evaluation Timeline
+1. **Baseline Assessment:** জানু–ফেব্রু ২০২৭
+2. **Midline Review:** জুন–জুলাই ২০২৭
+3. **Endline Assessment:** সেপ্টে–নভে ২০২৭
+4. **Retention Check:** ডিসে ২০২৭–ফেব্রু ২০২৮
 
-### আপনার সন্তানের জন্য এর মানে
-- কৌতূহলকে শক্তি হিসেবে দেখা হয়, বিঘ্ন হিসেবে নয়
-- বিজ্ঞানীর মতো “কেন” আর “যদি” জিজ্ঞেস করতে শেখে
-- শিক্ষকের নেতৃত্বে হাতে-কলমে খুঁজে বের করা
-
----
-
-## স্লাইড ১৩: অভিভাবকদের জন্য (`benefits`)
-
-- **হেডার:** ফিউচার থিংকার্স · অভিভাবকদের জন্য
-- **শিরোনাম:** আপনার সন্তান যা পাবে
-- **ভূমিকা:** ফিউচার থিংকার্স পাইলট স্কুল হওয়ার মানে আপনার পরিবারের জন্য কী।
-
-### সুবিধাসমূহ
-১. **স্কুলে পৌঁছানো ও ছুটির বার্তা:** সন্তান স্কুলে পৌঁছালে ও ছুটির পর বের হলে হোয়াটসঅ্যাপ বা এসএমএসে বার্তা।
-২. **অনলাইনে ফলাফল প্রকাশ:** সন্তানের ফলাফল অনলাইনে, যেকোনো জায়গা থেকে দেখুন।
-৩. **সিসিটিভি ক্যামেরা দেখার সুযোগ:** অভিভাবকেরা স্কুলের সিসিটিভি ক্যামেরা দেখার সুযোগ পাবেন।
-৪. **ব্যক্তিগত মনোযোগ:** প্রতিটি ক্লাসে আপনার সন্তানের নিজের স্তর অনুযায়ী কাজ ও সাহায্য।
-৫. **নিয়মিত অগ্রগতির খবর:** আপনার সন্তান কী অনুশীলন করছে ও কীভাবে বেড়ে উঠছে, কোনো তকমা, নম্বর বা স্থান ছাড়া।
-৬. **নিরাপদ ও সীমিত পর্দার সময়:** বেশির ভাগ কাজ শুধু কাগজে। পর্দার ব্যবহার সংক্ষিপ্ত, সীমিত, লিপিবদ্ধ ও তত্ত্বাবধানে।
-৭. **গবেষণা অংশীদার স্কুল:** নতুন শেখার সরঞ্জাম আগেভাগে, আর ট্যাবল্যাব রিসার্চের প্রশিক্ষণ পাওয়া শিক্ষক।
-৮. **প্রতিদিন ১% মানসিকতা:** প্রতিদিন ছোট পদক্ষেপ: ১% ভালো। প্রতিটি শিশুর জন্য আমাদের পথনির্দেশক লক্ষ্য।
-
-### নোট
-- “প্রতিদিন ১% ভালো” প্রকল্পের পথনির্দেশক লক্ষ্য, কোনো মাপা ফল বা প্রতিশ্রুতি নয়।
-- ন্যায্য তুলনার জন্য গবেষণার বছরে কিছু শ্রেণি বা শিশু আজকের পদ্ধতিতেই পড়বে। পরে প্রতিটি শিশুকে সবচেয়ে কার্যকর পদ্ধতিটি দেওয়া হবে।
+- **Timeline note:** প্রতিটি Pilot Policy-এর Timeline আলাদা হতে পারে। বিস্তারিত Research Methodology, Wait-list Plan ও Reference Programme Page-এ দেখুন।
+- **Link label:** সম্পূর্ণ Research ও ৫টি Pilot Policy দেখুন
 
 ---
 
-## স্লাইড ১৪: আমাদের দল ও নীতি (`team`)
+## স্লাইড ৯: Admission 2027 (`cta`)
 
-- **হেডার:** ফিউচার থিংকার্স · আমাদের দল ও নীতি
-- **শিরোনাম:** ফিউচার থিংকার্সের পেছনে যাঁরা
+- **Eyebrow:** ২০২৭ শিক্ষাবর্ষে ভর্তি চলছে · Play থেকে Class 5
+- **Title:** Admission Open: Play থেকে Class 5
+- **Headline:** ২০২৭ সালে আপনার সন্তানের Future Thinker হয়ে ওঠার যাত্রা শুরু হোক।
+- **Closing message:** প্রতিটি শিশুর শেখার ধরন আলাদা। আসুন, একসঙ্গে তার আগ্রহ ও সম্ভাবনা আবিষ্কার করি।
 
-### গবেষক দল
-- **প্রধান গবেষক:** খন্দকার রিফাত মুহতাসিম — সিইও, ট্যাবল্যাব রিসার্চ
-- **সহ-গবেষক:** রুপক কান্তি দেব — সিইও, StudyInfo.app
-- **সহ-গবেষক:** মোহাম্মদ আরশ আলী — পরিচালক, আইডিয়াল কিন্ডারগার্টেন স্কুল
-- **সহ-গবেষক:** মো. আজিজুল হাকিম রাহী — সিইও, ব্লু স্কাই ইন্টারন্যাশনাল
+### Admission-এর তিনটি সহজ ধাপ
+1. **১ · Phone করুন অথবা Online Apply করুন:** Online Application Form পূরণ করুন—সঙ্গে থাকবে শিশুর জন্য একটি সহজ Picture Activity। অথবা সরাসরি School Office-এ Phone করুন।
+2. **২ · Campus Visit:** তাজপুর বাজার, ওসমানীনগরে আমাদের Campus-এ আসুন, School ঘুরে দেখুন এবং Teacher-দের সঙ্গে কথা বলুন।
+3. **৩ · Admission Complete করুন:** Admission-এর প্রয়োজনীয় ধাপগুলো শেষ করে ২০২৭ শিক্ষাবর্ষের জন্য প্রস্তুত হোন।
 
-### আমাদের পাঁচটি অঙ্গীকার
-- **শিশুরাই প্রথম:** শিশুদের নিরাপত্তা ও কল্যাণ সবকিছুর আগে।
-- **অভিভাবকের সম্মতি:** লিখিত অনুমতি ছাড়া কোনো শিশু অংশ নেয় না।
-- **তথ্যের গোপনীয়তা:** শিশুদের তথ্য গোপন থাকে এবং শুধু এই গবেষণায় ব্যবহৃত হয়।
-- **যৌথ স্বীকৃতি:** প্রকাশনায় দুই অংশীদারই স্বীকৃতি পায়।
-- **স্বচ্ছতা:** পরিকল্পনা, সমস্যা ও ফলাফল খোলাখুলি জানানো হয়।
-
----
-
-## স্লাইড ১৫: ভর্তি চলছে (`cta`)
-
-- **হেডার:** ফিউচার থিংকার্স · শিক্ষাবর্ষ ২০২৭
-- **শিরোনাম:** ভর্তি চলছে: প্লে থেকে পঞ্চম শ্রেণি
-- **শিরোনাম বাক্য:** আপনার সন্তানকে ফিউচার থিংকার হিসেবে এগিয়ে দিন।
-- **উপ-শিরোনাম:** কয়েক মিনিটে অনলাইনে আবেদন করুন, অথবা স্কুল অফিসে ফোন করুন।
-- **বোতাম:** অনলাইনে আবেদন করুন
-- **যোগাযোগ করুন:**
-  - ০১৭২৮-১১২-০৩০
-  - হোয়াটসঅ্যাপ
-  - ফেসবুক
-- **কিউআর কার্ড:**
-  - **শিরোনাম:** স্ক্যান করে আবেদন করুন
-  - **বিবরণ:** মোবাইলের ক্যামেরা কোডটির দিকে ধরুন।
-  - **ছবির বিকল্প টেক্সট:** অনলাইন ভর্তি ফরম খোলার কিউআর কোড
-
----
-
-# Part 3: Web Page & Presentation Controls (`FutureThinkersPage.tsx` & `PresentationPage.tsx`)
-
-### `FutureThinkersPage.tsx` Section & Button Text
-- **Breadcrumb (`crumb`):** Future Thinkers / ফিউচার থিংকার্স
-- **Primary CTA:** View the presentation / উপস্থাপনা দেখুন
-- **Secondary CTA:** Apply online / অনলাইনে আবেদন
-- **Presentation note:** 15 slides in English and Bangla, for a phone, laptop or projector. / বাংলা ও ইংরেজিতে ১৫টি স্লাইড, মোবাইল, ল্যাপটপ বা প্রজেক্টরের জন্য।
-- **Slide link:** View slide {n} / স্লাইড {n} দেখুন
-- **Five pilot policies section:**
-  - Eyebrow: Five pilot policies / পাঁচটি পাইলট নীতি
-  - Title: What we will test first / প্রথমে আমরা যা যাচাই করব
-  - Subtitle: Five ideas from Bangladesh’s own education policy, each tried carefully and measured fairly at our school. / বাংলাদেশের নিজস্ব শিক্ষানীতির পাঁচটি ভাবনা, আমাদের স্কুলে যত্ন নিয়ে চালানো ও ন্যায্যভাবে মাপা হবে।
-- **Slide outline section:**
-  - Eyebrow: The presentation / উপস্থাপনা
-  - Title: Go to any slide / যেকোনো স্লাইডে যান
-  - Subtitle: Open the full-screen presentation from the start, or go straight to the part you want. / শুরু থেকে পূর্ণ পর্দার উপস্থাপনা খুলুন, অথবা সরাসরি যে অংশটি চান সেখানে যান।
-
-### `PresentationPage.tsx` Deck Controls & Accessibility Text
-- **Region label:** Future Thinkers presentation / ফিউচার থিংকার্স উপস্থাপনা
-- **Back button:** Back (`Back to the Future Thinkers page`) / ফিরে যান (`ফিউচার থিংকার্স পৃষ্ঠায় ফিরে যান`)
-- **Fullscreen:** Full screen / Exit full screen · পূর্ণ পর্দা / পূর্ণ পর্দা বন্ধ করুন
-- **Navigation:** Previous slide / Next slide · আগের স্লাইড / পরের স্লাইড
-- **Slide counter:** `{n} of {total}` / `{total}টির মধ্যে {n}`
-- **Screen-reader announce:** `Slide {n} of {total}: {title}` / `স্লাইড {n}/{total}: {title}`
-- **Keyboard hint:** Use the arrow keys or swipe to move between slides. / স্লাইড বদলাতে তীর-চিহ্ন বোতাম চাপুন বা আঙুল দিয়ে সোয়াইপ করুন।
-
+- **Primary CTA:** Apply Online
+- **Secondary CTA:** School-এর সঙ্গে যোগাযোগ করুন
+- **Contact title:** School Office-এ যোগাযোগ করুন
+- **QR title:** QR Code Scan করে Apply করুন
+- **QR text:** Online Admission Form খুলতে Phone-এর Camera দিয়ে QR Code Scan করুন।
+- **Research link label:** ৫টি Pilot Policy-এর বিস্তারিত Research পড়ুন
