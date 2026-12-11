@@ -221,7 +221,7 @@ Deck footer (shown on every slide):
 ### Programme & school leadership
 - **IKS Director:** Mohammed Arosh Ali
 - **Principal Investigator:** Khandokar Rifat Muhtasim
-- **Co-Investigators:** Rupak Kanti Deb · MD Azizul Hakim Rahi
+- **Co-Investigators:** Rupak Kanti Deb · Azizul Hakim Rahi
 
 ---
 
@@ -472,7 +472,7 @@ Deck footer (shown on every slide):
 ### School ও Research Leadership
 - **Director, Ideal Kindergarten School:** মোহাম্মদ আরশ আলী
 - **Lead Researcher:** খন্দকার রিফাত মুহতাসিম
-- **Co-Researchers:** রুপক কান্তি দেব · মো. আজিজুল হাকিম রাহী
+- **Co-Researchers:** রুপক কান্তি দেব · আজিজুল হাকিম রাহী
 
 ---
 

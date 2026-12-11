@@ -1127,7 +1127,7 @@ const bnSlides: SlideTuple = [
     leaders: [
       { role: 'Director, Ideal Kindergarten School', name: 'মোহাম্মদ আরশ আলী' },
       { role: 'Lead Researcher', name: 'খন্দকার রিফাত মুহতাসিম' },
-      { role: 'Co-Researchers', name: 'রুপক কান্তি দেব · মো. আজিজুল হাকিম রাহী' },
+      { role: 'Co-Researchers', name: 'রুপক কান্তি দেব · আজিজুল হাকিম রাহী' },
     ],
     campusPhoto: null,
     parentTestimonial: null,
