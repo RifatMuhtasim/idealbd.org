@@ -10,7 +10,7 @@ import {
 import { nowIso, requireApplication, type ApplicationRow, type ApplicationStatus } from '../db'
 import type { AppEnv } from '../env'
 import { HttpError, jsonLimit, parseWith, readJson } from '../http'
-import { issueAdminToken, requireAdminAuth, verifySharedPassword } from '../services/adminAuth'
+import { getAdminPassword, issueAdminToken, requireAdminAuth, verifySharedPassword } from '../services/adminAuth'
 import { clientIp, ipHash } from '../services/ip'
 import { consume } from '../services/rateLimit'
 import { nextReference } from '../services/reference'
@@ -139,9 +139,6 @@ applications.post('/applications', jsonLimit, async (c) => {
  * POST /api/applications/auth: verify shared admin password and issue a short-lived signed token.
  */
 applications.post('/applications/auth', jsonLimit, async (c) => {
-  if (!c.env.APPLICATIONS_ADMIN_PASSWORD) {
-    throw new HttpError(503, 'unavailable', 'Application management access is not configured')
-  }
   const hashedIp = await ipHash(c)
   const allowed = await consume(c.env.ADMISSIONS_DB, `admin_auth:${hashedIp}`, 15, 900)
   if (!allowed) {
@@ -149,7 +146,7 @@ applications.post('/applications/auth', jsonLimit, async (c) => {
   }
 
   const body = await readJson(c, adminAuthRequestSchema)
-  const valid = await verifySharedPassword(body.password, c.env.APPLICATIONS_ADMIN_PASSWORD)
+  const valid = await verifySharedPassword(body.password, getAdminPassword(c.env))
   if (!valid) {
     throw new HttpError(401, 'unauthorized', 'Incorrect password. Please try again.')
   }
