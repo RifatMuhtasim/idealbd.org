@@ -214,7 +214,15 @@ export default function PresentationPage() {
 
   const frame = (
     <div key={slide.kind} className={cx('flex flex-col', deckMode ? 'h-full' : 'min-h-svh', animation)}>
-      <SlideFrame ref={sectionRef} ui={ui} eyebrow={slide.eyebrow} title={slide.title} label={label} bare={slide.kind === 'cover'}>
+      <SlideFrame
+        ref={sectionRef}
+        ui={ui}
+        eyebrow={slide.eyebrow}
+        title={slide.title}
+        label={label}
+        slideKind={slide.kind}
+        bare={slide.kind === 'cover'}
+      >
         <SlideBody slide={slide} />
       </SlideFrame>
     </div>
@@ -230,19 +238,19 @@ export default function PresentationPage() {
       onPrev={() => go(safeIndex - 1)}
       onNext={() => go(safeIndex + 1)}
       minimal={fullscreen.active}
-      className={deckMode ? 'absolute right-6 bottom-3 z-20' : 'fixed bottom-3 left-1/2 z-30 -translate-x-1/2'}
+      className={deckMode ? 'absolute right-6 bottom-2.5 z-20' : 'fixed bottom-3 left-1/2 z-30 -translate-x-1/2'}
     />
   )
 
   const toolbar = (
     <>
       {!fullscreen.active && (
-        <DeckBackLink ui={ui} className={deckMode ? 'absolute top-4 left-6 z-20' : 'fixed top-3 left-3 z-30'} />
+        <DeckBackLink ui={ui} className={deckMode ? 'absolute top-3.5 left-6 z-20' : 'fixed top-3 left-3 z-30'} />
       )}
       <DeckToolbar
         ui={ui}
         fullscreen={fullscreen}
-        className={deckMode ? 'absolute top-4 right-6 z-20' : 'fixed top-3 right-3 z-30'}
+        className={deckMode ? 'absolute top-3.5 right-6 z-20' : 'fixed top-3 right-3 z-30'}
       />
     </>
   )
@@ -254,8 +262,10 @@ export default function PresentationPage() {
       onTouchEnd={onTouchEnd}
       className={
         deckMode
-          ? 'fixed inset-0 flex items-center justify-center overflow-hidden bg-brand-100'
-          : 'relative min-h-svh overflow-x-clip bg-white'
+          ? fullscreen.active
+            ? 'fixed inset-0 flex items-center justify-center overflow-hidden bg-[#12141d]'
+            : 'fixed inset-0 flex items-center justify-center overflow-hidden bg-linear-to-br from-[#1d202e] via-[#262a3b] to-[#171924]'
+          : 'relative min-h-svh overflow-x-clip bg-[#f7f9fc]'
       }
     >
       <p className="sr-only">{ui.keyboardHint}</p>

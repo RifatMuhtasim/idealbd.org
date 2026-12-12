@@ -839,7 +839,7 @@ const bnSlides: SlideTuple = [
     kind: 'atomicStory',
     menuTitle: 'সাকিবের 1% Growth Wheel',
     eyebrow: 'সাকিবের Learning Journey · উদাহরণ',
-    title: 'Daily 1% Growth Wheel',
+    title: 'Daily 1% Growth',
     subtitle: 'Teacher-এর Guidance, Technology-এর Support এবং সাকিবের প্রতিদিনের শেখা—সব মিলিয়ে একটি Continuous Learning Cycle।',
     illustrativeLabel: 'সাকিবের গল্প (শুধু উদাহরণ) · IKS-এর পরিমাপ করা ফলাফল নয়',
     center: {

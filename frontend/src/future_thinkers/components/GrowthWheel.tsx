@@ -95,7 +95,10 @@ function WheelStepRow({ step, index }: { step: WheelStep; index: number }) {
   return (
     <article
       style={{ ['--step-delay' as string]: `${index * 0.4}s` }}
-      className="growth-step-card flex items-start gap-3 rounded-2xl border border-brand-200 bg-white px-3.5 py-2 transition-shadow"
+      className={cx(
+        'growth-step-card flex items-start gap-3 rounded-2xl border border-brand-200/80 border-l-4 bg-white px-3.5 py-2.5 shadow-2xs transition-shadow',
+        tint.border,
+      )}
     >
       <DeckIconBadge icon={step.icon} size="sm" className={cx('mt-0.5', tint.soft)} />
       <div className="min-w-0 flex-1">
@@ -110,11 +113,11 @@ function WheelStepRow({ step, index }: { step: WheelStep; index: number }) {
             >
               {step.number}
             </span>
-            <h2 className="font-display text-sm leading-snug font-bold text-ink">{step.title}</h2>
+            <h2 className="font-display text-[14.5px] leading-snug font-bold text-ink">{step.title}</h2>
           </div>
           <StepMicroVisual id={step.id} label={step.vignetteLabel} />
         </div>
-        <p className="mt-0.5 text-xs leading-[1.35] text-ink/85">{step.sakibStory}</p>
+        <p className="mt-1 text-[12.5px] leading-[1.4] text-ink/80">{step.sakibStory}</p>
       </div>
     </article>
   )
@@ -243,20 +246,20 @@ function CircularWheelCore({ slide, className }: { slide: AtomicStorySlide; clas
           })}
 
           {/* Centre focal element: 1% GROWTH */}
-          <div className="growth-core-pulse absolute top-1/2 left-1/2 z-10 flex h-[43%] w-[43%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-white p-2 text-center ring-2 ring-accent/70">
-            <p className="font-display text-[1.9rem] leading-none font-extrabold text-ink @4xl:text-[2.15rem]">
+          <div className="growth-core-pulse absolute top-1/2 left-1/2 z-10 flex h-[43%] w-[43%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-linear-to-b from-white to-accent-50/40 p-2 text-center ring-2 ring-accent/75">
+            <p className="font-display text-[1.95rem] leading-none font-extrabold tracking-tight text-ink @4xl:text-[2.2rem]">
               {slide.center.percent}
             </p>
             <p className="mt-1 text-[10px] font-extrabold tracking-[0.16em] text-accent-800 uppercase">
               {slide.center.growthLabel}
             </p>
-            <p className="mt-1 max-w-[120px] text-[9px] leading-[1.25] font-semibold text-brand-700">
+            <p className="mt-1 max-w-[122px] text-[9.5px] leading-[1.25] font-semibold text-brand-700">
               {slide.center.support}
             </p>
           </div>
 
           {/* Continuous return indicator between Step 05 and Step 01 */}
-          <span className="growth-return-glow absolute top-1 left-0 inline-flex items-center gap-1 rounded-full bg-accent-50 px-2 py-0.5 text-[10px] font-bold text-accent-800 shadow-xs ring-1 ring-accent/50">
+          <span className="growth-return-glow absolute -top-1 left-2 inline-flex items-center gap-1 rounded-full bg-accent-50 px-2.5 py-0.5 text-[10.5px] font-bold text-accent-800 shadow-xs ring-1 ring-accent/50">
             <RefreshCw aria-hidden className="h-2.5 w-2.5" />
             <span>{slide.repeatLabel}</span>
           </span>

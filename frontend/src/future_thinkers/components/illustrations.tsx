@@ -73,15 +73,15 @@ export function EinzoDiagram({ venn, className }: { venn: CoverSlide['venn']; cl
           cy="145"
           r="146"
           fill="none"
-          className="einzo-orbit-spin stroke-brand-300/70"
-          strokeDasharray="4 8"
+          className="einzo-orbit-spin stroke-brand-300/60"
+          strokeDasharray="3 9"
           strokeWidth="1.2"
         />
-        <circle cx="230" cy="145" r="132" fill="none" className="stroke-brand-200/50" strokeWidth="1" />
+        <circle cx="230" cy="145" r="132" fill="none" className="stroke-brand-200/45" strokeWidth="1" />
 
         {/* Left circle: Scientist (Einstein) */}
         <g className="animate-einzo-float-a">
-          <circle cx="162" cy="145" r="114" fill="url(#einzo-sky)" className="stroke-sky/85" strokeWidth="2.2" />
+          <circle cx="162" cy="145" r="114" fill="url(#einzo-sky)" className="stroke-sky/90" strokeWidth="2.2" />
           <g className="stroke-brand-800" fill="none" strokeWidth="2" transform="translate(102 145)">
             <ellipse cx="0" cy="0" rx="28" ry="10.5" />
             <ellipse cx="0" cy="0" rx="28" ry="10.5" transform="rotate(60)" />
@@ -96,7 +96,7 @@ export function EinzoDiagram({ venn, className }: { venn: CoverSlide['venn']; cl
 
         {/* Right circle: Artist (Picasso) */}
         <g className="animate-einzo-float-b">
-          <circle cx="298" cy="145" r="114" fill="url(#einzo-coral)" className="stroke-coral/85" strokeWidth="2.2" />
+          <circle cx="298" cy="145" r="114" fill="url(#einzo-coral)" className="stroke-coral/90" strokeWidth="2.2" />
           <g transform="translate(358 145)">
             <path d="M-24 14 C -10 -14, 10 18, 24 -12" className="stroke-brand-800" strokeWidth="4.2" fill="none" strokeLinecap="round" />
             <circle cx="-16" cy="-16" r="5" className="fill-sun" />
@@ -112,25 +112,25 @@ export function EinzoDiagram({ venn, className }: { venn: CoverSlide['venn']; cl
         </g>
 
         {/* Center intersection medallion */}
-        <circle cx="230" cy="145" r="64" fill="url(#einzo-core-halo)" />
+        <circle cx="230" cy="145" r="66" fill="url(#einzo-core-halo)" />
         <g filter="url(#einzo-medallion-shadow)">
-          <circle cx="230" cy="145" r="47" className="fill-white stroke-brand-700" strokeWidth="2.4" />
+          <circle cx="230" cy="145" r="48" className="fill-white stroke-brand-800" strokeWidth="2.4" />
         </g>
-        <circle cx="230" cy="145" r="40" fill="none" className="stroke-accent/80" strokeWidth="1.5" strokeDasharray="3 3" />
-        <text x="230" y="152" textAnchor="middle" className="fill-ink font-display text-[22px] font-extrabold">
+        <circle cx="230" cy="145" r="41" fill="none" className="stroke-accent/85" strokeWidth="1.6" strokeDasharray="3 3" />
+        <text x="230" y="152" textAnchor="middle" className="fill-ink font-display text-[22px] font-extrabold tracking-tight">
           {venn.center}
         </text>
       </svg>
 
       {/* Borderless editorial labels below so English and Bangla wrap cleanly without clipping */}
-      <div className="mt-1 grid grid-cols-2 gap-4 text-center">
-        <div className="flex items-center justify-center gap-2">
+      <div className="mt-2 grid grid-cols-2 gap-3 text-center">
+        <div className="flex items-center justify-center gap-2 rounded-xl bg-sky/10 px-3 py-1.5 ring-1 ring-sky/25">
           <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-sky" />
-          <p className="text-sm font-bold text-brand-900">{venn.science}</p>
+          <p className="text-xs font-bold text-brand-900 sm:text-sm">{venn.science}</p>
         </div>
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex items-center justify-center gap-2 rounded-xl bg-coral/10 px-3 py-1.5 ring-1 ring-coral/25">
           <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-coral" />
-          <p className="text-sm font-bold text-brand-900">{venn.art}</p>
+          <p className="text-xs font-bold text-brand-900 sm:text-sm">{venn.art}</p>
         </div>
       </div>
     </div>
@@ -261,62 +261,83 @@ export function BalanceCycleSvg({
   className?: string
 }) {
   return (
-    <svg viewBox="0 0 380 330" aria-hidden className={cx('h-auto w-full max-w-[360px]', className)}>
+    <svg viewBox="0 0 380 320" aria-hidden className={cx('h-auto w-full max-w-[360px]', className)}>
+      <defs>
+        <filter id="balance-pill-shadow" x="-15%" y="-25%" width="130%" height="160%">
+          <feDropShadow dx="0" dy="3" stdDeviation="4" floodColor="#1d1e26" floodOpacity="0.07" />
+        </filter>
+        <marker id="bal-arrow-sky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" className="fill-sky" />
+        </marker>
+        <marker id="bal-arrow-leaf" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" className="fill-leaf" />
+        </marker>
+        <marker id="bal-arrow-accent" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" className="fill-accent" />
+        </marker>
+      </defs>
+
+      {/* Subtle outer halo */}
+      <circle cx="190" cy="162" r="120" fill="none" className="stroke-brand-100" strokeWidth="1" />
+
       {/* Circular flow ring */}
       <circle
         cx="190"
-        cy="168"
-        r="108"
+        cy="162"
+        r="104"
         fill="none"
-        className="stroke-brand-200"
-        strokeWidth="3"
-        strokeDasharray="8 6"
+        className="stroke-brand-200/80"
+        strokeWidth="2.5"
+        strokeDasharray="6 6"
       />
-      {/* Directional arcs */}
-      <path d="M225 65 A108 108 0 0 1 294 198" fill="none" className="stroke-sky" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M276 238 A108 108 0 0 1 104 238" fill="none" className="stroke-leaf" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M86 198 A108 108 0 0 1 155 65" fill="none" className="stroke-accent" strokeWidth="3.5" strokeLinecap="round" />
+      {/* Directional arcs with crisp arrowheads */}
+      <path d="M235 67 A104 104 0 0 1 291 190" fill="none" className="stroke-sky" strokeWidth="3.2" strokeLinecap="round" markerEnd="url(#bal-arrow-sky)" />
+      <path d="M268 236 A104 104 0 0 1 112 236" fill="none" className="stroke-leaf" strokeWidth="3.2" strokeLinecap="round" markerEnd="url(#bal-arrow-leaf)" />
+      <path d="M89 190 A104 104 0 0 1 145 67" fill="none" className="stroke-accent" strokeWidth="3.2" strokeLinecap="round" markerEnd="url(#bal-arrow-accent)" />
 
       {/* Center Teacher Hub */}
-      <circle cx="190" cy="168" r="56" className="fill-brand-50 stroke-brand-700" strokeWidth="2.2" />
-      <circle cx="190" cy="168" r="48" className="fill-white" />
-      <g transform="translate(190 156)">
-        <circle cx="0" cy="-8" r="9" fill="#f3c6a5" stroke="#1d1e26" strokeWidth="1.5" />
-        <path d="M-9 -9 C-8 -18, 8 -18, 9 -9 Z" fill="#1d1e26" />
-        <path d="M-15 16 C-14 4, 14 4, 15 16 Z" className="fill-brand-700" />
+      <circle cx="190" cy="162" r="62" className="fill-brand-50/70" />
+      <g filter="url(#balance-pill-shadow)">
+        <circle cx="190" cy="162" r="53" className="fill-white stroke-brand-700" strokeWidth="2.2" />
       </g>
-      <text x="190" y="196" textAnchor="middle" className="fill-brand-900 font-display text-[11px] font-bold">
+      <circle cx="190" cy="162" r="46" fill="none" className="stroke-brand-200" strokeWidth="1" strokeDasharray="3 3" />
+      <g transform="translate(190 149)">
+        <circle cx="0" cy="-7" r="8.5" fill="#f3c6a5" stroke="#1d1e26" strokeWidth="1.4" />
+        <path d="M-8.5 -8 C-7.5 -17, 7.5 -17, 8.5 -8 Z" fill="#1d1e26" />
+        <path d="M-14 15 C-13 4, 13 4, 14 15 Z" className="fill-brand-800" />
+      </g>
+      <text x="190" y="189" textAnchor="middle" className="fill-ink font-display text-[11px] font-extrabold">
         {centerLabel}
       </text>
 
-      {/* Node 1 Top: Paper & Play */}
-      <g transform="translate(190 48)">
-        <rect x="-74" y="-22" width="148" height="44" rx="22" className="fill-white stroke-sky" strokeWidth="2" />
-        <circle cx="-50" cy="0" r="14" className="fill-sky/15" />
-        <rect x="-56" y="-6" width="12" height="13" rx="2" className="fill-white stroke-brand-800" strokeWidth="1.5" />
-        <line x1="-53" y1="-2" x2="-47" y2="-2" className="stroke-brand-700" strokeWidth="1.3" />
-        <line x1="-53" y1="2" x2="-47" y2="2" className="stroke-brand-700" strokeWidth="1.3" />
-        <text x="8" y="4" textAnchor="middle" className="fill-ink font-display text-[12px] font-bold">
+      {/* Node 1 Top: Learn & Explore */}
+      <g transform="translate(190 46)" filter="url(#balance-pill-shadow)">
+        <rect x="-78" y="-21" width="156" height="42" rx="21" className="fill-white stroke-sky" strokeWidth="2" />
+        <circle cx="-54" cy="0" r="13.5" className="fill-sky/15" />
+        <rect x="-60" y="-6" width="12" height="13" rx="2" className="fill-white stroke-brand-800" strokeWidth="1.5" />
+        <line x1="-57" y1="-2" x2="-51" y2="-2" className="stroke-brand-700" strokeWidth="1.3" />
+        <line x1="-57" y1="2" x2="-51" y2="2" className="stroke-brand-700" strokeWidth="1.3" />
+        <text x="10" y="4" textAnchor="middle" className="fill-ink font-display text-[11.5px] font-bold">
           {labels[0]}
         </text>
       </g>
 
       {/* Node 2 Bottom-Right: Teacher Review */}
-      <g transform="translate(292 252)">
-        <rect x="-78" y="-22" width="156" height="44" rx="22" className="fill-white stroke-leaf" strokeWidth="2" />
-        <circle cx="-54" cy="0" r="14" className="fill-leaf-50" />
-        <path d="M-59 0 L-55 4 L-48 -4" fill="none" className="stroke-leaf-700" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="8" y="4" textAnchor="middle" className="fill-ink font-display text-[12px] font-bold">
+      <g transform="translate(290 246)" filter="url(#balance-pill-shadow)">
+        <rect x="-80" y="-21" width="160" height="42" rx="21" className="fill-white stroke-leaf" strokeWidth="2" />
+        <circle cx="-56" cy="0" r="13.5" className="fill-leaf-50" />
+        <path d="M-61 0 L-57 4 L-50 -4" fill="none" className="stroke-leaf-700" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="10" y="4" textAnchor="middle" className="fill-ink font-display text-[11.5px] font-bold">
           {labels[1]}
         </text>
       </g>
 
       {/* Node 3 Bottom-Left: Next Step */}
-      <g transform="translate(88 252)">
-        <rect x="-78" y="-22" width="156" height="44" rx="22" className="fill-white stroke-accent" strokeWidth="2" />
-        <circle cx="-54" cy="0" r="14" className="fill-accent-50" />
-        <circle cx="-54" cy="0" r="5" className="fill-accent" />
-        <text x="8" y="4" textAnchor="middle" className="fill-ink font-display text-[12px] font-bold">
+      <g transform="translate(90 246)" filter="url(#balance-pill-shadow)">
+        <rect x="-80" y="-21" width="160" height="42" rx="21" className="fill-white stroke-accent" strokeWidth="2" />
+        <circle cx="-56" cy="0" r="13.5" className="fill-accent-50" />
+        <circle cx="-56" cy="0" r="5" className="fill-accent" />
+        <text x="10" y="4" textAnchor="middle" className="fill-ink font-display text-[11.5px] font-bold">
           {labels[2]}
         </text>
       </g>
