@@ -493,6 +493,49 @@ html.menu-open body {
   }
 }
 
+@keyframes einzo-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes einzo-core-radiance {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes einzo-sparkle-twinkle {
+  0%,
+  100% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.15) rotate(15deg);
+    opacity: 1;
+  }
+}
+
+@keyframes einzo-venn-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
 @keyframes classroom-pace-fast {
   0%,
   100% {
@@ -541,7 +584,33 @@ html.menu-open body {
 
 .einzo-orbit-spin {
   transform-origin: 230px 145px;
-  animation: einzo-orbit-spin 36s linear infinite;
+  animation: einzo-orbit-spin 42s linear infinite;
+}
+
+.einzo-orbit-ccw {
+  transform-origin: 230px 145px;
+  animation: einzo-orbit-ccw 28s linear infinite;
+}
+
+.einzo-atom-spin {
+  transform-origin: 0px 0px;
+  animation: einzo-orbit-spin 22s linear infinite;
+}
+
+.einzo-core-radiance {
+  transform-origin: 230px 145px;
+  animation: einzo-core-radiance 4.2s ease-in-out infinite;
+}
+
+.einzo-sparkle-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: einzo-sparkle-twinkle 3.4s ease-in-out infinite;
+}
+
+.einzo-venn-breathe {
+  transform-origin: 230px 145px;
+  animation: einzo-venn-breathe 5.5s ease-in-out infinite;
 }
 
 .classroom-pace-fast {
@@ -583,6 +652,11 @@ html.menu-open body {
   .growth-step-card,
   .growth-return-glow,
   .einzo-orbit-spin,
+  .einzo-orbit-ccw,
+  .einzo-atom-spin,
+  .einzo-core-radiance,
+  .einzo-sparkle-twinkle,
+  .einzo-venn-breathe,
   .classroom-pace-fast,
   .classroom-pace-slow,
   .classroom-sparkle,

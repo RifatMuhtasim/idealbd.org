@@ -40,41 +40,55 @@ type P<S> = { slide: S }
 export function CoverLayout({ slide }: P<CoverSlide>) {
   return (
     <div className="relative flex flex-1 flex-col justify-center overflow-hidden px-6 pt-18 pb-6 @2xl:px-10 @4xl:px-14 @4xl:pt-14 @4xl:pb-5">
-      <div aria-hidden className="pointer-events-none absolute -top-20 right-1/4 h-72 w-72 rounded-full bg-sky/10 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-accent/12 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -top-20 right-1/4 h-72 w-72 rounded-full bg-sky/12 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-accent/14 blur-3xl" />
 
-      <div className="relative grid items-center gap-8 @2xl:grid-cols-[1.15fr_0.95fr] @4xl:gap-12">
-        <div className="slide-stagger" style={{ ['--stagger' as string]: '0ms' }}>
-          <div className="inline-flex items-center gap-2.5 rounded-full bg-white/90 py-1 pr-3.5 pl-1.5 text-xs font-bold tracking-wide text-brand-800 shadow-xs ring-1 ring-brand-200/80 @4xl:text-[13px]">
+      <div className="relative grid items-center gap-8 @2xl:grid-cols-[1.12fr_0.98fr] @4xl:gap-12">
+        <div className="min-w-0">
+          <div
+            style={{ ['--stagger' as string]: '0ms' }}
+            className="slide-stagger inline-flex items-center gap-2.5 rounded-full bg-white/90 py-1.5 pr-4 pl-2 text-xs font-bold tracking-wide text-brand-800 shadow-xs ring-1 ring-brand-200/80 backdrop-blur-xs @4xl:text-[13px]"
+          >
             <img src={LOGO_MARK_SVG} alt="" width={22} height={22} className="h-5.5 w-5.5 shrink-0" />
             <span>{slide.eyebrow}</span>
           </div>
 
           <h1
             tabIndex={-1}
-            className="mt-5 font-display text-[2.2rem] leading-[1.08] font-extrabold tracking-tight text-ink outline-none @2xl:text-[2.75rem] @4xl:text-[3.4rem]"
+            style={{ ['--stagger' as string]: '55ms' }}
+            className="slide-stagger mt-5 font-display text-[2.2rem] leading-[1.08] font-extrabold tracking-tight text-ink outline-none @2xl:text-[2.75rem] @4xl:text-[3.4rem]"
           >
             {slide.title}
           </h1>
 
-          <div className="mt-4 inline-flex items-center gap-2.5 rounded-xl border-l-4 border-accent bg-accent-50/90 px-4 py-2 ring-1 ring-accent/25">
+          <div
+            style={{ ['--stagger' as string]: '110ms' }}
+            className="slide-stagger mt-4 inline-flex items-center gap-2.5 rounded-xl border-l-4 border-accent bg-linear-to-r from-accent-50/95 to-white/90 px-4 py-2 shadow-2xs ring-1 ring-accent/30"
+          >
             <span className="font-display text-base font-extrabold tracking-tight text-accent-800 @4xl:text-lg">
               {slide.tagline}
             </span>
           </div>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/80 @4xl:text-[1.2rem] @4xl:leading-[1.5]">
+          <p
+            style={{ ['--stagger' as string]: '165ms' }}
+            className="slide-stagger mt-4 max-w-xl text-base leading-relaxed text-ink/80 @4xl:text-[1.2rem] @4xl:leading-[1.5]"
+          >
             {slide.subtitle}
           </p>
 
-          <div className="mt-7 flex items-center gap-3 border-t border-brand-200/70 pt-4">
+          <div
+            style={{ ['--stagger' as string]: '220ms' }}
+            className="slide-stagger mt-7 flex items-center gap-3 border-t border-brand-200/70 pt-4"
+          >
             <span aria-hidden className="h-2 w-2 rounded-full bg-leaf" />
             <p className="text-xs font-semibold text-brand-700 @4xl:text-sm">{slide.partnerLine}</p>
           </div>
         </div>
 
-        <div className="slide-stagger flex flex-col items-center gap-3" style={{ ['--stagger' as string]: '100ms' }}>
-          <div className="w-full rounded-3xl bg-white/75 p-4 shadow-sm ring-1 ring-brand-200/60 backdrop-blur-xs">
+        <div className="slide-stagger flex flex-col items-center gap-3" style={{ ['--stagger' as string]: '140ms' }}>
+          <div className="relative w-full overflow-hidden rounded-3xl bg-white/75 p-5 shadow-xl shadow-brand-900/6 ring-1 ring-white/90 backdrop-blur-md">
+            <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-linear-to-r from-sky via-accent to-coral opacity-80" />
             <EinzoDiagram venn={slide.venn} />
           </div>
           {slide.schoolPhoto && (

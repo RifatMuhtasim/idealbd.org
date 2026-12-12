@@ -297,7 +297,7 @@ const enSlides: SlideTuple = [
   {
     kind: 'cover',
     menuTitle: 'The Promise',
-    eyebrow: 'Admission Open 2027 · Play to Class 5',
+    eyebrow: 'Admission Open 2027 · Play to Class 6',
     title: 'Future Thinkers: The Next Einzo Project',
     tagline: 'Einzo = Einstein × Picasso',
     subtitle: 'Give your child a mind that thinks like a scientist and creates like an artist.',
@@ -603,7 +603,7 @@ const enSlides: SlideTuple = [
       {
         icon: 'school',
         title: 'Teacher-guided learning',
-        text: 'Warm, disciplined classrooms from Play to Class 5.',
+        text: 'Warm, disciplined classrooms from Play to Class 6.',
       },
       {
         icon: 'target',
@@ -686,8 +686,8 @@ const enSlides: SlideTuple = [
   {
     kind: 'cta',
     menuTitle: 'Admission 2027',
-    eyebrow: 'Admission Open 2027 · Play to Class 5',
-    title: 'Admission Open: Play to Class 5',
+    eyebrow: 'Admission Open 2027 · Play to Class 6',
+    title: 'Admission Open: Play to Class 6',
     headline: 'Give your child a Future Thinker start in 2027.',
     closingMessage: "Every child has a unique way of learning. Let's help them discover it.",
     primaryCta: 'Apply Online',
@@ -702,7 +702,7 @@ const bnSlides: SlideTuple = [
   {
     kind: 'cover',
     menuTitle: 'আমাদের প্রতিশ্রুতি',
-    eyebrow: '২০২৭ শিক্ষাবর্ষে ভর্তি চলছে · Play থেকে Class 5',
+    eyebrow: '২০২৭ শিক্ষাবর্ষে ভর্তি চলছে · Play থেকে Class 6',
     title: 'Future Thinkers: The Next Einzo Project',
     tagline: 'Einzo = আইনস্টাইন × পিকাসো',
     subtitle: 'আপনার সন্তানকে গড়ে তুলুন এমনভাবে, যেন সে ভাবে একজন Scientist-এর মতো, আর তৈরি করে একজন Artist-এর মতো।',
@@ -1008,7 +1008,7 @@ const bnSlides: SlideTuple = [
       {
         icon: 'school',
         title: 'Teacher-led Learning',
-        text: 'Play থেকে Class 5 পর্যন্ত যত্ন ও শৃঙ্খলায় Class পরিচালনা।',
+        text: 'Play থেকে Class 6 পর্যন্ত যত্ন ও শৃঙ্খলায় Class পরিচালনা।',
       },
       {
         icon: 'target',
@@ -1091,8 +1091,8 @@ const bnSlides: SlideTuple = [
   {
     kind: 'cta',
     menuTitle: 'Admission 2027',
-    eyebrow: '২০২৭ শিক্ষাবর্ষে ভর্তি চলছে · Play থেকে Class 5',
-    title: 'Admission Open: Play থেকে Class 5',
+    eyebrow: '২০২৭ শিক্ষাবর্ষে ভর্তি চলছে · Play থেকে Class 6',
+    title: 'Admission Open: Play থেকে Class 6',
     headline: '২০২৭ সালে আপনার সন্তানের Future Thinker হয়ে ওঠার যাত্রা শুরু হোক।',
     closingMessage: 'প্রতিটি শিশুর শেখার ধরন আলাদা। আসুন, একসঙ্গে তার আগ্রহ ও সম্ভাবনা আবিষ্কার করি।',
     primaryCta: 'Apply Online',

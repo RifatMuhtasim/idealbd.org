@@ -37,7 +37,7 @@ export function SakibAvatar({ className, size = 48 }: { className?: string; size
   )
 }
 
-/** Slide 1 & Page Hero: Einzo = Einstein × Picasso Venn diagram with refined geometry and subtle motion. */
+/** Slide 1 & Page Hero: Einzo = Einstein × Picasso Venn diagram with precision orbital geometry and layered motion. */
 export function EinzoDiagram({ venn, className }: { venn: CoverSlide['venn']; className?: string }) {
   return (
     <div className={cx('relative mx-auto w-full max-w-[460px]', className)}>
@@ -49,87 +49,119 @@ export function EinzoDiagram({ venn, className }: { venn: CoverSlide['venn']; cl
       >
         <defs>
           <radialGradient id="einzo-sky" cx="34%" cy="38%" r="68%">
-            <stop offset="0%" stopColor="#4cc9f0" stopOpacity="0.32" />
-            <stop offset="65%" stopColor="#4cc9f0" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#4cc9f0" stopOpacity="0.04" />
+            <stop offset="0%" stopColor="#4cc9f0" stopOpacity="0.34" />
+            <stop offset="60%" stopColor="#4cc9f0" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#4cc9f0" stopOpacity="0.03" />
           </radialGradient>
           <radialGradient id="einzo-coral" cx="66%" cy="38%" r="68%">
             <stop offset="0%" stopColor="#ff6b6b" stopOpacity="0.28" />
-            <stop offset="65%" stopColor="#ffc93c" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#ffc93c" stopOpacity="0.04" />
+            <stop offset="60%" stopColor="#ffc93c" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#ffc93c" stopOpacity="0.03" />
           </radialGradient>
           <radialGradient id="einzo-core-halo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#e0a93b" stopOpacity="0.28" />
+            <stop offset="0%" stopColor="#e0a93b" stopOpacity="0.38" />
+            <stop offset="55%" stopColor="#4cc9f0" stopOpacity="0.14" />
             <stop offset="100%" stopColor="#e0a93b" stopOpacity="0" />
           </radialGradient>
-          <filter id="einzo-medallion-shadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#1d1e26" floodOpacity="0.1" />
+          <linearGradient id="einzo-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#4cc9f0" />
+            <stop offset="50%" stopColor="#e0a93b" />
+            <stop offset="100%" stopColor="#ff6b6b" />
+          </linearGradient>
+          <linearGradient id="einzo-brush-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#ff6b6b" />
+            <stop offset="50%" stopColor="#e0a93b" />
+            <stop offset="100%" stopColor="#52b788" />
+          </linearGradient>
+          <filter id="einzo-medallion-shadow" x="-35%" y="-35%" width="170%" height="170%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#1d1e26" floodOpacity="0.14" />
           </filter>
         </defs>
 
-        {/* Subtle rotating outer orbital halo */}
+        {/* Outer counter-rotating precision orbital rings */}
         <circle
           cx="230"
           cy="145"
-          r="146"
+          r="148"
           fill="none"
-          className="einzo-orbit-spin stroke-brand-300/60"
-          strokeDasharray="3 9"
+          className="einzo-orbit-spin stroke-brand-300/65"
+          strokeDasharray="2 8"
+          strokeWidth="1.4"
+        />
+        <circle
+          cx="230"
+          cy="145"
+          r="134"
+          fill="none"
+          className="einzo-orbit-ccw stroke-accent/35"
+          strokeDasharray="14 10 2 10"
           strokeWidth="1.2"
         />
-        <circle cx="230" cy="145" r="132" fill="none" className="stroke-brand-200/45" strokeWidth="1" />
 
-        {/* Left circle: Scientist (Einstein) */}
-        <g className="animate-einzo-float-a">
-          <circle cx="162" cy="145" r="114" fill="url(#einzo-sky)" className="stroke-sky/90" strokeWidth="2.2" />
-          <g className="stroke-brand-800" fill="none" strokeWidth="2" transform="translate(102 145)">
-            <ellipse cx="0" cy="0" rx="28" ry="10.5" />
-            <ellipse cx="0" cy="0" rx="28" ry="10.5" transform="rotate(60)" />
-            <ellipse cx="0" cy="0" rx="28" ry="10.5" transform="rotate(-60)" />
-            <circle cx="0" cy="0" r="4.5" className="fill-sky stroke-brand-800" strokeWidth="1.5" />
+        {/* Geometrically anchored Venn synthesis */}
+        <g className="einzo-venn-breathe">
+          {/* Left circle: Scientist (Einstein) */}
+          <circle cx="162" cy="145" r="112" fill="url(#einzo-sky)" className="stroke-sky/90" strokeWidth="2.2" />
+          <circle cx="162" cy="145" r="105" fill="none" className="stroke-sky/25" strokeWidth="1" strokeDasharray="4 6" />
+
+          {/* Rotating precision atom */}
+          <g transform="translate(102 145)">
+            <g className="einzo-atom-spin">
+              <ellipse cx="0" cy="0" rx="28" ry="10.5" fill="none" className="stroke-brand-800/90" strokeWidth="1.8" />
+              <ellipse cx="0" cy="0" rx="28" ry="10.5" fill="none" className="stroke-brand-800/90" strokeWidth="1.8" transform="rotate(60)" />
+              <ellipse cx="0" cy="0" rx="28" ry="10.5" fill="none" className="stroke-brand-800/90" strokeWidth="1.8" transform="rotate(-60)" />
+              {/* Orbiting electrons */}
+              <circle cx="28" cy="0" r="2.8" className="fill-sky stroke-white" strokeWidth="0.8" />
+              <circle cx="-14" cy="24.2" r="2.6" className="fill-accent stroke-white" strokeWidth="0.8" />
+            </g>
+            <circle cx="0" cy="0" r="5.5" className="fill-sky stroke-brand-800" strokeWidth="1.6" />
           </g>
+
           {/* Curiosity sparks */}
-          <circle cx="128" cy="80" r="4" className="fill-sky" />
-          <circle cx="90" cy="96" r="2.5" className="fill-brand-500" />
-          <path d="M100 198 L108 198 M104 194 L104 202" className="stroke-brand-700" strokeWidth="1.8" strokeLinecap="round" />
-        </g>
+          <circle cx="132" cy="78" r="3.5" className="einzo-sparkle-twinkle fill-sky" />
+          <circle cx="88" cy="96" r="2.2" className="fill-brand-500/80" />
+          <path d="M98 198 L106 198 M102 194 L102 202" className="stroke-brand-700/80" strokeWidth="1.8" strokeLinecap="round" />
 
-        {/* Right circle: Artist (Picasso) */}
-        <g className="animate-einzo-float-b">
-          <circle cx="298" cy="145" r="114" fill="url(#einzo-coral)" className="stroke-coral/90" strokeWidth="2.2" />
+          {/* Right circle: Artist (Picasso) */}
+          <circle cx="298" cy="145" r="112" fill="url(#einzo-coral)" className="stroke-coral/90" strokeWidth="2.2" />
+          <circle cx="298" cy="145" r="105" fill="none" className="stroke-coral/25" strokeWidth="1" strokeDasharray="4 6" />
+
+          {/* Expressive brush ribbon & color palette */}
           <g transform="translate(358 145)">
-            <path d="M-24 14 C -10 -14, 10 18, 24 -12" className="stroke-brand-800" strokeWidth="4.2" fill="none" strokeLinecap="round" />
-            <circle cx="-16" cy="-16" r="5" className="fill-sun" />
-            <circle cx="0" cy="-22" r="5" className="fill-coral" />
-            <circle cx="16" cy="-16" r="5" className="fill-leaf" />
+            <circle cx="0" cy="-6" r="24" className="fill-white/45" />
+            <path d="M-24 14 C -10 -14, 10 18, 24 -12" stroke="url(#einzo-brush-grad)" strokeWidth="4.6" fill="none" strokeLinecap="round" />
+            <circle cx="-15" cy="-16" r="5" className="fill-sun stroke-white" strokeWidth="1.2" />
+            <circle cx="0" cy="-22" r="5" className="fill-coral stroke-white" strokeWidth="1.2" />
+            <circle cx="15" cy="-16" r="5" className="fill-leaf stroke-white" strokeWidth="1.2" />
           </g>
-          {/* 4-point creative star */}
+
+          {/* Twinkling 4-point creative stars */}
           <path
-            d="M336 78 L339 85 L346 88 L339 91 L336 98 L333 91 L326 88 L333 85 Z"
-            className="fill-accent"
+            d="M334 76 L337 83 L344 86 L337 89 L334 96 L331 89 L324 86 L331 83 Z"
+            className="einzo-sparkle-twinkle fill-accent"
           />
-          <circle cx="362" cy="198" r="3" className="fill-coral/70" />
+          <circle cx="364" cy="198" r="2.8" className="fill-coral/75" />
         </g>
 
-        {/* Center intersection medallion */}
-        <circle cx="230" cy="145" r="66" fill="url(#einzo-core-halo)" />
+        {/* Center intersection medallion with pulsing radiance */}
+        <circle cx="230" cy="145" r="72" fill="url(#einzo-core-halo)" className="einzo-core-radiance" />
         <g filter="url(#einzo-medallion-shadow)">
-          <circle cx="230" cy="145" r="48" className="fill-white stroke-brand-800" strokeWidth="2.4" />
+          <circle cx="230" cy="145" r="49" fill="white" stroke="url(#einzo-ring-grad)" strokeWidth="2.8" />
         </g>
-        <circle cx="230" cy="145" r="41" fill="none" className="stroke-accent/85" strokeWidth="1.6" strokeDasharray="3 3" />
-        <text x="230" y="152" textAnchor="middle" className="fill-ink font-display text-[22px] font-extrabold tracking-tight">
+        <circle cx="230" cy="145" r="41.5" fill="none" className="stroke-accent/70" strokeWidth="1.4" strokeDasharray="3 3" />
+        <text x="230" y="152.5" textAnchor="middle" className="fill-ink font-display text-[22px] font-extrabold tracking-tight">
           {venn.center}
         </text>
       </svg>
 
-      {/* Borderless editorial labels below so English and Bangla wrap cleanly without clipping */}
-      <div className="mt-2 grid grid-cols-2 gap-3 text-center">
+      {/* Clean editorial labels below so English and Bangla wrap cleanly without clipping */}
+      <div className="mt-2.5 grid grid-cols-2 gap-3 text-center">
         <div className="flex items-center justify-center gap-2 rounded-xl bg-sky/10 px-3 py-1.5 ring-1 ring-sky/25">
-          <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-sky" />
+          <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-sky shadow-2xs" />
           <p className="text-xs font-bold text-brand-900 sm:text-sm">{venn.science}</p>
         </div>
         <div className="flex items-center justify-center gap-2 rounded-xl bg-coral/10 px-3 py-1.5 ring-1 ring-coral/25">
-          <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-coral" />
+          <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-coral shadow-2xs" />
           <p className="text-xs font-bold text-brand-900 sm:text-sm">{venn.art}</p>
         </div>
       </div>
