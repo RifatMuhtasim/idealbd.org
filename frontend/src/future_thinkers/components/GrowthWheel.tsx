@@ -1,7 +1,7 @@
 import { Check, Printer, RefreshCw, ScanLine } from 'lucide-react'
 import { cx } from '../../components/ui/cx'
 import type { AtomicStorySlide, WheelStep, WheelStepId } from '../slides'
-import { AyaanAvatar } from './illustrations'
+import { SakibAvatar } from './illustrations'
 import { DeckIconBadge } from './SlideFrame'
 import { TINTS } from './tints'
 
@@ -114,7 +114,7 @@ function WheelStepRow({ step, index }: { step: WheelStep; index: number }) {
           </div>
           <StepMicroVisual id={step.id} label={step.vignetteLabel} />
         </div>
-        <p className="mt-0.5 text-xs leading-[1.35] text-ink/85">{step.ayaanStory}</p>
+        <p className="mt-0.5 text-xs leading-[1.35] text-ink/85">{step.sakibStory}</p>
       </div>
     </article>
   )
@@ -242,7 +242,7 @@ function CircularWheelCore({ slide, className }: { slide: AtomicStorySlide; clas
             )
           })}
 
-          {/* Centre focal element: 1% GROWTH (no Ayaan class name) */}
+          {/* Centre focal element: 1% GROWTH */}
           <div className="growth-core-pulse absolute top-1/2 left-1/2 z-10 flex h-[43%] w-[43%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-white p-2 text-center ring-2 ring-accent/70">
             <p className="font-display text-[1.9rem] leading-none font-extrabold text-ink @4xl:text-[2.15rem]">
               {slide.center.percent}
@@ -267,17 +267,17 @@ function CircularWheelCore({ slide, className }: { slide: AtomicStorySlide; clas
 }
 
 /**
- * Slide 5 — The 1% Growth Wheel (Ayaan's continuous learning journey).
+ * Slide 5 — The 1% Growth Wheel (Sakib's continuous learning journey).
  * Left side: prominent animated 1% Growth Wheel with step titles on every node.
- * Right side: detailed Ayaan story descriptions for each of the five steps.
+ * Right side: detailed Sakib story descriptions for each of the five steps.
  */
 export function GrowthWheel({ slide }: { slide: AtomicStorySlide }) {
   return (
-    <div className="flex flex-1 flex-col justify-center gap-2.5">
-      {/* Top story context bar with Ayaan */}
+    <div className="flex flex-1 flex-col justify-center gap-3.5">
+      {/* Top story context bar with Sakib */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <AyaanAvatar size={34} />
+          <SakibAvatar size={36} />
           <p className="text-sm leading-snug text-ink/85 @4xl:text-[15px]">{slide.subtitle}</p>
         </div>
         <span className="inline-flex items-center rounded-full bg-sun/20 px-3 py-0.5 text-xs font-semibold text-accent-800 ring-1 ring-sun/50">
@@ -286,34 +286,16 @@ export function GrowthWheel({ slide }: { slide: AtomicStorySlide }) {
       </div>
 
       {/* Main 2-column composition: Growth Wheel on Left, Descriptions on Right */}
-      <div className="grid items-center gap-5 @4xl:grid-cols-[410px_1fr] @4xl:gap-6">
+      <div className="grid items-center gap-6 @4xl:grid-cols-[420px_1fr] @4xl:gap-8">
         <div className="flex justify-center px-6 py-2 @4xl:px-4">
-          <CircularWheelCore slide={slide} className="w-full max-w-[300px] sm:max-w-[330px] @4xl:max-w-[348px]" />
+          <CircularWheelCore slide={slide} className="w-full max-w-[310px] sm:max-w-[340px] @4xl:max-w-[365px]" />
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2.5">
           {slide.steps.map((step, i) => (
             <WheelStepRow key={step.id} step={step} index={i} />
           ))}
         </div>
-      </div>
-
-      {/* Continuous loop summary & non-guarantee philosophy note */}
-      <div className="flex flex-col gap-1.5 rounded-2xl bg-brand-50/85 px-3.5 py-1.5 ring-1 ring-brand-200/85 @4xl:flex-row @4xl:items-center @4xl:justify-between">
-        <div className="min-w-0 flex-1">
-          <p className="text-[11.5px] leading-snug font-medium text-ink/90">{slide.loopSummary}</p>
-          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-bold text-brand-700">
-            {slide.loopChain.map((item, idx) => (
-              <span key={`${item}-${idx}`} className="inline-flex items-center gap-1.5">
-                <span className={idx === slide.loopChain.length - 1 ? 'text-accent-800' : undefined}>{item}</span>
-                {idx < slide.loopChain.length - 1 && <span aria-hidden>→</span>}
-              </span>
-            ))}
-          </p>
-        </div>
-        <p className="shrink-0 rounded-xl bg-white px-2.5 py-1 text-[11px] leading-snug font-semibold text-brand-700 ring-1 ring-brand-200 @4xl:max-w-56">
-          {slide.center.philosophyNote}
-        </p>
       </div>
     </div>
   )

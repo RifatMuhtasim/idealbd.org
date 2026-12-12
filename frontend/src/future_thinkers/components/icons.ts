@@ -1,4 +1,5 @@
 import {
+  Bell,
   BookOpen,
   Brain,
   BrainCircuit,
@@ -38,6 +39,7 @@ import type { DeckIcon } from '../slides'
 
 /** Maps DeckIcon keys to Lucide icons (icons only, never emojis). */
 export const DECK_ICONS: Record<DeckIcon, LucideIcon> = {
+  bell: Bell,
   book: BookOpen,
   brain: Brain,
   brainCircuit: BrainCircuit,

@@ -96,7 +96,7 @@ const en = {
       'Ideal Kindergarten School × Tablab Research: how Future Thinkers helps children think like scientists and create like artists. Explore the 2027 pilot policies and admission for Play to Class 5.',
     futureThinkersDeckTitle: 'Presentation | Future Thinkers | Ideal Kindergarten School',
     futureThinkersDeckDescription:
-      'The Future Thinkers parent presentation in 9 slides: why learning needs balance, Ayaan’s journey, the five pillars, research foundations, and 2027 admission at Ideal Kindergarten School.',
+      'The Future Thinkers parent presentation in 9 slides: why learning needs balance, Sakib’s journey, the five pillars, research foundations, and 2027 admission at Ideal Kindergarten School.',
   },
   school: {
     name: 'Ideal Kindergarten School',
@@ -574,7 +574,7 @@ const en = {
       title: "Let's start with your child",
       subtitle: 'A few quick details, then a fun 2-minute activity for your child.',
       nameLabel: "Student's name",
-      namePlaceholder: 'e.g. Ayaan Rahman',
+      namePlaceholder: 'e.g. Sakib Rahman',
       nameError: 'Please enter a name using letters (2–60 characters).',
       classLabel: 'Class for admission',
       classError: 'Please choose a class.',
@@ -788,7 +788,7 @@ const bn: Content = {
       'আইডিয়াল কিন্ডারগার্টেন স্কুল × Tablab Research: প্রতিটি শিশু যেন বিজ্ঞানীর মতো ভাবে আর শিল্পীর মতো সৃষ্টি করে। জানুন ২০২৭ সালের পাইলট কর্মসূচি ও প্লে থেকে পঞ্চম শ্রেণিতে ভর্তির তথ্য।',
     futureThinkersDeckTitle: 'উপস্থাপনা | ফিউচার থিংকার্স | আইডিয়াল কিন্ডারগার্টেন স্কুল',
     futureThinkersDeckDescription:
-      'অভিভাবকদের জন্য ৯টি স্লাইডে ফিউচার থিংকার্স উপস্থাপনা: শেখায় ভারসাম্যের প্রয়োজন, আয়ানের গল্প, পাঁচটি স্তম্ভ, গবেষণার ভিত্তি ও ২০২৭ শিক্ষাবর্ষে ভর্তি।',
+      'অভিভাবকদের জন্য ৯টি স্লাইডে ফিউচার থিংকার্স উপস্থাপনা: শেখায় ভারসাম্যের প্রয়োজন, সাকিবের গল্প, পাঁচটি স্তম্ভ, গবেষণার ভিত্তি ও ২০২৭ শিক্ষাবর্ষে ভর্তি।',
   },
   school: {
     name: 'আইডিয়াল কিন্ডারগার্টেন স্কুল',
@@ -1247,7 +1247,7 @@ const bn: Content = {
       title: 'চলুন, আপনার সন্তানকে দিয়ে শুরু করি',
       subtitle: 'কয়েকটি সহজ তথ্য, তারপর সন্তানের জন্য ২ মিনিটের একটি মজার খেলা।',
       nameLabel: 'Student-এর নাম',
-      namePlaceholder: 'যেমন: আয়ান রহমান',
+      namePlaceholder: 'যেমন: সাকিব রহমান',
       nameError: 'অক্ষর ব্যবহার করে নাম লিখুন (২–৬০ অক্ষর)।',
       classLabel: 'যে Class-এ ভর্তি হতে চায়',
       classError: 'একটি Class Select করুন।',

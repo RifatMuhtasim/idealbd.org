@@ -483,6 +483,89 @@ html.menu-open body {
   animation: growth-return-glow 4.4s ease-in-out infinite;
 }
 
+/* Slide 1 & Slide 2 bespoke SVG ambient animations (honours prefers-reduced-motion below). */
+@keyframes einzo-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes classroom-pace-fast {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  45% {
+    transform: translateY(-4px) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes classroom-pace-slow {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-3px) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes classroom-sparkle {
+  0%,
+  100% {
+    transform: scale(0.92) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes classroom-attention-arc {
+  0%,
+  100% {
+    stroke-opacity: 0.25;
+  }
+  50% {
+    stroke-opacity: 0.75;
+  }
+}
+
+.einzo-orbit-spin {
+  transform-origin: 230px 145px;
+  animation: einzo-orbit-spin 36s linear infinite;
+}
+
+.classroom-pace-fast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: classroom-pace-fast 2.2s ease-in-out infinite;
+}
+
+.classroom-pace-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: classroom-pace-slow 3.8s ease-in-out infinite;
+}
+
+.classroom-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: classroom-sparkle 3s ease-in-out infinite;
+}
+
+.classroom-attention-arc {
+  animation: classroom-attention-arc 3.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide-stagger,
   .slide-draw-curve,
@@ -498,7 +581,12 @@ html.menu-open body {
   .growth-path-trace,
   .growth-step-badge,
   .growth-step-card,
-  .growth-return-glow {
+  .growth-return-glow,
+  .einzo-orbit-spin,
+  .classroom-pace-fast,
+  .classroom-pace-slow,
+  .classroom-sparkle,
+  .classroom-attention-arc {
     animation: none !important;
     transition: none !important;
     transform: none !important;

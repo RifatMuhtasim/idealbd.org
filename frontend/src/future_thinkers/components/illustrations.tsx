@@ -2,10 +2,10 @@ import { cx } from '../../components/ui/cx'
 import type { CoverSlide, PillarItem } from '../slides'
 
 /**
- * Shared Ayaan character portrait used across slides so the child stays visually consistent
+ * Shared Sakib character portrait used across slides so the child stays visually consistent
  * (warm hair sweep, collared white school shirt with slate vest/trim).
  */
-export function AyaanAvatar({ className, size = 48 }: { className?: string; size?: number }) {
+export function SakibAvatar({ className, size = 48 }: { className?: string; size?: number }) {
   return (
     <svg
       viewBox="0 0 64 64"
@@ -37,149 +37,214 @@ export function AyaanAvatar({ className, size = 48 }: { className?: string; size
   )
 }
 
-/** Slide 1 & Page Hero: Einzo = Einstein × Picasso Venn illustration with subtle floating motion. */
+/** Slide 1 & Page Hero: Einzo = Einstein × Picasso Venn diagram with refined geometry and subtle motion. */
 export function EinzoDiagram({ venn, className }: { venn: CoverSlide['venn']; className?: string }) {
   return (
-    <div className={cx('relative mx-auto w-full max-w-[440px]', className)}>
+    <div className={cx('relative mx-auto w-full max-w-[460px]', className)}>
       <svg
-        viewBox="0 0 460 330"
+        viewBox="0 0 460 305"
         role="img"
         aria-label={`${venn.science} × ${venn.art} = ${venn.center}`}
         className="h-auto w-full overflow-visible"
       >
         <defs>
-          <radialGradient id="einzo-sky" cx="35%" cy="40%" r="65%">
-            <stop offset="0%" stopColor="#4cc9f0" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="#4cc9f0" stopOpacity="0.08" />
+          <radialGradient id="einzo-sky" cx="34%" cy="38%" r="68%">
+            <stop offset="0%" stopColor="#4cc9f0" stopOpacity="0.32" />
+            <stop offset="65%" stopColor="#4cc9f0" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#4cc9f0" stopOpacity="0.04" />
           </radialGradient>
-          <radialGradient id="einzo-coral" cx="65%" cy="40%" r="65%">
-            <stop offset="0%" stopColor="#ff6b6b" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#ffc93c" stopOpacity="0.1" />
+          <radialGradient id="einzo-coral" cx="66%" cy="38%" r="68%">
+            <stop offset="0%" stopColor="#ff6b6b" stopOpacity="0.28" />
+            <stop offset="65%" stopColor="#ffc93c" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#ffc93c" stopOpacity="0.04" />
           </radialGradient>
+          <radialGradient id="einzo-core-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#e0a93b" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#e0a93b" stopOpacity="0" />
+          </radialGradient>
+          <filter id="einzo-medallion-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#1d1e26" floodOpacity="0.1" />
+          </filter>
         </defs>
 
-        {/* Subtle orbit halo */}
-        <circle cx="230" cy="145" r="142" fill="none" className="stroke-brand-200" strokeDasharray="4 6" strokeWidth="1.2" />
+        {/* Subtle rotating outer orbital halo */}
+        <circle
+          cx="230"
+          cy="145"
+          r="146"
+          fill="none"
+          className="einzo-orbit-spin stroke-brand-300/70"
+          strokeDasharray="4 8"
+          strokeWidth="1.2"
+        />
+        <circle cx="230" cy="145" r="132" fill="none" className="stroke-brand-200/50" strokeWidth="1" />
 
-        {/* Left circle: Scientist */}
+        {/* Left circle: Scientist (Einstein) */}
         <g className="animate-einzo-float-a">
-          <circle cx="164" cy="145" r="112" fill="url(#einzo-sky)" className="stroke-sky" strokeWidth="2.2" />
-          <g className="stroke-brand-800" fill="none" strokeWidth="2" transform="translate(106 145)">
+          <circle cx="162" cy="145" r="114" fill="url(#einzo-sky)" className="stroke-sky/85" strokeWidth="2.2" />
+          <g className="stroke-brand-800" fill="none" strokeWidth="2" transform="translate(102 145)">
             <ellipse cx="0" cy="0" rx="28" ry="10.5" />
             <ellipse cx="0" cy="0" rx="28" ry="10.5" transform="rotate(60)" />
             <ellipse cx="0" cy="0" rx="28" ry="10.5" transform="rotate(-60)" />
-            <circle cx="0" cy="0" r="4" className="fill-brand-800" />
+            <circle cx="0" cy="0" r="4.5" className="fill-sky stroke-brand-800" strokeWidth="1.5" />
           </g>
-          {/* Small question spark */}
-          <circle cx="128" cy="84" r="4" className="fill-sky" />
-          <circle cx="94" cy="100" r="2.5" className="fill-brand-500" />
+          {/* Curiosity sparks */}
+          <circle cx="128" cy="80" r="4" className="fill-sky" />
+          <circle cx="90" cy="96" r="2.5" className="fill-brand-500" />
+          <path d="M100 198 L108 198 M104 194 L104 202" className="stroke-brand-700" strokeWidth="1.8" strokeLinecap="round" />
         </g>
 
-        {/* Right circle: Artist */}
+        {/* Right circle: Artist (Picasso) */}
         <g className="animate-einzo-float-b">
-          <circle cx="296" cy="145" r="112" fill="url(#einzo-coral)" className="stroke-coral" strokeWidth="2.2" />
-          <g transform="translate(352 145)">
-            <path d="M-24 14 C -10 -14, 10 18, 24 -12" className="stroke-brand-800" strokeWidth="4.5" fill="none" strokeLinecap="round" />
+          <circle cx="298" cy="145" r="114" fill="url(#einzo-coral)" className="stroke-coral/85" strokeWidth="2.2" />
+          <g transform="translate(358 145)">
+            <path d="M-24 14 C -10 -14, 10 18, 24 -12" className="stroke-brand-800" strokeWidth="4.2" fill="none" strokeLinecap="round" />
             <circle cx="-16" cy="-16" r="5" className="fill-sun" />
             <circle cx="0" cy="-22" r="5" className="fill-coral" />
             <circle cx="16" cy="-16" r="5" className="fill-leaf" />
           </g>
+          {/* 4-point creative star */}
           <path
-            d="M332 82 L335 89 L342 92 L335 95 L332 102 L329 95 L322 92 L329 89 Z"
+            d="M336 78 L339 85 L346 88 L339 91 L336 98 L333 91 L326 88 L333 85 Z"
             className="fill-accent"
           />
+          <circle cx="362" cy="198" r="3" className="fill-coral/70" />
         </g>
 
         {/* Center intersection medallion */}
-        <circle cx="230" cy="145" r="46" className="fill-white stroke-brand-700" strokeWidth="2.4" />
-        <circle cx="230" cy="145" r="39" fill="none" className="stroke-accent/70" strokeWidth="1.5" strokeDasharray="3 3" />
-        <text x="230" y="152" textAnchor="middle" className="fill-ink font-display text-[21px] font-extrabold">
+        <circle cx="230" cy="145" r="64" fill="url(#einzo-core-halo)" />
+        <g filter="url(#einzo-medallion-shadow)">
+          <circle cx="230" cy="145" r="47" className="fill-white stroke-brand-700" strokeWidth="2.4" />
+        </g>
+        <circle cx="230" cy="145" r="40" fill="none" className="stroke-accent/80" strokeWidth="1.5" strokeDasharray="3 3" />
+        <text x="230" y="152" textAnchor="middle" className="fill-ink font-display text-[22px] font-extrabold">
           {venn.center}
         </text>
       </svg>
 
-      {/* HTML labels below so both English and Bangla wrap cleanly without clipping */}
-      <div className="mt-1 grid grid-cols-2 gap-3 text-center">
-        <div className="rounded-xl bg-sky/10 px-3 py-1.5 ring-1 ring-sky/30">
-          <p className="text-sm font-semibold text-brand-900">{venn.science}</p>
+      {/* Borderless editorial labels below so English and Bangla wrap cleanly without clipping */}
+      <div className="mt-1 grid grid-cols-2 gap-4 text-center">
+        <div className="flex items-center justify-center gap-2">
+          <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-sky" />
+          <p className="text-sm font-bold text-brand-900">{venn.science}</p>
         </div>
-        <div className="rounded-xl bg-coral/10 px-3 py-1.5 ring-1 ring-coral/30">
-          <p className="text-sm font-semibold text-brand-900">{venn.art}</p>
+        <div className="flex items-center justify-center gap-2">
+          <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-coral" />
+          <p className="text-sm font-bold text-brand-900">{venn.art}</p>
         </div>
       </div>
     </div>
   )
 }
 
-/** Slide 2: Warm, empathetic primary classroom scene (1 teacher with learners at different paces). */
+/** Slide 2: Bespoke animated SVG depicting one teacher and three learners at visibly different paces. */
 export function ClassroomChallengeSvg({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 420 270"
+      viewBox="0 0 440 290"
       aria-hidden
       className={cx('h-auto w-full', className)}
     >
       {/* Classroom wall & warm sunlit window */}
-      <rect x="8" y="8" width="404" height="254" rx="22" className="fill-surface stroke-brand-200" strokeWidth="1.5" />
-      <rect x="28" y="24" width="64" height="72" rx="10" className="fill-sky/15 stroke-brand-300" strokeWidth="1.5" />
-      <line x1="60" y1="24" x2="60" y2="96" className="stroke-brand-200" strokeWidth="1.2" />
-      <line x1="28" y1="60" x2="92" y2="60" className="stroke-brand-200" strokeWidth="1.2" />
+      <rect x="8" y="8" width="424" height="274" rx="24" className="fill-surface stroke-brand-200" strokeWidth="1.5" />
+      <rect x="26" y="24" width="66" height="76" rx="10" className="fill-sky/15 stroke-brand-300" strokeWidth="1.5" />
+      <line x1="59" y1="24" x2="59" y2="100" className="stroke-brand-200" strokeWidth="1.2" />
+      <line x1="26" y1="62" x2="92" y2="62" className="stroke-brand-200" strokeWidth="1.2" />
 
       {/* Chalkboard / whiteboard */}
-      <rect x="114" y="24" width="212" height="84" rx="10" className="fill-brand-800 stroke-brand-700" strokeWidth="2" />
-      <line x1="134" y1="50" x2="220" y2="50" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="3" strokeLinecap="round" />
-      <line x1="134" y1="68" x2="196" y2="68" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" />
-      <rect x="242" y="42" width="62" height="44" rx="6" fill="none" stroke="#ffc93c" strokeOpacity="0.75" strokeWidth="2" />
-      <path d="M254 72 L268 56 L280 68 L294 52" fill="none" stroke="#52b788" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="112" y="24" width="222" height="86" rx="12" className="fill-brand-800 stroke-brand-700" strokeWidth="2" />
+      <line x1="134" y1="50" x2="226" y2="50" stroke="#ffffff" strokeOpacity="0.75" strokeWidth="3" strokeLinecap="round" />
+      <line x1="134" y1="69" x2="202" y2="69" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" />
+      <rect x="248" y="42" width="66" height="46" rx="6" fill="none" stroke="#ffc93c" strokeOpacity="0.75" strokeWidth="2" />
+      <path d="M260 74 L274 57 L286 69 L302 52" fill="none" stroke="#52b788" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* Subtle attention arcs radiating from teacher toward the 3 different-paced desks */}
+      <path
+        d="M352 126 Q240 120 96 160"
+        fill="none"
+        className="classroom-attention-arc stroke-sky/60"
+        strokeWidth="1.6"
+        strokeDasharray="4 4"
+      />
+      <path
+        d="M352 130 Q285 138 220 162"
+        fill="none"
+        className="classroom-attention-arc stroke-accent/70"
+        style={{ animationDelay: '0.5s' }}
+        strokeWidth="1.6"
+        strokeDasharray="4 4"
+      />
+      <path
+        d="M352 134 Q348 148 342 162"
+        fill="none"
+        className="classroom-attention-arc stroke-coral/60"
+        style={{ animationDelay: '1s' }}
+        strokeWidth="1.6"
+        strokeDasharray="4 4"
+      />
 
       {/* Caring teacher at front */}
-      <g transform="translate(348 76)">
-        <path d="M-18 52 C-16 32, -8 26, 0 26 C8 26, 16 32, 18 52 Z" className="fill-leaf-700" />
-        <circle cx="0" cy="14" r="11" fill="#f3c6a5" stroke="#1d1e26" strokeWidth="1.5" />
-        <path d="M-11 12 C-10 3, 10 3, 11 12 C6 8, -6 8, -11 12 Z" fill="#1d1e26" />
+      <g transform="translate(370 78)">
+        <path d="M-19 54 C-17 34, -9 27, 0 27 C9 27, 17 34, 19 54 Z" className="fill-leaf-700" />
+        <circle cx="0" cy="14" r="11.5" fill="#f3c6a5" stroke="#1d1e26" strokeWidth="1.5" />
+        <path d="M-11.5 12 C-10 3, 10 3, 11.5 12 C6 8, -6 8, -11.5 12 Z" fill="#1d1e26" />
         <circle cx="-3.5" cy="14" r="1.2" fill="#1d1e26" />
         <circle cx="3.5" cy="14" r="1.2" fill="#1d1e26" />
         <path d="M-3 18.5 Q0 21 3 18.5" fill="none" stroke="#1d1e26" strokeWidth="1.3" strokeLinecap="round" />
       </g>
 
       {/* Floor band */}
-      <rect x="10" y="220" width="400" height="40" rx="14" className="fill-brand-50" />
+      <rect x="10" y="236" width="420" height="44" rx="16" className="fill-brand-50" />
 
-      {/* Desk 1 (Left): Eager learner raising hand */}
-      <g transform="translate(86 154)">
-        <circle cx="0" cy="6" r="12" fill="#f6cfb2" stroke="#1d1e26" strokeWidth="1.5" />
-        <path d="M-12 5 C-11 -6, 11 -6, 12 5 Z" fill="#1d1e26" />
-        {/* Raised hand */}
-        <path d="M13 18 L22 -6" stroke="#f6cfb2" strokeWidth="5" strokeLinecap="round" />
-        <path d="M-16 36 C-15 22, 15 22, 16 36 Z" className="fill-sky" />
-        <rect x="-32" y="34" width="64" height="10" rx="4" className="fill-accent/60 stroke-brand-700" strokeWidth="1.4" />
-        {/* Thought badge: ! */}
-        <circle cx="24" cy="-22" r="11" className="fill-leaf-50 stroke-leaf" strokeWidth="1.4" />
-        <text x="24" y="-18" textAnchor="middle" className="fill-leaf-700 text-[12px] font-bold">!</text>
+      {/* Desk 1 (Left): Fast-paced eager learner raising hand */}
+      <g transform="translate(92 170)">
+        {/* Fast pace indicator bar */}
+        <rect x="-26" y="-38" width="52" height="5" rx="2.5" className="fill-brand-100" />
+        <rect x="-26" y="-38" width="44" height="5" rx="2.5" className="fill-leaf" />
+        <circle cx="0" cy="6" r="12.5" fill="#f6cfb2" stroke="#1d1e26" strokeWidth="1.5" />
+        <path d="M-12.5 5 C-11 -6, 11 -6, 12.5 5 Z" fill="#1d1e26" />
+        <path d="M13 18 L23 -7" stroke="#f6cfb2" strokeWidth="5" strokeLinecap="round" />
+        <path d="M-16 38 C-15 23, 15 23, 16 38 Z" className="fill-sky" />
+        <rect x="-34" y="36" width="68" height="11" rx="4" className="fill-accent/60 stroke-brand-700" strokeWidth="1.4" />
+        {/* Animated thought badge: ! */}
+        <g className="classroom-pace-fast">
+          <circle cx="26" cy="-22" r="12" className="fill-leaf-50 stroke-leaf" strokeWidth="1.6" />
+          <text x="26" y="-17.5" textAnchor="middle" className="fill-leaf-700 text-[13px] font-extrabold">!</text>
+        </g>
       </g>
 
-      {/* Desk 2 (Middle): Ayaan thinking quietly */}
-      <g transform="translate(210 156)">
-        <circle cx="0" cy="6" r="12" fill="#f6cfb2" stroke="#1d1e26" strokeWidth="1.5" />
-        <path d="M-12 5 C-11 -6, 11 -6, 12 5 C8 1, -4 1, -12 5 Z" fill="#1d1e26" />
-        <path d="M-16 36 C-15 22, 15 22, 16 36 Z" className="fill-brand-700" />
-        <rect x="-34" y="34" width="68" height="10" rx="4" className="fill-accent/60 stroke-brand-700" strokeWidth="1.4" />
-        <rect x="-14" y="29" width="28" height="6" rx="2" className="fill-white stroke-brand-400" strokeWidth="1" />
-        {/* Question bubble */}
-        <circle cx="22" cy="-20" r="12" className="fill-accent-50 stroke-accent" strokeWidth="1.4" />
-        <text x="22" y="-16" textAnchor="middle" className="fill-accent-800 text-[13px] font-bold">?</text>
+      {/* Desk 2 (Middle): Sakib thinking quietly — needs more time */}
+      <g transform="translate(220 172)">
+        {/* Slower pace indicator bar */}
+        <rect x="-26" y="-40" width="52" height="5" rx="2.5" className="fill-brand-100" />
+        <rect x="-26" y="-40" width="20" height="5" rx="2.5" className="fill-accent" />
+        <circle cx="0" cy="6" r="12.5" fill="#f6cfb2" stroke="#1d1e26" strokeWidth="1.5" />
+        <path d="M-12.5 5 C-11 -6, 11 -6, 12.5 5 C8 1, -4 1, -12.5 5 Z" fill="#1d1e26" />
+        <path d="M-16 38 C-15 23, 15 23, 16 38 Z" className="fill-brand-700" />
+        <rect x="-36" y="36" width="72" height="11" rx="4" className="fill-accent/60 stroke-brand-700" strokeWidth="1.4" />
+        <rect x="-15" y="31" width="30" height="6" rx="2" className="fill-white stroke-brand-400" strokeWidth="1" />
+        {/* Animated question bubble */}
+        <g className="classroom-pace-slow">
+          <circle cx="24" cy="-20" r="13" className="fill-accent-50 stroke-accent" strokeWidth="1.6" />
+          <text x="24" y="-15.5" textAnchor="middle" className="fill-accent-800 text-[14px] font-extrabold">?</text>
+        </g>
       </g>
 
-      {/* Desk 3 (Right): Creative learner */}
-      <g transform="translate(332 156)">
-        <circle cx="0" cy="6" r="12" fill="#f3c6a5" stroke="#1d1e26" strokeWidth="1.5" />
-        <path d="M-13 6 C-12 -7, 12 -7, 13 6 Z" fill="#1d1e26" />
-        <circle cx="-12" cy="10" r="4" fill="#1d1e26" />
-        <path d="M-16 36 C-15 22, 15 22, 16 36 Z" className="fill-coral/80" />
-        <rect x="-32" y="34" width="64" height="10" rx="4" className="fill-accent/60 stroke-brand-700" strokeWidth="1.4" />
-        {/* Sparkle bubble */}
-        <circle cx="-22" cy="-20" r="11" className="fill-coral/15 stroke-coral" strokeWidth="1.4" />
-        <path d="M-22 -26 L-20 -21 L-15 -19 L-20 -17 L-22 -12 L-24 -17 L-29 -19 L-24 -21 Z" className="fill-coral" />
+      {/* Desk 3 (Right): Creative learner exploring ideas */}
+      <g transform="translate(348 172)">
+        {/* Creative pace indicator bar */}
+        <rect x="-26" y="-40" width="52" height="5" rx="2.5" className="fill-brand-100" />
+        <rect x="-26" y="-40" width="34" height="5" rx="2.5" className="fill-coral" />
+        <circle cx="0" cy="6" r="12.5" fill="#f3c6a5" stroke="#1d1e26" strokeWidth="1.5" />
+        <path d="M-13.5 6 C-12 -7, 12 -7, 13.5 6 Z" fill="#1d1e26" />
+        <circle cx="-12.5" cy="10" r="4" fill="#1d1e26" />
+        <path d="M-16 38 C-15 23, 15 23, 16 38 Z" className="fill-coral/80" />
+        <rect x="-34" y="36" width="68" height="11" rx="4" className="fill-accent/60 stroke-brand-700" strokeWidth="1.4" />
+        {/* Animated sparkle bubble */}
+        <g className="classroom-sparkle">
+          <circle cx="-24" cy="-20" r="12" className="fill-coral/15 stroke-coral" strokeWidth="1.6" />
+          <path d="M-24 -27 L-21.5 -21.5 L-16 -19.5 L-21.5 -17.5 L-24 -12 L-26.5 -17.5 L-32 -19.5 L-26.5 -21.5 Z" className="fill-coral" />
+        </g>
       </g>
     </svg>
   )
@@ -297,7 +362,7 @@ export function TodayVisualSvg({ className }: { className?: string }) {
         {/* Parent */}
         <circle cx="-12" cy="-22" r="7" className="fill-brand-800" />
         <path d="M-21 12 C-21 -6, -3 -6, -3 12 Z" className="fill-brand-800" />
-        {/* Ayaan */}
+        {/* Sakib */}
         <circle cx="10" cy="-12" r="5.5" className="fill-brand-700" />
         <path d="M2 12 C2 -2, 18 -2, 18 12 Z" className="fill-accent-800" />
       </g>
