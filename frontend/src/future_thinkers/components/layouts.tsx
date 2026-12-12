@@ -19,7 +19,6 @@ import type {
 import { GrowthWheel } from './GrowthWheel'
 import {
   BalanceCycleSvg,
-  ClassroomChallengeSvg,
   EinzoDiagram,
   PillarVignetteSvg,
   SakibAvatar,
@@ -28,7 +27,6 @@ import {
 } from './illustrations'
 import {
   DeckIconBadge,
-  IllustrationFrame,
   SectionLabel,
   SourceNote,
   SupportCard,
@@ -106,11 +104,19 @@ export function ProblemLayout({ slide }: P<ProblemSlide>) {
       <p className="max-w-4xl text-sm leading-relaxed text-ink/80 @4xl:text-[15px]">{slide.intro}</p>
 
       <div className="grid items-stretch gap-5 @2xl:grid-cols-[0.98fr_1.12fr]">
-        {/* Left: Dominant animated classroom illustration */}
+        {/* Left: Classroom stock photograph */}
         <div className="slide-stagger flex flex-col" style={{ ['--stagger' as string]: '0ms' }}>
-          <IllustrationFrame className="flex flex-1 items-center justify-center p-4">
-            <ClassroomChallengeSvg className="max-h-[300px] w-auto" />
-          </IllustrationFrame>
+          <div className="relative min-h-[220px] flex-1 overflow-hidden rounded-2xl bg-brand-100 shadow-xs ring-1 ring-brand-200/80 @2xl:min-h-0">
+            <img
+              src="/classroom-learning.jpg"
+              width={1080}
+              height={672}
+              alt={slide.title}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+            <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-t from-ink/20 via-transparent to-transparent" />
+          </div>
         </div>
 
         {/* Right: Three clean accented problem rows */}
