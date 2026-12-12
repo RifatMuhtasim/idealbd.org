@@ -645,7 +645,7 @@ const enSlides: SlideTuple = [
       {
         title: 'Learning at the Right Level',
         summary: 'Matching practice to current understanding improves maths and language gains.',
-        reference: 'Muralidharan et al. (2019); Banerjee et al. (2007)',
+        reference: 'Muralidharan, Singh & Ganimian (2019); Banerjee et al. (2007)',
       },
       {
         title: 'Small, Regular Practice',
@@ -1045,22 +1045,22 @@ const bnSlides: SlideTuple = [
       {
         title: 'Feedback শেখার উন্নতিতে সাহায্য করে',
         summary: 'সময়মতো কাজের ওপর Feedback পেলে শিশুরা বুঝতে পারে পরের ধাপে কী করতে হবে।',
-        reference: 'Black ও Wiliam (১৯৯৮)',
+        reference: 'Black & Wiliam (1998)',
       },
       {
         title: 'শিশুর Learning Level অনুযায়ী শেখা',
         summary: 'বর্তমান বোঝাপড়া অনুযায়ী Practice দিলে Maths ও ভাষায় দ্রুত উন্নতি হয়।',
-        reference: 'Muralidharan ও সহকর্মী (২০১৯); Banerjee ও সহকর্মী (২০০৭)',
+        reference: 'Muralidharan, Singh & Ganimian (2019); Banerjee et al. (2007)',
       },
       {
         title: 'ছোট ছোট নিয়মিত Practice',
         summary: 'চাপমুক্ত নিয়মিত Practice শুধু মুখস্থ পড়ার চেয়ে দীর্ঘস্থায়ী স্মৃতি গড়তে সাহায্য করে।',
-        reference: 'Roediger ও Karpicke (২০০৬)',
+        reference: 'Roediger & Karpicke (2006)',
       },
       {
         title: 'Guided Play ও প্রশ্ন করার অভ্যাস',
         summary: 'Guided Play গণিত ও Self-regulation বাড়ায়; প্রশ্ন করা যুক্তিবোধ শক্তিশালী করে।',
-        reference: 'Skene ও সহকর্মী (২০২২); King (১৯৯৪)',
+        reference: 'Skene et al. (2022); King (1994)',
       },
     ],
     assurancesTitle: 'অভিভাবকদের জন্য গুরুত্বপূর্ণ নিশ্চয়তা',

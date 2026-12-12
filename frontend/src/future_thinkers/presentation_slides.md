@@ -207,7 +207,7 @@ Deck footer (shown on every slide):
 
 ### Published research foundation
 1. **Feedback Supports Learning:** Timely, task-focused feedback helps children see what to improve next. *(Black & Wiliam, 1998)*
-2. **Learning at the Right Level:** Matching practice to current understanding improves maths and language gains. *(Muralidharan et al., 2019; Banerjee et al., 2007)*
+2. **Learning at the Right Level:** Matching practice to current understanding improves maths and language gains. *(Muralidharan, Singh & Ganimian, 2019; Banerjee et al., 2007)*
 3. **Small, Regular Practice:** Brief, low-stakes practice builds stronger memory than passive re-reading. *(Roediger & Karpicke, 2006)*
 4. **Guided Play and Questioning:** Guided play builds early self-control; questioning strengthens reasoning. *(Skene et al., 2022; King, 1994)*
 
@@ -408,10 +408,10 @@ Deck footer (shown on every slide):
 - **Subtitle:** প্রকাশিত Education Research-এর ভিত্তিতে তৈরি; ২০২৭ সালে IKS Pilot Programme-এ স্বচ্ছভাবে মূল্যায়ন হবে।
 
 ### প্রকাশিত Research-এর ভিত্তি
-1. **Feedback শেখার উন্নতিতে সাহায্য করে:** সময়মতো কাজের ওপর Feedback পেলে শিশুরা বুঝতে পারে পরের ধাপে কী করতে হবে। *(Black ও Wiliam, ১৯৯৮)*
-2. **শিশুর Learning Level অনুযায়ী শেখা:** বর্তমান বোঝাপড়া অনুযায়ী Practice দিলে Maths ও ভাষায় দ্রুত উন্নতি হয়। *(Muralidharan ও সহকর্মী, ২০১৯; Banerjee ও সহকর্মী, ২০০৭)*
-3. **ছোট ছোট নিয়মিত Practice:** চাপমুক্ত নিয়মিত Practice শুধু মুখস্থ পড়ার চেয়ে দীর্ঘস্থায়ী স্মৃতি গড়তে সাহায্য করে। *(Roediger ও Karpicke, ২০০৬)*
-4. **Guided Play ও প্রশ্ন করার অভ্যাস:** Guided Play গণিত ও Self-regulation বাড়ায়; প্রশ্ন করা যুক্তিবোধ শক্তিশালী করে। *(Skene ও সহকর্মী, ২০২২; King, ১৯৯৪)*
+1. **Feedback শেখার উন্নতিতে সাহায্য করে:** সময়মতো কাজের ওপর Feedback পেলে শিশুরা বুঝতে পারে পরের ধাপে কী করতে হবে। *(Black & Wiliam, 1998)*
+2. **শিশুর Learning Level অনুযায়ী শেখা:** বর্তমান বোঝাপড়া অনুযায়ী Practice দিলে Maths ও ভাষায় দ্রুত উন্নতি হয়। *(Muralidharan, Singh & Ganimian, 2019; Banerjee et al., 2007)*
+3. **ছোট ছোট নিয়মিত Practice:** চাপমুক্ত নিয়মিত Practice শুধু মুখস্থ পড়ার চেয়ে দীর্ঘস্থায়ী স্মৃতি গড়তে সাহায্য করে। *(Roediger & Karpicke, 2006)*
+4. **Guided Play ও প্রশ্ন করার অভ্যাস:** Guided Play গণিত ও Self-regulation বাড়ায়; প্রশ্ন করা যুক্তিবোধ শক্তিশালী করে। *(Skene et al., 2022; King, 1994)*
 
 ### অভিভাবকদের জন্য গুরুত্বপূর্ণ নিশ্চয়তা
 1. **National Curriculum-এর সঙ্গে সামঞ্জস্য:** NCF 2021 ও NEP 2010-এর মূল দক্ষতার সঙ্গে মিল রেখে নিয়মিত Class-এ পরিচালিত।
