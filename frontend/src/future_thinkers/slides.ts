@@ -12,6 +12,7 @@
 import type { Lang, Photo, Testimonial } from '../data/content'
 
 export type DeckIcon =
+  | 'bell'
   | 'book'
   | 'brain'
   | 'brainCircuit'
@@ -71,10 +72,6 @@ export type CoverSlide = SlideBase & {
     art: string
     center: string
   }
-  brandHierarchy: {
-    label: string
-    name: string
-  }[]
   /** TODO(school): optional verified school front/classroom photo (never stock photos). */
   schoolPhoto: Photo | null
 }
@@ -83,8 +80,6 @@ export type ProblemSlide = SlideBase & {
   kind: 'problem'
   intro: string
   cards: [IconPoint, IconPoint, IconPoint]
-  contrastTitle: string
-  contrastStages: [string, string, string, string]
   bottomMessage: string
 }
 
@@ -136,7 +131,7 @@ export type WheelStep = {
   tag: string
   title: string
   shortText: string
-  ayaanStory: string
+  sakibStory: string
   vignetteLabel: string
   icon: DeckIcon
   tint: SlideTint
@@ -150,11 +145,9 @@ export type AtomicStorySlide = SlideBase & {
     percent: string
     growthLabel: string
     support: string
-    philosophyNote: string
   }
   steps: [WheelStep, WheelStep, WheelStep, WheelStep, WheelStep]
   repeatLabel: string
-  loopSummary: string
   loopChain: [string, string, string, string, string, string]
 }
 
@@ -163,10 +156,8 @@ export type PillarItem = {
   icon: DeckIcon
   tint: SlideTint
   title: string
-  classes: string
+  policyRef: string
   benefit: string
-  exampleLabel: string
-  example: string
 }
 
 export type PillarsSlide = SlideBase & {
@@ -188,12 +179,10 @@ export type SchoolBenefitsSlide = SlideBase & {
   kind: 'schoolBenefits'
   servicesTitle: string
   services: SchoolServiceItem[]
-  /** TODO(school): add WhatsApp arrival alerts, online results portal, or CCTV access here ONLY once confirmed by IKS. */
+  /** TODO(school): add online results portal here once confirmed by IKS. */
   confirmedExtraServices: SchoolServiceItem[]
   environmentTitle: string
   environment: IconPoint[]
-  leadershipTitle: string
-  leaders: { role: string; name: string }[]
   /** TODO(school): optional verified school campus photo and guardian quote. */
   campusPhoto: Photo | null
   parentTestimonial: Testimonial | null
@@ -211,14 +200,6 @@ export type ResearchFaqSlide = SlideBase & {
   ]
   assurancesTitle: string
   assurances: [IconPoint, IconPoint, IconPoint, IconPoint]
-  timelineTitle: string
-  timeline: [
-    { label: string; when: string },
-    { label: string; when: string },
-    { label: string; when: string },
-    { label: string; when: string },
-  ]
-  timelineNote: string
   researchLinkLabel: string
 }
 
@@ -226,15 +207,7 @@ export type CtaSlide = SlideBase & {
   kind: 'cta'
   headline: string
   closingMessage: string
-  stepsTitle: string
-  steps: [
-    { step: string; title: string; text: string; icon: DeckIcon },
-    { step: string; title: string; text: string; icon: DeckIcon },
-    { step: string; title: string; text: string; icon: DeckIcon },
-  ]
   primaryCta: string
-  secondaryCta: string
-  contactTitle: string
   qrTitle: string
   qrText: string
   qrAlt: string
@@ -334,12 +307,6 @@ const enSlides: SlideTuple = [
       art: 'Creates like an artist',
       center: 'Einzo',
     },
-    brandHierarchy: [
-      { label: 'School', name: 'Ideal Kindergarten School' },
-      { label: 'Programme', name: 'Future Thinkers' },
-      { label: 'Philosophy', name: 'Einzo' },
-      { label: 'Research Partner', name: 'Tablab Research' },
-    ],
     schoolPhoto: null, // TODO(school): real photo of IKS campus or classroom when supplied.
   },
   {
@@ -367,8 +334,6 @@ const enSlides: SlideTuple = [
         text: 'Remembering an answer is not the same as understanding why it works.',
       },
     ],
-    contrastTitle: 'From memorising to true thinking',
-    contrastStages: ['Memorising an answer', 'Understanding a concept', 'Applying knowledge', 'Asking a question'],
     bottomMessage: 'Children need more than answers. They need opportunities to understand, explore, and think.',
   },
   {
@@ -390,41 +355,41 @@ const enSlides: SlideTuple = [
       },
       {
         icon: 'target',
-        title: 'Every Child Has a Next Step',
-        text: 'Activities and feedback can help teachers identify where children may need further support.',
+        title: 'AI Helps Teachers Support Every Child',
+        text: 'AI helps teachers understand each student better and suggests the next activity for their learning.',
       },
     ],
     processTitle: 'How the classroom loop stays human',
     steps: [
       {
         step: 'Step 1',
-        title: 'Learn and Explore',
-        text: 'Children work on paper, play, ask questions, and participate in activities.',
+        title: 'Learn & Explore',
+        text: 'Children work on paper, play, and ask questions.',
         icon: 'pencil',
       },
       {
         step: 'Step 2',
-        title: 'Teacher Reviews Learning',
-        text: "The teacher may use programme tools to review children's work and identify possible learning gaps.",
+        title: 'Teachers Review',
+        text: 'Tools help spot learning gaps from classwork.',
         icon: 'scan',
       },
       {
         step: 'Step 3',
-        title: 'Personal Next Step',
-        text: 'The teacher plans suitable practice, feedback, or group activities.',
+        title: 'Plan Next Step',
+        text: 'Teachers choose tailored practice or support.',
         icon: 'sparkles',
       },
     ],
   },
   {
     kind: 'fatherStory',
-    menuTitle: "Ayaan's Father's Story",
+    menuTitle: "Sakib's Father's Story",
     eyebrow: 'Why change?',
     title: "The world has changed. Shouldn't learning evolve too?",
-    narrativeLabel: "Ayaan's father's story · Illustrative example",
-    storyIntro: "When Ayaan's father was in school, learning followed one straight line to the examination hall.",
+    narrativeLabel: "Sakib's father's story · Illustrative example",
+    storyIntro: "When Sakib's father was in school, learning followed one straight line to the examination hall.",
     leftPanel: {
-      era: "Ayaan's father's linear path",
+      era: "Sakib's father's linear path",
       caption: 'A familiar system where last-minute memory could still bring good marks.',
       linearSteps: [
         {
@@ -456,27 +421,26 @@ const enSlides: SlideTuple = [
       footnote: 'One could do well in exams by studying the night before—without deep understanding.',
     },
     rightPanel: {
-      era: "Ayaan's technological world today",
+      era: "Sakib's technological world today",
       caption: 'Children are growing up in a very different era.',
       items: ['Smartphones', 'Computers', 'Artificial intelligence', 'New kinds of work', 'Rapidly changing knowledge'],
       insight: 'Today, memorised answers are on every screen—what sets a child apart is thinking, questioning, and creating.',
     },
     centralQuestion:
-      '“In today’s technological world, do you think Ayaan should be taught like that—studying just the night before an exam?”',
+      '“In today’s technological world, do you think Sakib should be taught like that—studying just the night before an exam?”',
     bottomBridge: 'A fair question. Our answer replaces the one-night sprint with steady daily growth.',
   },
   {
     kind: 'atomicStory',
-    menuTitle: "Ayaan's 1% Growth Wheel",
-    eyebrow: "Ayaan's learning journey · Illustrative example",
+    menuTitle: "Sakib's 1% Growth Wheel",
+    eyebrow: "Sakib's learning journey · Illustrative example",
     title: 'The 1% Growth Wheel',
-    subtitle: 'A continuous cycle where teachers guide, technology supports, and Ayaan keeps growing.',
-    illustrativeLabel: "Ayaan's story (illustrative) · Not measured IKS data",
+    subtitle: 'A continuous cycle where teachers guide, technology supports, and Sakib keeps growing.',
+    illustrativeLabel: "Sakib's story (illustrative) · Not measured IKS data",
     center: {
       percent: '1%',
       growthLabel: 'GROWTH',
       support: 'Small steps. Every day. Continuous learning.',
-      philosophyNote: 'Learning philosophy — not a guaranteed daily rate.',
     },
     steps: [
       {
@@ -485,7 +449,7 @@ const enSlides: SlideTuple = [
         tag: 'TEACH',
         title: 'Teacher teaches the lesson',
         shortText: 'Learning begins with the teacher.',
-        ayaanStory: 'Teacher explains tens & ones on the board; Ayaan listens and asks questions.',
+        sakibStory: 'Teacher explains tens & ones on the board; Sakib listens and asks questions.',
         vignetteLabel: 'Classroom lesson · Question & curiosity',
         icon: 'graduation',
         tint: 'sky',
@@ -496,7 +460,7 @@ const enSlides: SlideTuple = [
         tag: 'PREPARE',
         title: 'Prepare class activities',
         shortText: 'Choose the class. Select the subject. Print the activities.',
-        ayaanStory: 'In Classwork, the teacher picks Class 2, selects Maths, and clicks Print.',
+        sakibStory: 'In Classwork, the teacher picks Class 2, selects Maths, and clicks Print.',
         vignetteLabel: 'Class 2 · Maths · Print',
         icon: 'clipboardList',
         tint: 'leaf',
@@ -507,8 +471,8 @@ const enSlides: SlideTuple = [
         tag: 'PRINT & DISTRIBUTE',
         title: 'Individual QR sheets',
         shortText: 'Every child receives an activity sheet with their own QR code.',
-        ayaanStory: 'Ayaan gets a printed sheet with a fictional QR tag—no screen required.',
-        vignetteLabel: 'Fictional ID: AYN-02 · Paper sheet',
+        sakibStory: 'Sakib gets a printed sheet with a sample QR tag—no screen required.',
+        vignetteLabel: 'Sample ID: SKB-02 · Paper sheet',
         icon: 'printer',
         tint: 'sun',
       },
@@ -518,7 +482,7 @@ const enSlides: SlideTuple = [
         tag: 'COMPLETE & SCAN',
         title: 'Complete & teacher scans',
         shortText: 'Students complete the work. The teacher scans their responses.',
-        ayaanStory: 'Ayaan writes & draws on paper; his teacher scans sheets with a camera.',
+        sakibStory: 'Sakib writes & draws on paper; his teacher scans sheets with a camera.',
         vignetteLabel: 'Teacher camera scan · Software-assisted',
         icon: 'scan',
         tint: 'coral',
@@ -528,17 +492,15 @@ const enSlides: SlideTuple = [
         number: '05',
         tag: 'ANALYSE & PERSONALISE',
         title: 'AI & Machine Learning insights',
-        shortText: 'AI & ML collect Ayaan’s data, prepare the next activity, and show the teacher what the student is missing.',
-        ayaanStory:
-          'AI & ML collect Ayaan’s responses, highlight what he is missing, and prepare the next activity for the teacher to review.',
+        shortText: 'AI & ML collect Sakib’s data, prepare the next activity, and show the teacher what the student is missing.',
+        sakibStory:
+          'AI & ML collect Sakib’s responses, highlight what he is missing, and suggest the next activity for the teacher to review.',
         vignetteLabel: 'Teacher reviews · Next activity',
         icon: 'brainCircuit',
         tint: 'accent',
       },
     ],
     repeatLabel: 'Repeats continuously',
-    loopSummary:
-      'Every learning cycle helps the teacher understand Ayaan better, and helps Ayaan take the next small step towards becoming more knowledgeable, thoughtful, and creative.',
     loopChain: ['Teach', 'Prepare', 'Print & Distribute', 'Complete & Scan', 'Analyse & Personalise', 'Teach Again'],
   },
   {
@@ -553,50 +515,40 @@ const enSlides: SlideTuple = [
         icon: 'check',
         tint: 'sky',
         title: 'Real-Time Check-Ins',
-        classes: 'Class 1–5',
-        benefit: 'Regular short activities help teachers notice learning gaps before examination time.',
-        exampleLabel: 'In class',
-        example: '5-minute paper check-in, no marks',
+        policyRef: 'Govt. Policy: NCF 2021 (§2.16) · NEP 2010',
+        benefit: 'Short paper check-ins help teachers spot gaps before exams.',
       },
       {
         id: 'policy1',
         icon: 'target',
         tint: 'leaf',
         title: 'Own-Pace Practice',
-        classes: 'Class 2–5',
-        benefit: 'Children receive practice suited to their current understanding and learning needs.',
-        exampleLabel: 'In class',
-        example: 'Step-by-step ladder in Bangla & maths',
+        policyRef: 'Govt. Policy: NCF 2021 (§2.14) · NEP 2010',
+        benefit: 'Practice tailored to each child’s current understanding.',
       },
       {
         id: 'policy2',
         icon: 'puzzle',
         tint: 'sun',
         title: 'Learning Through Play',
-        classes: 'Play–Class 1',
-        benefit: 'Children explore counting, sounds, patterns, and focus through enjoyable hands-on activities.',
-        exampleLabel: 'In class',
-        example: 'Seeds, stones, cups & guided games',
+        policyRef: 'Govt. Policy: NEP 2010 · NCF 2021 (§2.14)',
+        benefit: 'Hands-on play builds early maths, language, and focus.',
       },
       {
         id: 'policy19',
         icon: 'palette',
         tint: 'coral',
         title: 'Creativity and Arts',
-        classes: 'Class 1–5',
-        benefit: 'Children develop original ideas through drawing, storytelling, making, and creative challenges.',
-        exampleLabel: 'Local prompt',
-        example: 'A talking rickshaw or new Sundarbans animal',
+        policyRef: 'Govt. Policy: NCF 2021 (§2.6) · NEP 2010',
+        benefit: 'Drawing, stories, and making nurture original ideas.',
       },
       {
         id: 'policy5',
         icon: 'question',
         tint: 'accent',
         title: 'Asking Good Questions',
-        classes: 'Class 2–5',
-        benefit: 'Children practise asking why, how, and what-if questions through guided exploration.',
-        exampleLabel: 'Local inquiry',
-        example: 'Why does a boat float while a stone sinks?',
+        policyRef: 'Govt. Policy: NCF 2021 (§2.14) · NEP 2010',
+        benefit: 'Guided inquiry builds curiosity and deeper reasoning.',
       },
     ],
     teacherNote: 'Every pillar is a classroom teaching practice led by your child’s teacher—never an unsupervised app.',
@@ -611,67 +563,68 @@ const enSlides: SlideTuple = [
       {
         icon: 'shield',
         title: 'Caring supervision all day',
-        text: 'Children are looked after at every step of the school day, from arrival to pick-up.',
+        text: 'Attentive care from arrival to pick-up.',
         status: 'available',
         statusLabel: 'Available now',
       },
       {
         icon: 'phone',
         title: 'Direct office & WhatsApp contact',
-        text: 'Reach the school office directly by phone or WhatsApp for any parent enquiry.',
+        text: 'Reach the school office directly for any enquiry.',
         status: 'available',
         statusLabel: 'Available now',
       },
       {
         icon: 'qr',
         title: 'Online admission & activity',
-        text: 'Simple online admission form with a playful, stress-free picture activity.',
+        text: 'Simple online form with a playful picture activity.',
         status: 'available',
         statusLabel: 'Available now',
       },
       {
-        icon: 'message',
-        title: 'Monthly play & progress updates',
-        text: 'Short notes sharing what your child practised—without marks, ranks, or labels.',
+        icon: 'bell',
+        title: 'WhatsApp & SMS arrival/departure alerts',
+        text: 'Parents receive a WhatsApp and message notification when their child arrives at and leaves school.',
         status: 'planned',
-        statusLabel: 'Planned for 2027 pilot',
+        statusLabel: 'Proposed',
+      },
+      {
+        icon: 'camera',
+        title: 'Online CC Camera access for parents',
+        text: 'Authorised online CC Camera access for parents to check on their child and the classroom.',
+        status: 'planned',
+        statusLabel: 'Proposed',
       },
     ],
-    // TODO(school): Add WhatsApp arrival/departure alerts, guardian CCTV access, or online results portal here once formally confirmed by IKS.
+    // TODO(school): Add online results portal here once formally confirmed by IKS.
     confirmedExtraServices: [],
     environmentTitle: 'The Future Thinkers learning environment',
     environment: [
       {
         icon: 'school',
         title: 'Teacher-guided learning',
-        text: 'Warm, disciplined classrooms from Play to Class 5 with teachers in charge.',
+        text: 'Warm, disciplined classrooms from Play to Class 5.',
       },
       {
         icon: 'target',
         title: 'Individual attention',
-        text: 'More opportunities to spot who needs help or an extra challenge.',
+        text: 'Spot who needs support or an extra challenge early.',
       },
       {
         icon: 'puzzle',
         title: 'Play, creativity & inquiry',
-        text: 'Hands-on play in early years alongside questioning and arts across primary.',
+        text: 'Hands-on play in early years; questioning and arts across primary.',
       },
       {
         icon: 'clock',
         title: 'Screen-light activities',
-        text: 'Paper-first daily tasks; any classroom screen time is brief, capped, and supervised.',
+        text: 'Paper-first tasks; any screen use is brief and supervised.',
       },
       {
         icon: 'graduation',
         title: '2027 teacher training & support',
-        text: 'Participating IKS teachers are scheduled to receive Tablab Research training in 2027.',
+        text: 'IKS teachers receive Tablab Research training in 2027.',
       },
-    ],
-    leadershipTitle: 'Programme & school leadership',
-    leaders: [
-      { role: 'IKS Director', name: 'Mohammed Arosh Ali' },
-      { role: 'Principal Investigator', name: 'Khandokar Rifat Muhtasim' },
-      { role: 'Co-Investigators', name: 'Rupak Kanti Deb · MD Azizul Hakim Rahi' },
     ],
     campusPhoto: null, // TODO(school): real verified IKS campus photo.
     parentTestimonial: null, // TODO(school): verified parent testimonial with permission.
@@ -681,27 +634,27 @@ const enSlides: SlideTuple = [
     menuTitle: 'Research & Trust',
     eyebrow: 'Trust, research, and parent questions',
     title: 'Built on research. Designed around children.',
-    subtitle: 'Built on published educational research. Evaluated through the IKS pilot starting in 2027.',
+    subtitle: 'Grounded in published education research and evaluated transparently in the 2027 IKS pilot.',
     researchTitle: 'Published research foundation',
     findings: [
       {
         title: 'Feedback Supports Learning',
-        summary: 'Timely, task-focused feedback helps children understand what to improve next, especially those needing extra support.',
+        summary: 'Timely, task-focused feedback helps children see what to improve next.',
         reference: 'Black & Wiliam (1998)',
       },
       {
         title: 'Learning at the Right Level',
-        summary: "Matching practice to a child's actual understanding produced significant gains in maths and language.",
+        summary: 'Matching practice to current understanding improves maths and language gains.',
         reference: 'Muralidharan, Singh & Ganimian (2019); Banerjee et al. (2007)',
       },
       {
         title: 'Small, Regular Practice',
-        summary: 'Brief, low-stakes retrieval practice builds stronger long-term memory than passive re-reading.',
+        summary: 'Brief, low-stakes practice builds stronger memory than passive re-reading.',
         reference: 'Roediger & Karpicke (2006)',
       },
       {
         title: 'Guided Play and Questioning',
-        summary: 'Guided play supports early maths and self-control, while teaching question-asking strengthens reasoning.',
+        summary: 'Guided play builds early self-control; questioning strengthens reasoning.',
         reference: 'Skene et al. (2022); King (1994)',
       },
     ],
@@ -710,32 +663,24 @@ const enSlides: SlideTuple = [
       {
         icon: 'book',
         title: 'Curriculum Alignment',
-        text: 'Mapped to national competencies (NCF 2021 & NEP 2010) and integrated into school periods alongside core subjects.',
+        text: 'Aligned with NCF 2021 & NEP 2010 competencies alongside core subjects.',
       },
       {
         icon: 'school',
         title: 'Teacher Guidance',
-        text: 'Teachers review suggestions before class and remain responsible for every educational decision.',
+        text: 'Teachers review every suggestion and decide what happens in class.',
       },
       {
         icon: 'paper',
         title: 'Screen-Light Learning',
-        text: 'Prioritises paper, physical materials, and conversation; children never need personal smartphones.',
+        text: 'Paper, play, and conversation first—no personal smartphones needed.',
       },
       {
         icon: 'lock',
         title: 'Child Privacy and Consent',
-        text: 'Written parent consent is required for pilot data; pseudonymised IDs protect privacy, and children’s work never trains AI models without explicit consent.',
+        text: 'Written parent consent required; pseudonymised IDs protect every child.',
       },
     ],
-    timelineTitle: '2027–2028 IKS pilot evaluation stages',
-    timeline: [
-      { label: 'Baseline', when: 'Jan–Feb 2027' },
-      { label: 'Midline', when: 'Jun–Jul 2027' },
-      { label: 'Endline', when: 'Sep–Nov 2027' },
-      { label: 'Retention', when: 'Dec 2027–Feb 2028' },
-    ],
-    timelineNote: 'Individual pilot policies follow distinct schedules. See the full methodology, wait-list plan, and references on the programme page.',
     researchLinkLabel: 'Explore full research & 5 pilot policies',
   },
   {
@@ -745,30 +690,7 @@ const enSlides: SlideTuple = [
     title: 'Admission Open: Play to Class 5',
     headline: 'Give your child a Future Thinker start in 2027.',
     closingMessage: "Every child has a unique way of learning. Let's help them discover it.",
-    stepsTitle: 'Three simple steps to join IKS',
-    steps: [
-      {
-        step: '1',
-        title: 'Call or Apply Online',
-        text: 'Fill in the online form (including a friendly picture activity) or call our office.',
-        icon: 'phone',
-      },
-      {
-        step: '2',
-        title: 'Visit the Campus',
-        text: 'Meet our teachers and visit Ideal Kindergarten School at Tajpur Bazar, Osmaninagar.',
-        icon: 'school',
-      },
-      {
-        step: '3',
-        title: 'Complete Admission',
-        text: 'Finish enrolment and prepare for a confident start to the 2027 session.',
-        icon: 'check',
-      },
-    ],
     primaryCta: 'Apply Online',
-    secondaryCta: 'Contact the School',
-    contactTitle: 'Speak with our school office',
     qrTitle: 'Scan to Apply',
     qrText: 'Point your phone camera at the QR code to open the online admission form.',
     qrAlt: 'QR code linking to the Ideal Kindergarten School online admission form',
@@ -790,12 +712,6 @@ const bnSlides: SlideTuple = [
       art: 'সৃষ্টি করে শিল্পীর মতো',
       center: 'Einzo',
     },
-    brandHierarchy: [
-      { label: 'School', name: 'আইডিয়াল কিন্ডারগার্টেন স্কুল' },
-      { label: 'Programme', name: 'ফিউচার থিংকার্স' },
-      { label: 'Learning Philosophy', name: 'Einzo' },
-      { label: 'Research Partner', name: 'Tablab Research' },
-    ],
     schoolPhoto: null,
   },
   {
@@ -823,8 +739,6 @@ const bnSlides: SlideTuple = [
         text: 'শুধু উত্তর মনে রাখা আর উত্তরটি কেন বা কীভাবে কাজ করে, তা বোঝা এক বিষয় নয়।',
       },
     ],
-    contrastTitle: 'মুখস্থ থেকে বোঝা, প্রয়োগ ও চিন্তার পথে',
-    contrastStages: ['উত্তর মুখস্থ করা', 'মূল ধারণা বোঝা', 'বাস্তবে প্রয়োগ করা', 'নিজে প্রশ্ন করা'],
     bottomMessage: 'শিশুদের শুধু উত্তর মুখস্থ করলেই হবে না—তাদের বুঝতে, Explore করতে এবং নিজের মতো করে ভাবতে শেখার সুযোগ দিতে হবে।',
   },
   {
@@ -836,7 +750,7 @@ const bnSlides: SlideTuple = [
     principles: [
       {
         icon: 'paper',
-        title: 'Paper-first Learning, Screen Time সীমিত',
+        title: 'Paper-first Learning, Less Screen Time',
         text: 'শিশুরা Printed Activity Sheet, হাতে-কলমে উপকরণ, আলোচনা ও বাস্তব অভিজ্ঞতার মাধ্যমে শেখে।',
       },
       {
@@ -846,41 +760,41 @@ const bnSlides: SlideTuple = [
       },
       {
         icon: 'target',
-        title: 'প্রতিটি Student-এর জন্য Next Step',
-        text: 'নিয়মিত Activity ও Feedback দেখে Teacher বুঝতে পারেন, কোন Student-এর কোন বিষয়ে আরও Support দরকার।',
+        title: 'প্রতিটি শিক্ষার্থীর জন্য AI-সহায়ক পরবর্তী ধাপ',
+        text: 'AI শিক্ষককে প্রতিটি শিক্ষার্থীকে আরও ভালোভাবে বুঝতে সাহায্য করে এবং পরবর্তী উপযুক্ত কার্যক্রমের পরামর্শ দেয়।',
       },
     ],
     processTitle: 'মানবিক Classroom Learning Cycle',
     steps: [
       {
         step: 'ধাপ ১',
-        title: 'শেখা ও Explore করা',
-        text: 'Students কাগজে কাজ করে, খেলায় অংশ নেয়, প্রশ্ন করে এবং বিভিন্ন Activity-এর মাধ্যমে শেখে।',
+        title: 'শেখা ও Explore',
+        text: 'শিশুরা কাগজে কাজ করে, খেলে ও প্রশ্ন করে।',
         icon: 'pencil',
       },
       {
         step: 'ধাপ ২',
         title: 'Teacher-এর Review',
-        text: 'Teacher Programme-এর Tools ব্যবহার করে Students-এর কাজ Review করেন এবং কোথায় শেখার ঘাটতি আছে তা চিহ্নিত করেন।',
+        text: 'Tools দেখে শেখার ঘাটতিগুলো চিহ্নিত করা হয়।',
         icon: 'scan',
       },
       {
         step: 'ধাপ ৩',
-        title: 'প্রতিটি Student-এর Next Step',
-        text: 'Student-এর প্রয়োজন অনুযায়ী Teacher Practice, Feedback বা Group Activity-এর পরিকল্পনা করেন।',
+        title: 'সঠিক Next Step',
+        text: 'প্রয়োজন অনুযায়ী Practice ও Support ঠিক করেন।',
         icon: 'sparkles',
       },
     ],
   },
   {
     kind: 'fatherStory',
-    menuTitle: 'আয়ানের বাবার গল্প',
+    menuTitle: 'সাকিবের বাবার গল্প',
     eyebrow: 'কেন পরিবর্তন দরকার?',
     title: 'পৃথিবী বদলেছে। আমাদের শেখানোর পদ্ধতিও কি সময়ের সঙ্গে বদলানো উচিত নয়?',
-    narrativeLabel: 'আয়ানের বাবার গল্প · ধারণাগত উদাহরণ',
-    storyIntro: 'আয়ানের বাবা যখন School-এ পড়তেন, তখন শেখার লক্ষ্য ছিল মূলত পরীক্ষার প্রস্তুতি—একটি সোজা পথে পড়া, মুখস্থ করা, পরীক্ষা দেওয়া।',
+    narrativeLabel: 'সাকিবের বাবার গল্প · ধারণাগত উদাহরণ',
+    storyIntro: 'সাকিবের বাবা যখন School-এ পড়তেন, তখন শেখার লক্ষ্য ছিল মূলত পরীক্ষার প্রস্তুতি—একটি সোজা পথে পড়া, মুখস্থ করা, পরীক্ষা দেওয়া।',
     leftPanel: {
-      era: 'আয়ানের বাবার সময়ের Learning Process',
+      era: 'সাকিবের বাবার সময়ের Learning Process',
       caption: 'এটি ছিল পরিচিত একটি পদ্ধতি—পরীক্ষার আগের রাতে ভালোভাবে পড়েও ভালো Marks পাওয়া সম্ভব ছিল।',
       linearSteps: [
         {
@@ -913,26 +827,25 @@ const bnSlides: SlideTuple = [
     },
     rightPanel: {
       era: 'আজকের Technology-নির্ভর পৃথিবী',
-      caption: 'আয়ান বড় হচ্ছে সম্পূর্ণ ভিন্ন এক সময়ে।',
+      caption: 'সাকিব বড় হচ্ছে সম্পূর্ণ ভিন্ন এক সময়ে।',
       items: ['স্মার্টফোন', 'কম্পিউটার', 'Artificial Intelligence (AI)', 'নতুন ধরনের কাজ', 'দ্রুত বদলে যাওয়া Knowledge ও Skills'],
       insight: 'আজ অনেক উত্তরই Screen-এ পাওয়া যায়। তাই ভবিষ্যতে এগিয়ে থাকতে দরকার Critical Thinking, প্রশ্ন করার অভ্যাস ও Creativity।',
     },
     centralQuestion:
-      '“আজকের এই প্রযুক্তিনির্ভর পৃথিবীতে, আপনার কি মনে হয় আয়ানকেও কি সেভাবে—শুধু পরীক্ষার আগের রাতের পড়াশোনার মতো করে শেখানো উচিত?”',
+      '“আজকের এই প্রযুক্তিনির্ভর পৃথিবীতে, আপনার কি মনে হয় সাকিবকেও কি সেভাবে—শুধু পরীক্ষার আগের রাতের পড়াশোনার মতো করে শেখানো উচিত?”',
     bottomBridge: 'এটি খুবই গুরুত্বপূর্ণ প্রশ্ন। আমাদের লক্ষ্য এক রাতের প্রস্তুতি নয়—প্রতিদিন অল্প অল্প করে শেখা ও এগিয়ে যাওয়া।',
   },
   {
     kind: 'atomicStory',
-    menuTitle: 'আয়ানের 1% Growth Wheel',
-    eyebrow: 'আয়ানের Learning Journey · উদাহরণ',
+    menuTitle: 'সাকিবের 1% Growth Wheel',
+    eyebrow: 'সাকিবের Learning Journey · উদাহরণ',
     title: '1% Growth Wheel',
-    subtitle: 'Teacher-এর Guidance, Technology-এর Support এবং আয়ানের প্রতিদিনের শেখা—সব মিলিয়ে একটি Continuous Learning Cycle।',
-    illustrativeLabel: 'আয়ানের গল্প (শুধু উদাহরণ) · IKS-এর পরিমাপ করা ফলাফল নয়',
+    subtitle: 'Teacher-এর Guidance, Technology-এর Support এবং সাকিবের প্রতিদিনের শেখা—সব মিলিয়ে একটি Continuous Learning Cycle।',
+    illustrativeLabel: 'সাকিবের গল্প (শুধু উদাহরণ) · IKS-এর পরিমাপ করা ফলাফল নয়',
     center: {
       percent: '১%',
       growthLabel: 'GROWTH',
       support: 'প্রতিদিনের ছোট ছোট অগ্রগতি। শেখা চলতে থাকে প্রতিদিন।',
-      philosophyNote: 'এটি একটি Learning Philosophy—প্রতিদিন 1% উন্নতির কোনো Guarantee নয়।',
     },
     steps: [
       {
@@ -941,7 +854,7 @@ const bnSlides: SlideTuple = [
         tag: 'TEACH',
         title: 'Teacher Lesson বুঝিয়ে দেন',
         shortText: 'Learning শুরু হয় Teacher-এর কাছ থেকেই।',
-        ayaanStory: 'Teacher বোর্ডে Tens ও Ones বুঝিয়ে দেন। আয়ান মনোযোগ দিয়ে শোনে এবং প্রশ্ন করে।',
+        sakibStory: 'Teacher বোর্ডে Tens ও Ones বুঝিয়ে দেন। সাকিব মনোযোগ দিয়ে শোনে এবং প্রশ্ন করে।',
         vignetteLabel: 'Classroom Lesson · কৌতূহল ও প্রশ্ন',
         icon: 'graduation',
         tint: 'sky',
@@ -952,7 +865,7 @@ const bnSlides: SlideTuple = [
         tag: 'Prepare',
         title: 'Classwork থেকে Activity তৈরি',
         shortText: 'Teacher প্রথমে Class Select করেন, এরপর Subject Select করে Print-এ Click করেন।',
-        ayaanStory: 'Classwork-এ Teacher প্রথমে Class 2 নির্বাচন করেন, এরপর Subject হিসেবে Maths বেছে Print Button-এ Click করেন।',
+        sakibStory: 'Classwork-এ Teacher প্রথমে Class 2 নির্বাচন করেন, এরপর Subject হিসেবে Maths বেছে Print Button-এ Click করেন।',
         vignetteLabel: 'Class 2 · Maths · Print',
         icon: 'clipboardList',
         tint: 'leaf',
@@ -963,8 +876,8 @@ const bnSlides: SlideTuple = [
         tag: 'Print & Distribute',
         title: 'প্রতিটি Student-এর জন্য QR Code Sheet',
         shortText: 'প্রতিটি Student নিজের QR Code-সহ আলাদা Activity Sheet পায়।',
-        ayaanStory: 'আয়ান একটি Printed Activity Sheet পায়, যেখানে তার জন্য আলাদা একটি QR Code আছে। এই কাজের জন্য Screen দরকার হয় না।',
-        vignetteLabel: 'Sample ID: AYN-02 · Printed Sheet',
+        sakibStory: 'সাকিব একটি Printed Activity Sheet পায়, যেখানে তার জন্য আলাদা একটি QR Code আছে। এই কাজের জন্য Screen দরকার হয় না।',
+        vignetteLabel: 'Sample ID: SKB-02 · Printed Sheet',
         icon: 'printer',
         tint: 'sun',
       },
@@ -974,7 +887,7 @@ const bnSlides: SlideTuple = [
         tag: 'Complete & Scan',
         title: 'Student-এর কাজ, Teacher-এর Scan',
         shortText: 'Students Activity Sheet-এ কাজ শেষ করে। এরপর Teacher Camera দিয়ে তাদের Answer Sheet Scan করেন।',
-        ayaanStory: 'আয়ান Activity Sheet-এ লিখে ও এঁকে কাজ শেষ করে। এরপর Teacher Camera দিয়ে Sheet Scan করেন, আর Software উত্তরগুলো পড়তে সাহায্য করে।',
+        sakibStory: 'সাকিব Activity Sheet-এ লিখে ও এঁকে কাজ শেষ করে। এরপর Teacher Camera দিয়ে Sheet Scan করেন, আর Software উত্তরগুলো পড়তে সাহায্য করে।',
         vignetteLabel: 'Teacher-এর Camera Scan · Software Support',
         icon: 'scan',
         tint: 'coral',
@@ -984,17 +897,15 @@ const bnSlides: SlideTuple = [
         number: '০৫',
         tag: 'Analyse & Next Step',
         title: 'AI ও Machine Learning-এর Analysis',
-        shortText: 'AI ও Machine Learning আয়ানের উত্তর Analyze করে। কোন বিষয়গুলোতে তার আরও Practice দরকার, তা Teacher-কে জানায় এবং পরবর্তী Activity-এর Suggestion দেয়।',
-        ayaanStory:
-          'AI ও Machine Learning আয়ানের উত্তর Analyze করে। কোন জায়গায় তার আরও Practice দরকার, তা চিহ্নিত করে Teacher-এর Review-এর জন্য পরবর্তী Activity Suggest করে।',
+        shortText: 'AI ও Machine Learning সাকিবের উত্তর Analyze করে। কোন বিষয়গুলোতে তার আরও Practice দরকার, তা Teacher-কে জানায় এবং পরবর্তী Activity-এর Suggestion দেয়।',
+        sakibStory:
+          'AI ও Machine Learning সাকিবের উত্তর Analyze করে। কোন জায়গায় তার আরও Practice দরকার, তা চিহ্নিত করে Teacher-এর Review-এর জন্য পরবর্তী Activity Suggest করে।',
         vignetteLabel: 'Teacher Review করেন · Next Activity',
         icon: 'brainCircuit',
         tint: 'accent',
       },
     ],
     repeatLabel: 'এই Cycle চলতে থাকে',
-    loopSummary:
-      'প্রতিটি Cycle Teacher-কে আয়ানের শেখার অবস্থা আরও ভালোভাবে বুঝতে সাহায্য করে। সেই অনুযায়ী আয়ান পায় তার পরবর্তী ছোট Learning Step—যা তাকে আরও জ্ঞানী, চিন্তাশীল ও সৃজনশীল হতে সাহায্য করে।',
     loopChain: ['Teach', 'Prepare', 'Print & Distribute', 'Complete & Scan', 'Analyse & Next Step', 'Teach Again'],
   },
   {
@@ -1008,51 +919,41 @@ const bnSlides: SlideTuple = [
         id: 'policy8',
         icon: 'check',
         tint: 'sky',
-        title: 'নিয়মিত Learning Check-in',
-        classes: '১ম–৫ম শ্রেণি',
-        benefit: 'নিয়মিত ছোট Activity-এর মাধ্যমে Teacher পরীক্ষার আগেই বুঝতে পারেন, কোথায় Student-এর আরও Support দরকার।',
-        exampleLabel: 'Classroom Example',
-        example: '৫ মিনিটের Paper Activity · কোনো Marks নয়',
+        title: 'Regular Learning Check-in',
+        policyRef: 'সরকারি নীতি: NCF 2021 (§2.16) · NEP 2010',
+        benefit: 'ছোট Paper Activity-তে Teacher পরীক্ষার আগেই ঘাটতি বুঝতে পারেন।',
       },
       {
         id: 'policy1',
         icon: 'target',
         tint: 'leaf',
-        title: 'নিজের গতিতে Practice',
-        classes: '২য়–৫ম শ্রেণি',
-        benefit: 'প্রতিটি Student তার বর্তমান বোঝাপড়া ও প্রয়োজন অনুযায়ী Practice করার সুযোগ পায়।',
-        exampleLabel: 'Classroom Example',
-        example: 'Bangla ও Maths-এ Step-by-step Practice',
+        title: 'Own-Pace Practice',
+        policyRef: 'সরকারি নীতি: NCF 2021 (§2.14) · NEP 2010',
+        benefit: 'প্রতিটি Student তার বর্তমান বোঝাপড়া অনুযায়ী Practice পায়।',
       },
       {
         id: 'policy2',
         icon: 'puzzle',
         tint: 'sun',
         title: 'Play-এর মাধ্যমে Learning',
-        classes: 'প্লে–১ম শ্রেণি',
-        benefit: 'আনন্দময় Hands-on Activity-এর মাধ্যমে শিশুরা Counting, Sounds, Patterns ও মনোযোগের চর্চা করে।',
-        exampleLabel: 'Classroom Example',
-        example: 'বীজ, পাথর, কাপ ও Teacher-guided Games',
+        policyRef: 'সরকারি নীতি: NEP 2010 · NCF 2021 (§2.14)',
+        benefit: 'আনন্দময় Hands-on খেলায় Counting, ভাষা ও মনোযোগ গড়ে ওঠে।',
       },
       {
         id: 'policy19',
         icon: 'palette',
         tint: 'coral',
         title: 'Creativity ও Arts',
-        classes: '১ম–৫ম শ্রেণি',
-        benefit: 'আঁকা, Storytelling, কিছু তৈরি করা ও Creative Challenge-এর মাধ্যমে শিশুরা নিজের নতুন ভাবনা প্রকাশ করে।',
-        exampleLabel: 'Local Creative Idea',
-        example: 'কথা বলা রিকশা বা সুন্দরবনের কল্পিত নতুন প্রাণী',
+        policyRef: 'সরকারি নীতি: NCF 2021 (§2.6) · NEP 2010',
+        benefit: 'আঁকা, গল্প বলা ও কিছু তৈরির মাধ্যমে নতুন ভাবনা প্রকাশ পায়।',
       },
       {
         id: 'policy5',
         icon: 'question',
         tint: 'accent',
         title: 'প্রশ্ন করতে শেখা',
-        classes: '২য়–৫ম শ্রেণি',
-        benefit: 'Teacher-এর Guidance-এ শিশুরা ‘কেন’, ‘কীভাবে’ এবং ‘যদি এমন হতো’—এ ধরনের প্রশ্ন করতে শেখে।',
-        exampleLabel: 'Local Exploration',
-        example: 'নৌকা ভাসে, কিন্তু পাথর ডুবে যায় কেন?',
+        policyRef: 'সরকারি নীতি: NCF 2021 (§2.14) · NEP 2010',
+        benefit: 'Guided প্রশ্নের চর্চায় কৌতূহল ও যৌক্তিক চিন্তাশক্তি বাড়ে।',
       },
     ],
     teacherNote: 'প্রতিটি Pillar হলো Teacher-এর পরিচালনায় বাস্তব Classroom Practice—এগুলো আলাদা কোনো Software Game নয়।',
@@ -1067,67 +968,68 @@ const bnSlides: SlideTuple = [
       {
         icon: 'shield',
         title: 'নিরাপদ ও যত্নশীল তত্ত্বাবধান',
-        text: 'School-এ আসা থেকে ছুটি পর্যন্ত শিশুদের প্রতি যত্নশীল নজর রাখা হয়।',
+        text: 'School-এ আসা থেকে ছুটি পর্যন্ত যত্নশীল নজর রাখা হয়।',
         status: 'available',
-        statusLabel: 'Currently Available',
+        statusLabel: 'Available now',
       },
       {
         icon: 'phone',
         title: 'Phone ও WhatsApp-এ যোগাযোগ',
-        text: 'প্রয়োজনে School Office-এ Phone বা WhatsApp-এর মাধ্যমে সরাসরি যোগাযোগ করা যায়।',
+        text: 'প্রয়োজনে School Office-এ সরাসরি যোগাযোগ করা যায়।',
         status: 'available',
-        statusLabel: 'Currently Available',
+        statusLabel: 'Available now',
       },
       {
         icon: 'qr',
         title: 'Online Admission ও মজার Activity',
-        text: 'সহজ Online Application Form-এর সঙ্গে শিশুর জন্য একটি ছোট, আনন্দদায়ক Picture Activity।',
+        text: 'সহজ Online Form-এর সঙ্গে শিশুর জন্য আনন্দদায়ক Picture Activity।',
         status: 'available',
-        statusLabel: 'Currently Available',
+        statusLabel: 'Available now',
       },
       {
-        icon: 'message',
-        title: 'মাসিক Progress Update ও Learning Note',
-        text: 'Marks বা Ranking ছাড়াই Student Class-এ কী শিখছে ও Practice করছে, সে বিষয়ে সংক্ষিপ্ত Update।',
+        icon: 'bell',
+        title: 'WhatsApp ও Message-এ আসা-যাওয়ার Notification',
+        text: 'সন্তান School-এ পৌঁছালে ও ছুটি শেষে বের হলে অভিভাবকের ফোনে WhatsApp ও Message পাঠানো হবে।',
         status: 'planned',
-        statusLabel: '২০২৭ সালের Pilot-এ পরিকল্পিত',
+        statusLabel: 'প্রস্তাবিত',
+      },
+      {
+        icon: 'camera',
+        title: 'অভিভাবকদের জন্য Online CC Camera Access',
+        text: 'অনুমোদিত অভিভাবকেরা Online-এ CC Camera-র মাধ্যমে সন্তান ও Class পরিবেশ দেখে নিতে পারবেন।',
+        status: 'planned',
+        statusLabel: 'প্রস্তাবিত',
       },
     ],
-    // TODO(school): স্কুল কর্তৃপক্ষ আনুষ্ঠানিকভাবে নিশ্চিত করলে তবেই হোয়াটসঅ্যাপ আগমন বার্তা, অনলাইন রেজাল্ট বা সিসিটিভি সুবিধা এখানে যুক্ত করুন।
+    // TODO(school): স্কুল কর্তৃপক্ষ আনুষ্ঠানিকভাবে নিশ্চিত করলে অনলাইন রেজাল্ট সুবিধা এখানে যুক্ত করুন।
     confirmedExtraServices: [],
     environmentTitle: 'Future Thinkers Learning Environment',
     environment: [
       {
         icon: 'school',
         title: 'Teacher-led Learning',
-        text: 'Play থেকে Class 5 পর্যন্ত যত্ন ও শৃঙ্খলার সঙ্গে Teacher-এর নেতৃত্বে Class পরিচালনা।',
+        text: 'Play থেকে Class 5 পর্যন্ত যত্ন ও শৃঙ্খলায় Class পরিচালনা।',
       },
       {
         icon: 'target',
         title: 'ব্যক্তিগত Support-এর সুযোগ',
-        text: 'কোন Student-এর Support দরকার এবং কে আরও এগিয়ে যাওয়ার জন্য প্রস্তুত—তা বুঝতে সাহায্য করে।',
+        text: 'কার Support বা বাড়তি চ্যালেঞ্জ দরকার তা দ্রুত বোঝা যায়।',
       },
       {
         icon: 'puzzle',
         title: 'Play, Creativity ও Exploration',
-        text: 'ছোটদের জন্য Play-based Learning এবং বড় Class-এর জন্য প্রশ্ন করা ও Creative Practice।',
+        text: 'ছোটদের Play-based Learning; বড়দের প্রশ্ন ও Creative চর্চা।',
       },
       {
         icon: 'clock',
         title: 'Screen Time সীমিত',
-        text: 'বেশির ভাগ Activity কাগজে হয়। Digital Tool ব্যবহার করা হলে তা সীমিত সময়ের জন্য এবং Teacher-এর তত্ত্বাবধানে।',
+        text: 'বেশির ভাগ কাজ কাগজে; Digital Tool সীমিত ও তত্ত্বাবধানে।',
       },
       {
         icon: 'graduation',
         title: '২০২৭ সালে Teacher Training ও Support',
-        text: 'Pilot Programme-এর অংশ হিসেবে ২০২৭ সালে Tablab Research, Teacher-দের Training ও Support দেবে।',
+        text: '২০২৭ সালে Tablab Research শিক্ষকদের Training ও Support দেবে।',
       },
-    ],
-    leadershipTitle: 'School ও Research Leadership',
-    leaders: [
-      { role: 'Director, Ideal Kindergarten School', name: 'মোহাম্মদ আরশ আলী' },
-      { role: 'Lead Researcher', name: 'খন্দকার রিফাত মুহতাসিম' },
-      { role: 'Co-Researchers', name: 'রুপক কান্তি দেব · আজিজুল হাকিম রাহী' },
     ],
     campusPhoto: null,
     parentTestimonial: null,
@@ -1137,28 +1039,28 @@ const bnSlides: SlideTuple = [
     menuTitle: 'Research ও Trust',
     eyebrow: 'Research, আস্থা ও অভিভাবকদের প্রশ্ন',
     title: 'প্রকাশিত Research-এর ভিত্তিতে, শিশুদের শেখার কথা মাথায় রেখে তৈরি।',
-    subtitle: 'প্রকাশিত Education Research-এর ভিত্তিতে Programme-টি তৈরি করা হয়েছে। ২০২৭ সালে Ideal Kindergarten School-এর Pilot Programme-এ এটি স্বচ্ছভাবে মূল্যায়ন করা হবে।',
+    subtitle: 'প্রকাশিত Education Research-এর ভিত্তিতে তৈরি; ২০২৭ সালে IKS Pilot Programme-এ স্বচ্ছভাবে মূল্যায়ন হবে।',
     researchTitle: 'প্রকাশিত Research-এর ভিত্তি',
     findings: [
       {
         title: 'Feedback শেখার উন্নতিতে সাহায্য করে',
-        summary: 'সময়মতো এবং নির্দিষ্ট কাজের ওপর Feedback পেলে শিশুরা বুঝতে পারে পরের ধাপে কী করতে হবে—বিশেষ করে যাদের আরও Support দরকার।',
-        reference: 'Black ও Wiliam (১৯৯৮)',
+        summary: 'সময়মতো কাজের ওপর Feedback পেলে শিশুরা বুঝতে পারে পরের ধাপে কী করতে হবে।',
+        reference: 'Black & Wiliam (1998)',
       },
       {
         title: 'শিশুর Learning Level অনুযায়ী শেখা',
-        summary: 'শিশু বর্তমানে কতটুকু বুঝেছে, সেই অনুযায়ী Practice সাজালে Maths ও Language Learning-এ উন্নতি হতে পারে।',
-        reference: 'Muralidharan, Singh ও Ganimian (২০১৯); Banerjee ও সহকর্মী (২০০৭)',
+        summary: 'বর্তমান বোঝাপড়া অনুযায়ী Practice দিলে Maths ও ভাষায় দ্রুত উন্নতি হয়।',
+        reference: 'Muralidharan, Singh & Ganimian (2019); Banerjee et al. (2007)',
       },
       {
         title: 'ছোট ছোট নিয়মিত Practice',
-        summary: 'চাপমুক্ত ছোট ছোট Practice, শুধু বারবার পড়ার তুলনায়, দীর্ঘ সময় মনে রাখতে এবং ধারণা পরিষ্কার করতে সাহায্য করতে পারে।',
-        reference: 'Roediger ও Karpicke (২০০৬)',
+        summary: 'চাপমুক্ত নিয়মিত Practice শুধু মুখস্থ পড়ার চেয়ে দীর্ঘস্থায়ী স্মৃতি গড়তে সাহায্য করে।',
+        reference: 'Roediger & Karpicke (2006)',
       },
       {
         title: 'Guided Play ও প্রশ্ন করার অভ্যাস',
-        summary: 'Teacher-এর Guidance-এ খেলা প্রাথমিক গণিত ও Self-regulation-এ সাহায্য করতে পারে। প্রশ্ন করতে শেখাও বিষয়টি ভালোভাবে বুঝতে সাহায্য করে।',
-        reference: 'Skene ও সহকর্মী (২০২২); King (১৯৯৪)',
+        summary: 'Guided Play গণিত ও Self-regulation বাড়ায়; প্রশ্ন করা যুক্তিবোধ শক্তিশালী করে।',
+        reference: 'Skene et al. (2022); King (1994)',
       },
     ],
     assurancesTitle: 'অভিভাবকদের জন্য গুরুত্বপূর্ণ নিশ্চয়তা',
@@ -1166,32 +1068,24 @@ const bnSlides: SlideTuple = [
       {
         icon: 'book',
         title: 'National Curriculum-এর সঙ্গে সামঞ্জস্য',
-        text: 'National Curriculum Framework (NCF 2021) ও National Education Policy 2010-এর Competency-এর সঙ্গে মিল রেখে নিয়মিত Class-এর অংশ হিসেবে পরিচালিত হবে।',
+        text: 'NCF 2021 ও NEP 2010-এর মূল দক্ষতার সঙ্গে মিল রেখে নিয়মিত Class-এ পরিচালিত।',
       },
       {
         icon: 'school',
         title: 'Teacher-এর পূর্ণ সিদ্ধান্ত',
-        text: 'Class-এ কোনো Suggestion ব্যবহার করার আগে Teacher তা Review করেন। চূড়ান্ত সিদ্ধান্ত সবসময় Teacher-এর।',
+        text: 'প্রতিটি Suggestion আগে Teacher Review করেন; চূড়ান্ত সিদ্ধান্ত Teacher-এর।',
       },
       {
         icon: 'paper',
         title: 'Paper-first, Screen-light Learning',
-        text: 'Paper Activity, Hands-on Play ও আলোচনা শেখার মূল অংশ। শিশুদের নিজস্ব Smartphone-এর প্রয়োজন নেই।',
+        text: 'কাগজ, খেলা ও আলোচনাই মূল; শিশুদের নিজস্ব Smartphone প্রয়োজন নেই।',
       },
       {
         icon: 'lock',
         title: 'Student Privacy ও Parent Consent',
-        text: 'Pilot Research-এ অংশ নিতে Parent-এর Written Consent প্রয়োজন। Privacy রক্ষায় Pseudonymous ID ব্যবহার করা হবে। স্পষ্ট সম্মতি ছাড়া Student-দের কাজ কোনো AI Model প্রশিক্ষণে ব্যবহার করা হবে না।',
+        text: 'লিখিত Parent Consent বাধ্যতামূলক; Pseudonymous ID প্রতিটি শিশুর সুরক্ষা নিশ্চিত করে।',
       },
     ],
-    timelineTitle: '২০২৭–২০২৮ IKS Pilot Evaluation Timeline',
-    timeline: [
-      { label: 'Baseline Assessment', when: 'জানু–ফেব্রু ২০২৭' },
-      { label: 'Midline Review', when: 'জুন–জুলাই ২০২৭' },
-      { label: 'Endline Assessment', when: 'সেপ্টে–নভে ২০২৭' },
-      { label: 'Retention Check', when: 'ডিসে ২০২৭–ফেব্রু ২০২৮' },
-    ],
-    timelineNote: 'প্রতিটি Pilot Policy-এর Timeline আলাদা হতে পারে। বিস্তারিত Research Methodology, Wait-list Plan ও Reference Programme Page-এ দেখুন।',
     researchLinkLabel: 'সম্পূর্ণ Research ও ৫টি Pilot Policy দেখুন',
   },
   {
@@ -1201,30 +1095,7 @@ const bnSlides: SlideTuple = [
     title: 'Admission Open: Play থেকে Class 5',
     headline: '২০২৭ সালে আপনার সন্তানের Future Thinker হয়ে ওঠার যাত্রা শুরু হোক।',
     closingMessage: 'প্রতিটি শিশুর শেখার ধরন আলাদা। আসুন, একসঙ্গে তার আগ্রহ ও সম্ভাবনা আবিষ্কার করি।',
-    stepsTitle: 'Admission-এর তিনটি সহজ ধাপ',
-    steps: [
-      {
-        step: '১',
-        title: 'Phone করুন অথবা Online Apply করুন',
-        text: 'Online Application Form পূরণ করুন—সঙ্গে থাকবে শিশুর জন্য একটি সহজ Picture Activity। অথবা সরাসরি School Office-এ Phone করুন।',
-        icon: 'phone',
-      },
-      {
-        step: '২',
-        title: 'Campus Visit',
-        text: 'তাজপুর বাজার, ওসমানীনগরে আমাদের Campus-এ আসুন, School ঘুরে দেখুন এবং Teacher-দের সঙ্গে কথা বলুন।',
-        icon: 'school',
-      },
-      {
-        step: '৩',
-        title: 'Admission Complete করুন',
-        text: 'Admission-এর প্রয়োজনীয় ধাপগুলো শেষ করে ২০২৭ শিক্ষাবর্ষের জন্য প্রস্তুত হোন।',
-        icon: 'check',
-      },
-    ],
     primaryCta: 'Apply Online',
-    secondaryCta: 'School-এর সঙ্গে যোগাযোগ করুন',
-    contactTitle: 'School Office-এ যোগাযোগ করুন',
     qrTitle: 'QR Code Scan করে Apply করুন',
     qrText: 'Online Admission Form খুলতে Phone-এর Camera দিয়ে QR Code Scan করুন।',
     qrAlt: 'Ideal Kindergarten School-এর Online Admission Form-এর QR Code',

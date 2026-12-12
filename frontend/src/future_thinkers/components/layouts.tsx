@@ -1,10 +1,8 @@
-import { ArrowRight, ChevronRight, ExternalLink, MessageCircle, Phone, QrCode, ShieldCheck } from 'lucide-react'
+import { ArrowRight, ChevronRight, ExternalLink, QrCode, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router'
 import { LOGO_MARK_SVG } from '../../brand'
 import { ButtonLink } from '../../components/ui/Button'
 import { cx } from '../../components/ui/cx'
-import { SCHOOL } from '../../data/content'
-import { formatNumber } from '../../format'
 import { useLang } from '../../lang-context'
 import { PAGE_PATH } from '../outline'
 import type {
@@ -20,17 +18,16 @@ import type {
 } from '../slides'
 import { GrowthWheel } from './GrowthWheel'
 import {
-  AyaanAvatar,
   BalanceCycleSvg,
   ClassroomChallengeSvg,
   EinzoDiagram,
   PillarVignetteSvg,
+  SakibAvatar,
   TodayVisualSvg,
   YesterdayVisualSvg,
 } from './illustrations'
 import {
   DeckIconBadge,
-  EyebrowLabel,
   IllustrationFrame,
   SectionLabel,
   SourceNote,
@@ -49,16 +46,16 @@ export function CoverLayout({ slide }: P<CoverSlide>) {
       <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sky/10" />
       <div aria-hidden className="pointer-events-none absolute -bottom-28 left-1/4 h-64 w-64 rounded-full bg-sun/10" />
 
-      <div className="relative grid items-center gap-6 @2xl:grid-cols-[1.18fr_0.92fr] @4xl:gap-10">
+      <div className="relative grid items-center gap-8 @2xl:grid-cols-[1.15fr_0.95fr] @4xl:gap-12">
         <div className="slide-stagger" style={{ ['--stagger' as string]: '0ms' }}>
-          <div className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pr-4 pl-2 text-xs font-bold text-brand-800 shadow-xs ring-1 ring-brand-200 @4xl:text-sm">
-            <img src={LOGO_MARK_SVG} alt="" width={22} height={22} className="h-5.5 w-5.5 shrink-0" />
+          <div className="inline-flex items-center gap-2.5 text-xs font-bold tracking-wide text-brand-700 @4xl:text-sm">
+            <img src={LOGO_MARK_SVG} alt="" width={24} height={24} className="h-6 w-6 shrink-0" />
             <span>{slide.eyebrow}</span>
           </div>
 
           <h1
             tabIndex={-1}
-            className="mt-4 font-display text-[2rem] leading-[1.12] font-extrabold text-ink outline-none @2xl:text-[2.5rem] @4xl:text-[3.15rem]"
+            className="mt-4 font-display text-[2.1rem] leading-[1.1] font-extrabold text-ink outline-none @2xl:text-[2.65rem] @4xl:text-[3.35rem]"
           >
             {slide.title}
           </h1>
@@ -67,33 +64,15 @@ export function CoverLayout({ slide }: P<CoverSlide>) {
             {slide.tagline}
           </p>
 
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-ink/85 @4xl:text-xl">{slide.subtitle}</p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/85 @4xl:text-xl">{slide.subtitle}</p>
 
-          {/* Brand hierarchy strip: IKS (school) → Future Thinkers → Einzo → Tablab Research */}
-          <dl className="mt-5 grid grid-cols-2 gap-2 @2xl:grid-cols-4">
-            {slide.brandHierarchy.map((b, i) => (
-              <div
-                key={b.label}
-                className={cx(
-                  'rounded-xl px-3 py-2 ring-1',
-                  i === 0 ? 'bg-brand-700 text-white ring-brand-700' : 'bg-white/90 text-ink ring-brand-200',
-                )}
-              >
-                <dt className={cx('text-[11px] font-semibold', i === 0 ? 'text-brand-200' : 'text-brand-700')}>
-                  {b.label}
-                </dt>
-                <dd className="mt-0.5 text-xs font-bold leading-snug @4xl:text-[13px]">{b.name}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <p className="mt-3 text-xs font-medium text-brand-700 @4xl:text-sm">{slide.partnerLine}</p>
+          <div className="mt-7 border-t border-brand-200/80 pt-4">
+            <p className="text-xs font-semibold text-brand-700 @4xl:text-sm">{slide.partnerLine}</p>
+          </div>
         </div>
 
         <div className="slide-stagger flex flex-col items-center gap-3" style={{ ['--stagger' as string]: '100ms' }}>
-          <div className="w-full rounded-3xl bg-white/85 p-4 shadow-sm ring-1 ring-brand-200/80 backdrop-blur-xs @4xl:p-5">
-            <EinzoDiagram venn={slide.venn} />
-          </div>
+          <EinzoDiagram venn={slide.venn} />
           {slide.schoolPhoto && (
             <img
               src={slide.schoolPhoto.src}
@@ -114,37 +93,19 @@ export function CoverLayout({ slide }: P<CoverSlide>) {
 
 export function ProblemLayout({ slide }: P<ProblemSlide>) {
   return (
-    <div className="flex flex-1 flex-col justify-center gap-3.5 @4xl:gap-3">
+    <div className="flex flex-1 flex-col justify-center gap-4 @4xl:gap-4">
       <p className="max-w-4xl text-sm leading-relaxed text-ink/80 @4xl:text-base">{slide.intro}</p>
 
-      <div className="grid items-stretch gap-4 @2xl:grid-cols-[0.95fr_1.15fr]">
-        {/* Left: Dominant classroom illustration + Memorising vs Understanding ladder */}
-        <div className="slide-stagger flex flex-col justify-between gap-2.5" style={{ ['--stagger' as string]: '0ms' }}>
-          <IllustrationFrame className="flex flex-1 items-center justify-center p-2.5">
-            <ClassroomChallengeSvg className="max-h-56 w-auto" />
+      <div className="grid items-stretch gap-5 @2xl:grid-cols-[1fr_1.1fr]">
+        {/* Left: Dominant animated classroom illustration */}
+        <div className="slide-stagger flex flex-col" style={{ ['--stagger' as string]: '0ms' }}>
+          <IllustrationFrame className="flex flex-1 items-center justify-center p-3">
+            <ClassroomChallengeSvg className="max-h-72 w-auto" />
           </IllustrationFrame>
-
-          <div className="rounded-2xl bg-white p-3 ring-1 ring-brand-200">
-            <p className="text-xs font-bold text-brand-700">{slide.contrastTitle}</p>
-            <ol className="mt-2 grid grid-cols-2 gap-1.5 @2xl:grid-cols-4">
-              {slide.contrastStages.map((stage, i) => (
-                <li
-                  key={stage}
-                  className={cx(
-                    'flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs leading-tight font-semibold',
-                    i === 0 ? 'bg-brand-100 text-brand-700' : 'bg-leaf-50 text-leaf-700 ring-1 ring-leaf/30',
-                  )}
-                >
-                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
-                  <span>{stage}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
         </div>
 
         {/* Right: Three supportive problem cards */}
-        <ul className="flex flex-col justify-between gap-2.5">
+        <ul className="flex flex-col justify-between gap-3">
           {slide.cards.map((card, i) => (
             <li
               key={card.title}
@@ -206,15 +167,15 @@ export function SolutionLayout({ slide }: P<SolutionSlide>) {
         </ul>
 
         {/* Right: Circular diagram + clean 3-step explanation */}
-        <div className="slide-stagger flex flex-col gap-2 rounded-2xl bg-brand-50/60 p-3 ring-1 ring-brand-200/80" style={{ ['--stagger' as string]: '80ms' }}>
+        <div className="slide-stagger flex flex-col gap-2.5 rounded-2xl bg-brand-50/60 p-3.5 ring-1 ring-brand-200/80" style={{ ['--stagger' as string]: '80ms' }}>
           <SectionLabel>{slide.processTitle}</SectionLabel>
-          <BalanceCycleSvg labels={stepShort} centerLabel={centerLabel} className="mx-auto max-h-42" />
+          <BalanceCycleSvg labels={stepShort} centerLabel={centerLabel} className="mx-auto max-h-44" />
           <ol className="grid gap-2 @2xl:grid-cols-3">
             {slide.steps.map((s) => (
-              <li key={s.step} className="rounded-xl bg-white p-2 ring-1 ring-brand-200/80">
-                <p className="text-[11px] font-bold text-brand-700">{s.step}</p>
+              <li key={s.step} className="rounded-xl bg-white px-2.5 py-2 ring-1 ring-brand-200/80">
+                <p className="text-[10px] font-bold tracking-wide text-brand-700 uppercase">{s.step}</p>
                 <p className="mt-0.5 font-display text-xs font-bold text-ink @4xl:text-[13px]">{s.title}</p>
-                <p className="mt-0.5 text-[11px] leading-[1.35] text-ink/75">{s.text}</p>
+                <p className="mt-0.5 text-[11px] leading-[1.3] text-ink/75">{s.text}</p>
               </li>
             ))}
           </ol>
@@ -224,11 +185,11 @@ export function SolutionLayout({ slide }: P<SolutionSlide>) {
   )
 }
 
-/* ------------------------------------------------------------------ 4. Ayaan's Father's Story: Why Change? */
+/* ------------------------------------------------------------------ 4. Sakib's Father's Story: Why Change? */
 
 export function FatherStoryLayout({ slide }: P<FatherStorySlide>) {
   return (
-    <div className="flex flex-1 flex-col justify-center gap-2.5">
+    <div className="flex flex-1 flex-col justify-center gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm leading-snug text-ink/85 @4xl:text-[15px]">{slide.storyIntro}</p>
         <span className="inline-flex items-center gap-2 rounded-full bg-accent-50 px-3 py-0.5 text-xs font-semibold text-accent-800 ring-1 ring-accent/40">
@@ -237,11 +198,11 @@ export function FatherStoryLayout({ slide }: P<FatherStorySlide>) {
       </div>
 
       {/* Two-panel generational contrast: Father's linear path vs Today's technological world */}
-      <div className="grid items-stretch gap-3 @2xl:grid-cols-[1.24fr_0.96fr]">
-        {/* Left: Ayaan's father's linear learning steps */}
-        <SupportCard staggerMs={0} className="flex flex-col justify-between gap-2 bg-brand-50/75 p-3">
-          <div className="flex items-center gap-3">
-            <div className="hidden w-24 shrink-0 sm:block">
+      <div className="grid items-stretch gap-2.5 @2xl:grid-cols-[1.24fr_0.96fr]">
+        {/* Left: Sakib's father's linear learning steps */}
+        <SupportCard staggerMs={0} className="flex flex-col justify-between gap-1.5 bg-brand-50/75 p-2.5">
+          <div className="flex items-center gap-2.5">
+            <div className="hidden w-20 shrink-0 sm:block">
               <YesterdayVisualSvg />
             </div>
             <div className="min-w-0">
@@ -301,10 +262,10 @@ export function FatherStoryLayout({ slide }: P<FatherStorySlide>) {
           </p>
         </SupportCard>
 
-        {/* Right: Ayaan's technological world today */}
-        <SupportCard staggerMs={45} className="flex flex-col justify-between gap-2 bg-accent-50/45 p-3 ring-accent/40">
-          <div className="flex items-center gap-3">
-            <div className="hidden w-24 shrink-0 sm:block">
+        {/* Right: Sakib's technological world today */}
+        <SupportCard staggerMs={45} className="flex flex-col justify-between gap-1.5 bg-accent-50/45 p-2.5 ring-accent/40">
+          <div className="flex items-center gap-2.5">
+            <div className="hidden w-20 shrink-0 sm:block">
               <TodayVisualSvg />
             </div>
             <div className="min-w-0">
@@ -333,21 +294,21 @@ export function FatherStoryLayout({ slide }: P<FatherStorySlide>) {
       {/* Central reflective question */}
       <blockquote
         style={{ ['--stagger' as string]: '90ms' }}
-        className="slide-stagger flex items-center gap-3 rounded-2xl border-l-4 border-accent bg-white px-3.5 py-2.5 shadow-xs ring-1 ring-brand-200"
+        className="slide-stagger flex items-center gap-3 rounded-2xl border-l-4 border-accent bg-white px-3.5 py-2 shadow-xs ring-1 ring-brand-200"
       >
-        <AyaanAvatar size={42} className="hidden sm:block" />
+        <SakibAvatar size={38} className="hidden sm:block" />
         <div>
-          <p className="font-display text-base leading-snug font-bold text-ink @2xl:text-[1.0625rem] @4xl:text-[1.125rem]">
+          <p className="font-display text-base leading-snug font-bold text-ink @2xl:text-[1.0625rem]">
             {slide.centralQuestion}
           </p>
-          <p className="mt-1 text-xs font-semibold text-brand-700 @4xl:text-sm">{slide.bottomBridge}</p>
+          <p className="mt-0.5 text-xs font-semibold text-brand-700 @4xl:text-sm">{slide.bottomBridge}</p>
         </div>
       </blockquote>
     </div>
   )
 }
 
-/* ------------------------------------------------------------------ 5. The 1% Growth Wheel (Ayaan's Learning Journey) */
+/* ------------------------------------------------------------------ 5. The 1% Growth Wheel (Sakib's Learning Journey) */
 
 export function AtomicStoryLayout({ slide }: P<AtomicStorySlide>) {
   return <GrowthWheel slide={slide} />
@@ -357,42 +318,38 @@ export function AtomicStoryLayout({ slide }: P<AtomicStorySlide>) {
 
 export function PillarsLayout({ slide }: P<PillarsSlide>) {
   return (
-    <div className="flex flex-1 flex-col justify-center gap-3.5">
+    <div className="flex flex-1 flex-col justify-center gap-4">
       <p className="max-w-4xl text-sm leading-relaxed text-ink/80 @4xl:text-base">{slide.subtitle}</p>
 
-      <ul className="grid gap-3 @2xl:grid-cols-2 @4xl:grid-cols-5">
+      <ul className="grid gap-3.5 @2xl:grid-cols-2 @4xl:grid-cols-5">
         {slide.pillars.map((p, i) => {
           const tint = TINTS[p.tint]
           return (
             <li
               key={p.id}
               style={{ ['--stagger' as string]: `${i * 40}ms` }}
-              className="slide-stagger relative flex flex-col overflow-hidden rounded-2xl bg-white p-3.5 ring-1 ring-brand-200"
+              className="slide-stagger relative flex flex-col overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-brand-200"
             >
               <span aria-hidden className={cx('absolute inset-x-0 top-0 h-1.5', tint.bar)} />
               <div className="flex items-center justify-between gap-2 pt-1">
                 <DeckIconBadge icon={p.icon} size="sm" className={tint.soft} />
-                <span className={cx('rounded-full px-2.5 py-0.5 text-[11px] font-bold text-brand-900 ring-1', tint.soft, tint.ring)}>
-                  {p.classes}
-                </span>
               </div>
 
-              <div className="my-2.5 flex justify-center rounded-xl bg-surface py-1.5 ring-1 ring-brand-100">
+              <div className="my-3 flex justify-center rounded-xl bg-surface py-2.5 ring-1 ring-brand-100">
                 <PillarVignetteSvg id={p.id} />
               </div>
 
               <h2 className="font-display text-base leading-snug font-bold text-ink">{p.title}</h2>
-              <p className="mt-1 flex-1 text-xs leading-snug text-ink/80 @4xl:text-[13px]">{p.benefit}</p>
-
-              <div className="mt-2.5 rounded-xl bg-brand-50/80 px-2.5 py-1.5 text-[11px] leading-snug text-brand-800">
-                <span className="font-bold">{p.exampleLabel}:</span> {p.example}
-              </div>
+              <p className="mt-1.5 flex-1 text-xs leading-relaxed text-ink/80 @4xl:text-[13px]">{p.benefit}</p>
+              <p className="mt-3 border-t border-brand-100 pt-2 text-[11px] leading-snug font-semibold text-brand-700">
+                {p.policyRef}
+              </p>
             </li>
           )
         })}
       </ul>
 
-      <p className="flex items-center gap-2 rounded-xl bg-leaf-50 px-4 py-2 text-xs font-semibold text-leaf-700 ring-1 ring-leaf/30 @4xl:text-sm">
+      <p className="flex items-center gap-2 rounded-xl bg-leaf-50 px-4 py-2.5 text-xs font-semibold text-leaf-700 ring-1 ring-leaf/30 @4xl:text-sm">
         <ShieldCheck aria-hidden className="h-4 w-4 shrink-0" />
         <span>{slide.teacherNote}</span>
       </p>
@@ -408,8 +365,8 @@ export function SchoolBenefitsLayout({ slide }: P<SchoolBenefitsSlide>) {
 
   return (
     <div className="flex flex-1 flex-col justify-center gap-3">
-      <div className="grid gap-4 @2xl:grid-cols-2">
-        {/* Section A: Verified parent communication & school services */}
+      <div className="grid items-stretch gap-5 @2xl:grid-cols-2">
+        {/* Section A: Parent communication & school services */}
         <div className="slide-stagger flex flex-col gap-2.5 rounded-2xl bg-surface p-4 ring-1 ring-brand-200/85" style={{ ['--stagger' as string]: '0ms' }}>
           <div className="flex items-center justify-between gap-2">
             <SectionLabel>{slide.servicesTitle}</SectionLabel>
@@ -420,7 +377,7 @@ export function SchoolBenefitsLayout({ slide }: P<SchoolBenefitsSlide>) {
             {allServices.map((item) => {
               const isLive = item.status === 'available'
               return (
-                <li key={item.title} className="flex items-start gap-3 rounded-xl bg-white p-2.5 ring-1 ring-brand-100">
+                <li key={item.title} className="flex items-start gap-3 rounded-xl bg-white px-3 py-2 ring-1 ring-brand-100">
                   <DeckIconBadge
                     icon={item.icon}
                     size="xs"
@@ -445,12 +402,6 @@ export function SchoolBenefitsLayout({ slide }: P<SchoolBenefitsSlide>) {
             })}
           </ul>
 
-          {/* Verified office & online admission communication preview */}
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 rounded-xl bg-brand-700 px-3.5 py-2 text-xs text-white">
-            <span className="font-semibold">{t.school.address}</span>
-            <span className="font-bold tabular-nums">{t.school.phone}</span>
-          </div>
-
           {slide.campusPhoto && (
             <img
               src={slide.campusPhoto.src}
@@ -468,13 +419,13 @@ export function SchoolBenefitsLayout({ slide }: P<SchoolBenefitsSlide>) {
           )}
         </div>
 
-        {/* Section B: Learning environment & Leadership strip */}
-        <div className="slide-stagger flex flex-col justify-between gap-3" style={{ ['--stagger' as string]: '80ms' }}>
-          <div className="rounded-2xl bg-white p-4 ring-1 ring-brand-200">
+        {/* Section B: Learning environment & verified school contact bar */}
+        <div className="slide-stagger flex flex-col justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-brand-200" style={{ ['--stagger' as string]: '80ms' }}>
+          <div>
             <SectionLabel>{slide.environmentTitle}</SectionLabel>
-            <ul className="mt-2.5 space-y-2">
+            <ul className="mt-3 space-y-3">
               {slide.environment.map((env) => (
-                <li key={env.title} className="flex items-start gap-2.5">
+                <li key={env.title} className="flex items-start gap-3">
                   <DeckIconBadge icon={env.icon} size="xs" className="mt-0.5 bg-brand-50" />
                   <div>
                     <h3 className="font-display text-sm font-bold text-ink">{env.title}</h3>
@@ -485,17 +436,9 @@ export function SchoolBenefitsLayout({ slide }: P<SchoolBenefitsSlide>) {
             </ul>
           </div>
 
-          {/* Secondary leadership strip */}
-          <div className="rounded-2xl bg-brand-50/75 px-4 py-3 ring-1 ring-brand-200/80">
-            <p className="text-[11px] font-bold tracking-wide text-brand-700 uppercase">{slide.leadershipTitle}</p>
-            <dl className="mt-1.5 grid gap-2 sm:grid-cols-3">
-              {slide.leaders.map((leader) => (
-                <div key={leader.name} className="rounded-xl bg-white px-2.5 py-2 ring-1 ring-brand-100">
-                  <dt className="text-[10px] font-semibold text-brand-700">{leader.role}</dt>
-                  <dd className="mt-0.5 text-xs font-bold leading-snug text-ink">{leader.name}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-brand-700 px-4 py-2.5 text-xs text-white">
+            <span className="font-semibold">{t.school.address}</span>
+            <span className="font-bold tabular-nums">{t.school.phone}</span>
           </div>
         </div>
       </div>
@@ -507,36 +450,36 @@ export function SchoolBenefitsLayout({ slide }: P<SchoolBenefitsSlide>) {
 
 export function ResearchFaqLayout({ slide }: P<ResearchFaqSlide>) {
   return (
-    <div className="flex flex-1 flex-col justify-center gap-2.5">
-      <p className="max-w-4xl text-sm leading-snug text-ink/80">{slide.subtitle}</p>
+    <div className="flex flex-1 flex-col justify-center gap-3.5">
+      <p className="max-w-4xl text-sm leading-snug text-ink/80 @4xl:text-base">{slide.subtitle}</p>
 
-      <div className="grid gap-3 @2xl:grid-cols-2">
+      <div className="grid gap-4 @2xl:grid-cols-2">
         {/* Left: 4 verified research findings */}
-        <div className="slide-stagger rounded-2xl bg-surface p-3 ring-1 ring-brand-200/85" style={{ ['--stagger' as string]: '0ms' }}>
+        <div className="slide-stagger rounded-2xl bg-surface p-4 ring-1 ring-brand-200/85" style={{ ['--stagger' as string]: '0ms' }}>
           <SectionLabel>{slide.researchTitle}</SectionLabel>
-          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
             {slide.findings.map((f) => (
-              <li key={f.title} className="flex flex-col justify-between rounded-xl bg-white p-2.5 ring-1 ring-brand-100">
+              <li key={f.title} className="flex flex-col justify-between rounded-xl bg-white p-3 ring-1 ring-brand-100">
                 <div>
                   <h3 className="font-display text-xs font-bold text-ink @4xl:text-[13px]">{f.title}</h3>
-                  <p className="mt-0.5 text-xs leading-[1.35] text-ink/80">{f.summary}</p>
+                  <p className="mt-1 text-xs leading-[1.4] text-ink/80">{f.summary}</p>
                 </div>
-                <SourceNote className="mt-1 font-semibold">{f.reference}</SourceNote>
+                <SourceNote className="mt-1.5 font-semibold">{f.reference}</SourceNote>
               </li>
             ))}
           </ul>
         </div>
 
         {/* Right: 4 clear parent assurances */}
-        <div className="slide-stagger rounded-2xl bg-leaf-50/55 p-3 ring-1 ring-leaf/35" style={{ ['--stagger' as string]: '45ms' }}>
+        <div className="slide-stagger rounded-2xl bg-leaf-50/55 p-4 ring-1 ring-leaf/35" style={{ ['--stagger' as string]: '45ms' }}>
           <SectionLabel className="text-leaf-700">{slide.assurancesTitle}</SectionLabel>
-          <ul className="mt-2 space-y-1.5">
+          <ul className="mt-2.5 space-y-2">
             {slide.assurances.map((a) => (
-              <li key={a.title} className="flex items-start gap-2.5 rounded-xl bg-white px-2.5 py-2 ring-1 ring-leaf/25">
+              <li key={a.title} className="flex items-start gap-3 rounded-xl bg-white px-3 py-2.5 ring-1 ring-leaf/25">
                 <DeckIconBadge icon={a.icon} size="xs" className="bg-leaf-50 text-leaf-700 ring-leaf/30" />
                 <div>
                   <h3 className="font-display text-xs font-bold text-ink @4xl:text-[13px]">{a.title}</h3>
-                  <p className="mt-0.5 text-xs leading-[1.35] text-ink/80">{a.text}</p>
+                  <p className="mt-0.5 text-xs leading-[1.4] text-ink/80">{a.text}</p>
                 </div>
               </li>
             ))}
@@ -544,35 +487,11 @@ export function ResearchFaqLayout({ slide }: P<ResearchFaqSlide>) {
         </div>
       </div>
 
-      {/* Bottom 2027–2028 timeline + link to detailed research page */}
-      <div
-        style={{ ['--stagger' as string]: '90ms' }}
-        className="slide-stagger flex flex-col gap-2 rounded-2xl bg-white px-3.5 py-2 ring-1 ring-brand-200 @4xl:flex-row @4xl:items-center @4xl:justify-between"
-      >
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-xs font-bold text-brand-700">{slide.timelineTitle}:</span>
-            <ol className="flex flex-wrap items-center gap-1.5">
-              {slide.timeline.map((step, i) => (
-                <li
-                  key={step.label}
-                  className={cx(
-                    'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] ring-1',
-                    i === 0 ? 'bg-brand-700 font-semibold text-white ring-brand-700' : 'bg-brand-50 text-ink ring-brand-200',
-                  )}
-                >
-                  <span className="font-bold">{step.label}</span>
-                  <span className={i === 0 ? 'text-brand-200' : 'text-brand-700'}>({step.when})</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <p className="mt-1 text-[11px] leading-snug text-brand-700">{slide.timelineNote}</p>
-        </div>
-
+      {/* Single clean CTA link to full research page */}
+      <div className="slide-stagger flex justify-end" style={{ ['--stagger' as string]: '90ms' }}>
         <Link
           to={PAGE_PATH}
-          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800 ring-1 ring-brand-200 transition-colors hover:bg-brand-100 focus-visible:outline-2 focus-visible:outline-brand-500 @4xl:self-center"
+          className="inline-flex items-center gap-2 rounded-xl bg-brand-50 px-4 py-2 text-xs font-bold text-brand-800 ring-1 ring-brand-200 transition-colors hover:bg-brand-100 focus-visible:outline-2 focus-visible:outline-brand-500 @4xl:text-sm"
         >
           <span>{slide.researchLinkLabel}</span>
           <ExternalLink aria-hidden className="h-3.5 w-3.5" />
@@ -585,99 +504,61 @@ export function ResearchFaqLayout({ slide }: P<ResearchFaqSlide>) {
 /* ------------------------------------------------------------------ 9. Admission: Call to Action */
 
 export function CtaLayout({ slide }: P<CtaSlide>) {
-  const { t, lang } = useLang()
+  const { t } = useLang()
 
   return (
-    <div className="flex flex-1 flex-col justify-center gap-4">
-      <div className="grid items-center gap-6 @2xl:grid-cols-[1.4fr_auto] @4xl:gap-10">
+    <div className="flex flex-1 flex-col justify-center">
+      <div className="grid items-center gap-8 @2xl:grid-cols-[1.2fr_0.8fr] @4xl:gap-12">
         <div className="slide-stagger" style={{ ['--stagger' as string]: '0ms' }}>
-          <h2 className="font-display text-[1.6rem] leading-tight font-extrabold text-ink @2xl:text-[1.95rem] @4xl:text-[2.25rem]">
+          <h2 className="font-display text-[1.85rem] leading-[1.15] font-extrabold text-ink @2xl:text-[2.25rem] @4xl:text-[2.65rem]">
             {slide.headline}
           </h2>
-          <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink/80 @4xl:text-lg">{slide.closingMessage}</p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/80 @4xl:text-xl">{slide.closingMessage}</p>
 
-          {/* 3-step admission process */}
-          <div className="mt-4">
-            <SectionLabel>{slide.stepsTitle}</SectionLabel>
-            <ol className="mt-2 grid gap-2.5 sm:grid-cols-3">
-              {slide.steps.map((s) => (
-                <li key={s.step} className="rounded-2xl bg-surface p-3 ring-1 ring-brand-200/85">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-700 text-xs font-bold text-white">
-                      {formatNumber(s.step, lang)}
-                    </span>
-                    <span className="font-display text-sm font-bold text-ink">{s.title}</span>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-snug text-ink/80">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          {/* Primary & secondary CTAs */}
-          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+          {/* Primary CTA only */}
+          <div className="mt-7">
             <ButtonLink
               to="/admission"
               size="lg"
               wrap
-              className="slide-cta-emphasis"
+              className="slide-cta-emphasis px-7 py-3.5 text-base"
               icon={<ArrowRight aria-hidden className="order-last h-5 w-5" />}
             >
               {slide.primaryCta}
             </ButtonLink>
-            <ButtonLink
-              to={SCHOOL.whatsappUrl}
-              external
-              wrap
-              variant="secondary"
-              size="md"
-              className="border-leaf/40 bg-leaf-50/70 text-leaf-700 hover:bg-leaf-50"
-              icon={<MessageCircle aria-hidden className="h-4.5 w-4.5" />}
-            >
-              {slide.secondaryCta} · {t.common.whatsapp}
-            </ButtonLink>
-            <ButtonLink
-              to={SCHOOL.phoneHref}
-              wrap
-              variant="secondary"
-              size="md"
-              icon={<Phone aria-hidden className="h-4.5 w-4.5" />}
-            >
-              {t.school.phone}
-            </ButtonLink>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-brand-700">
-            <span>{t.school.address}</span>
-            <span>·</span>
+          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-brand-200/80 pt-4 text-xs text-brand-700 @4xl:text-sm">
+            <span className="font-semibold">{t.school.address}</span>
+            <span aria-hidden>·</span>
             <Link to={PAGE_PATH} className="font-semibold underline-offset-4 hover:text-brand-900 hover:underline">
               {slide.researchLinkLabel}
             </Link>
           </div>
         </div>
 
-        {/* QR Card */}
+        {/* Enlarged QR Code anchor */}
         <div
           style={{ ['--stagger' as string]: '100ms' }}
-          className="slide-stagger mx-auto w-full max-w-[260px] rounded-3xl bg-white p-5 text-center shadow-xl ring-1 shadow-brand-900/10 ring-brand-200"
+          className="slide-stagger mx-auto w-full max-w-[340px] rounded-3xl bg-white p-6 text-center shadow-xl ring-1 shadow-brand-900/10 ring-brand-200"
         >
           <div className="flex items-center justify-center gap-2">
             <img src={LOGO_MARK_SVG} alt="" width={32} height={32} className="h-8 w-8" />
-            <EyebrowLabel text={t.school.shortName} />
+            <span className="eyebrow text-brand-700">{t.school.shortName}</span>
           </div>
           <img
             src="/admission-qr.png"
             alt={slide.qrAlt}
-            width={176}
-            height={176}
+            width={240}
+            height={240}
             loading="lazy"
-            className="mx-auto mt-3 h-40 w-40 rounded-xl ring-1 ring-brand-100"
+            className="mx-auto mt-4 h-52 w-52 rounded-2xl ring-1 ring-brand-100 @4xl:h-60 @4xl:w-60"
           />
-          <p className="mt-3 flex items-center justify-center gap-1.5 font-display text-base font-bold text-ink">
-            <QrCode aria-hidden className="h-4 w-4 text-brand-700" />
+          <p className="mt-4 flex items-center justify-center gap-1.5 font-display text-lg font-bold text-ink">
+            <QrCode aria-hidden className="h-4.5 w-4.5 text-brand-700" />
             {slide.qrTitle}
           </p>
-          <p className="mt-1 text-xs leading-snug text-ink/75">{slide.qrText}</p>
+          <p className="mt-1 text-xs leading-snug text-ink/75 @4xl:text-sm">{slide.qrText}</p>
         </div>
       </div>
     </div>
