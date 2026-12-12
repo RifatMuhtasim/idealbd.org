@@ -750,7 +750,7 @@ const bnSlides: SlideTuple = [
     principles: [
       {
         icon: 'paper',
-        title: 'Paper-first Learning, Screen Time সীমিত',
+        title: 'Paper-first Learning, Less Screen Time',
         text: 'শিশুরা Printed Activity Sheet, হাতে-কলমে উপকরণ, আলোচনা ও বাস্তব অভিজ্ঞতার মাধ্যমে শেখে।',
       },
       {
@@ -919,7 +919,7 @@ const bnSlides: SlideTuple = [
         id: 'policy8',
         icon: 'check',
         tint: 'sky',
-        title: 'নিয়মিত Learning Check-in',
+        title: 'Regular Learning Check-in',
         policyRef: 'সরকারি নীতি: NCF 2021 (§2.16) · NEP 2010',
         benefit: 'ছোট Paper Activity-তে Teacher পরীক্ষার আগেই ঘাটতি বুঝতে পারেন।',
       },
@@ -927,7 +927,7 @@ const bnSlides: SlideTuple = [
         id: 'policy1',
         icon: 'target',
         tint: 'leaf',
-        title: 'নিজের গতিতে Practice',
+        title: 'Own-Pace Practice',
         policyRef: 'সরকারি নীতি: NCF 2021 (§2.14) · NEP 2010',
         benefit: 'প্রতিটি Student তার বর্তমান বোঝাপড়া অনুযায়ী Practice পায়।',
       },
