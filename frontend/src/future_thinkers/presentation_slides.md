@@ -79,8 +79,8 @@ Deck footer (shown on every slide):
    - Children learn through printed activities, physical materials, conversation, and hands-on experiences.
 2. **Teacher Always in Charge**
    - Teachers guide learning, review AI-assisted suggestions, and decide what happens next.
-3. **Every Child Has a Next Step**
-   - Activities and feedback can help teachers identify where children may need further support.
+3. **AI Helps Teachers Support Every Child**
+   - AI helps teachers understand each student better and suggests the next activity for their learning.
 
 ### How the classroom loop stays human
 1. **Step 1 — Learn & Explore:** Children work on paper, play, and ask questions.
@@ -281,8 +281,8 @@ Deck footer (shown on every slide):
    - শিশুরা Printed Activity Sheet, হাতে-কলমে উপকরণ, আলোচনা ও বাস্তব অভিজ্ঞতার মাধ্যমে শেখে।
 2. **শেখার সিদ্ধান্ত নেন Teacher**
    - Teacher-ই Lesson পরিচালনা করেন, AI-এর Suggestion যাচাই করেন এবং পরবর্তী পদক্ষেপ ঠিক করেন।
-3. **প্রতিটি Student-এর জন্য Next Step**
-   - নিয়মিত Activity ও Feedback দেখে Teacher বুঝতে পারেন, কোন Student-এর কোন বিষয়ে আরও Support দরকার।
+3. **প্রতিটি শিক্ষার্থীর জন্য AI-সহায়ক পরবর্তী ধাপ**
+   - AI শিক্ষককে প্রতিটি শিক্ষার্থীকে আরও ভালোভাবে বুঝতে সাহায্য করে এবং পরবর্তী উপযুক্ত কার্যক্রমের পরামর্শ দেয়।
 
 ### মানবিক Classroom Learning Cycle
 1. **ধাপ ১ — শেখা ও Explore:** শিশুরা কাগজে কাজ করে, খেলে ও প্রশ্ন করে।

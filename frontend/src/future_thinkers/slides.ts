@@ -355,8 +355,8 @@ const enSlides: SlideTuple = [
       },
       {
         icon: 'target',
-        title: 'Every Child Has a Next Step',
-        text: 'Activities and feedback can help teachers identify where children may need further support.',
+        title: 'AI Helps Teachers Support Every Child',
+        text: 'AI helps teachers understand each student better and suggests the next activity for their learning.',
       },
     ],
     processTitle: 'How the classroom loop stays human',
@@ -760,8 +760,8 @@ const bnSlides: SlideTuple = [
       },
       {
         icon: 'target',
-        title: 'প্রতিটি Student-এর জন্য Next Step',
-        text: 'নিয়মিত Activity ও Feedback দেখে Teacher বুঝতে পারেন, কোন Student-এর কোন বিষয়ে আরও Support দরকার।',
+        title: 'প্রতিটি শিক্ষার্থীর জন্য AI-সহায়ক পরবর্তী ধাপ',
+        text: 'AI শিক্ষককে প্রতিটি শিক্ষার্থীকে আরও ভালোভাবে বুঝতে সাহায্য করে এবং পরবর্তী উপযুক্ত কার্যক্রমের পরামর্শ দেয়।',
       },
     ],
     processTitle: 'মানবিক Classroom Learning Cycle',
