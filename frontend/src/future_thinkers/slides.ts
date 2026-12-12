@@ -156,6 +156,7 @@ export type PillarItem = {
   icon: DeckIcon
   tint: SlideTint
   title: string
+  policyRef: string
   benefit: string
 }
 
@@ -514,6 +515,7 @@ const enSlides: SlideTuple = [
         icon: 'check',
         tint: 'sky',
         title: 'Real-Time Check-Ins',
+        policyRef: 'Govt. Policy: NCF 2021 (§2.16) · NEP 2010',
         benefit: 'Short paper check-ins help teachers spot gaps before exams.',
       },
       {
@@ -521,6 +523,7 @@ const enSlides: SlideTuple = [
         icon: 'target',
         tint: 'leaf',
         title: 'Own-Pace Practice',
+        policyRef: 'Govt. Policy: NCF 2021 (§2.14) · NEP 2010',
         benefit: 'Practice tailored to each child’s current understanding.',
       },
       {
@@ -528,6 +531,7 @@ const enSlides: SlideTuple = [
         icon: 'puzzle',
         tint: 'sun',
         title: 'Learning Through Play',
+        policyRef: 'Govt. Policy: NEP 2010 · NCF 2021 (§2.14)',
         benefit: 'Hands-on play builds early maths, language, and focus.',
       },
       {
@@ -535,6 +539,7 @@ const enSlides: SlideTuple = [
         icon: 'palette',
         tint: 'coral',
         title: 'Creativity and Arts',
+        policyRef: 'Govt. Policy: NCF 2021 (§2.6) · NEP 2010',
         benefit: 'Drawing, stories, and making nurture original ideas.',
       },
       {
@@ -542,6 +547,7 @@ const enSlides: SlideTuple = [
         icon: 'question',
         tint: 'accent',
         title: 'Asking Good Questions',
+        policyRef: 'Govt. Policy: NCF 2021 (§2.14) · NEP 2010',
         benefit: 'Guided inquiry builds curiosity and deeper reasoning.',
       },
     ],
@@ -577,15 +583,15 @@ const enSlides: SlideTuple = [
       },
       {
         icon: 'bell',
-        title: 'Mobile arrival & departure alerts',
-        text: 'Instant phone notifications when your child arrives at and leaves school.',
+        title: 'WhatsApp & SMS arrival/departure alerts',
+        text: 'Parents receive a WhatsApp and message notification when their child arrives at and leaves school.',
         status: 'planned',
         statusLabel: 'Proposed',
       },
       {
         icon: 'camera',
-        title: 'Authorised parent CCTV access',
-        text: 'Secure camera access for parents to check their child’s school environment.',
+        title: 'Online CC Camera access for parents',
+        text: 'Authorised online CC Camera access for parents to check on their child and the classroom.',
         status: 'planned',
         statusLabel: 'Proposed',
       },
@@ -914,6 +920,7 @@ const bnSlides: SlideTuple = [
         icon: 'check',
         tint: 'sky',
         title: 'নিয়মিত Learning Check-in',
+        policyRef: 'সরকারি নীতি: NCF 2021 (§2.16) · NEP 2010',
         benefit: 'ছোট Paper Activity-তে Teacher পরীক্ষার আগেই ঘাটতি বুঝতে পারেন।',
       },
       {
@@ -921,6 +928,7 @@ const bnSlides: SlideTuple = [
         icon: 'target',
         tint: 'leaf',
         title: 'নিজের গতিতে Practice',
+        policyRef: 'সরকারি নীতি: NCF 2021 (§2.14) · NEP 2010',
         benefit: 'প্রতিটি Student তার বর্তমান বোঝাপড়া অনুযায়ী Practice পায়।',
       },
       {
@@ -928,6 +936,7 @@ const bnSlides: SlideTuple = [
         icon: 'puzzle',
         tint: 'sun',
         title: 'Play-এর মাধ্যমে Learning',
+        policyRef: 'সরকারি নীতি: NEP 2010 · NCF 2021 (§2.14)',
         benefit: 'আনন্দময় Hands-on খেলায় Counting, ভাষা ও মনোযোগ গড়ে ওঠে।',
       },
       {
@@ -935,6 +944,7 @@ const bnSlides: SlideTuple = [
         icon: 'palette',
         tint: 'coral',
         title: 'Creativity ও Arts',
+        policyRef: 'সরকারি নীতি: NCF 2021 (§2.6) · NEP 2010',
         benefit: 'আঁকা, গল্প বলা ও কিছু তৈরির মাধ্যমে নতুন ভাবনা প্রকাশ পায়।',
       },
       {
@@ -942,6 +952,7 @@ const bnSlides: SlideTuple = [
         icon: 'question',
         tint: 'accent',
         title: 'প্রশ্ন করতে শেখা',
+        policyRef: 'সরকারি নীতি: NCF 2021 (§2.14) · NEP 2010',
         benefit: 'Guided প্রশ্নের চর্চায় কৌতূহল ও যৌক্তিক চিন্তাশক্তি বাড়ে।',
       },
     ],
@@ -977,15 +988,15 @@ const bnSlides: SlideTuple = [
       },
       {
         icon: 'bell',
-        title: 'Mobile-এ আসা-যাওয়ার Notification',
-        text: 'সন্তান School-এ পৌঁছালে ও ছুটির সময় বের হলে অভিভাবকের ফোনে বার্তা যাবে।',
+        title: 'WhatsApp ও Message-এ আসা-যাওয়ার Notification',
+        text: 'সন্তান School-এ পৌঁছালে ও ছুটি শেষে বের হলে অভিভাবকের ফোনে WhatsApp ও Message পাঠানো হবে।',
         status: 'planned',
         statusLabel: 'প্রস্তাবিত',
       },
       {
         icon: 'camera',
-        title: 'অভিভাবকদের জন্য নির্ধারিত CCTV Access',
-        text: 'অনুমোদিত অভিভাবকেরা সন্তানের School পরিবেশ নিরাপদে দেখে নিতে পারবেন।',
+        title: 'অভিভাবকদের জন্য Online CC Camera Access',
+        text: 'অনুমোদিত অভিভাবকেরা Online-এ CC Camera-র মাধ্যমে সন্তান ও Class পরিবেশ দেখে নিতে পারবেন।',
         status: 'planned',
         statusLabel: 'প্রস্তাবিত',
       },

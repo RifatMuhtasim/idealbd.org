@@ -341,7 +341,10 @@ export function PillarsLayout({ slide }: P<PillarsSlide>) {
               </div>
 
               <h2 className="font-display text-base leading-snug font-bold text-ink">{p.title}</h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink/80 @4xl:text-[13px]">{p.benefit}</p>
+              <p className="mt-1.5 flex-1 text-xs leading-relaxed text-ink/80 @4xl:text-[13px]">{p.benefit}</p>
+              <p className="mt-3 border-t border-brand-100 pt-2 text-[11px] leading-snug font-semibold text-brand-700">
+                {p.policyRef}
+              </p>
             </li>
           )
         })}

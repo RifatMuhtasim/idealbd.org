@@ -163,11 +163,11 @@ Deck footer (shown on every slide):
 - **Subtitle:** Five teacher-led educational practices anchored in national education policy—designed around thinking, play, and creativity.
 
 ### Pillars
-1. **Real-Time Check-Ins:** Short paper check-ins help teachers spot gaps before exams.
-2. **Own-Pace Practice:** Practice tailored to each child’s current understanding.
-3. **Learning Through Play:** Hands-on play builds early maths, language, and focus.
-4. **Creativity and Arts:** Drawing, stories, and making nurture original ideas.
-5. **Asking Good Questions:** Guided inquiry builds curiosity and deeper reasoning.
+1. **Real-Time Check-Ins:** Short paper check-ins help teachers spot gaps before exams. *(Govt. Policy: NCF 2021 (§2.16) · NEP 2010)*
+2. **Own-Pace Practice:** Practice tailored to each child’s current understanding. *(Govt. Policy: NCF 2021 (§2.14) · NEP 2010)*
+3. **Learning Through Play:** Hands-on play builds early maths, language, and focus. *(Govt. Policy: NEP 2010 · NCF 2021 (§2.14))*
+4. **Creativity and Arts:** Drawing, stories, and making nurture original ideas. *(Govt. Policy: NCF 2021 (§2.6) · NEP 2010)*
+5. **Asking Good Questions:** Guided inquiry builds curiosity and deeper reasoning. *(Govt. Policy: NCF 2021 (§2.14) · NEP 2010)*
 
 - **Teacher note:** Every pillar is a classroom teaching practice led by your child’s teacher—never an unsupervised app.
 
@@ -185,10 +185,10 @@ Deck footer (shown on every slide):
    - Reach the school office directly for any enquiry.
 3. **Online admission & activity** *(Available now)*
    - Simple online form with a playful picture activity.
-4. **Mobile arrival & departure alerts** *(Proposed)*
-   - Instant phone notifications when your child arrives at and leaves school.
-5. **Authorised parent CCTV access** *(Proposed)*
-   - Secure camera access for parents to check their child’s school environment.
+4. **WhatsApp & SMS arrival/departure alerts** *(Proposed)*
+   - Parents receive a WhatsApp and message notification when their child arrives at and leaves school.
+5. **Online CC Camera access for parents** *(Proposed)*
+   - Authorised online CC Camera access for parents to check on their child and the classroom.
 
 ### The Future Thinkers learning environment
 1. **Teacher-guided learning:** Warm, disciplined classrooms from Play to Class 5.
@@ -365,11 +365,11 @@ Deck footer (shown on every slide):
 - **Subtitle:** জাতীয় শিক্ষানীতির সঙ্গে সামঞ্জস্য রেখে Teacher-এর নেতৃত্বে পরিচালিত পাঁচটি Classroom Practice—যেখানে গুরুত্ব পায় চিন্তা, খেলা ও Creativity।
 
 ### পাঁচটি Pillar
-1. **নিয়মিত Learning Check-in:** ছোট Paper Activity-তে Teacher পরীক্ষার আগেই ঘাটতি বুঝতে পারেন।
-2. **নিজের গতিতে Practice:** প্রতিটি Student তার বর্তমান বোঝাপড়া অনুযায়ী Practice পায়।
-3. **Play-এর মাধ্যমে Learning:** আনন্দময় Hands-on খেলায় Counting, ভাষা ও মনোযোগ গড়ে ওঠে।
-4. **Creativity ও Arts:** আঁকা, গল্প বলা ও কিছু তৈরির মাধ্যমে নতুন ভাবনা প্রকাশ পায়।
-5. **প্রশ্ন করতে শেখা:** Guided প্রশ্নের চর্চায় কৌতূহল ও যৌক্তিক চিন্তাশক্তি বাড়ে।
+1. **নিয়মিত Learning Check-in:** ছোট Paper Activity-তে Teacher পরীক্ষার আগেই ঘাটতি বুঝতে পারেন। *(সরকারি নীতি: NCF 2021 (§2.16) · NEP 2010)*
+2. **নিজের গতিতে Practice:** প্রতিটি Student তার বর্তমান বোঝাপড়া অনুযায়ী Practice পায়। *(সরকারি নীতি: NCF 2021 (§2.14) · NEP 2010)*
+3. **Play-এর মাধ্যমে Learning:** আনন্দময় Hands-on খেলায় Counting, ভাষা ও মনোযোগ গড়ে ওঠে। *(সরকারি নীতি: NEP 2010 · NCF 2021 (§2.14))*
+4. **Creativity ও Arts:** আঁকা, গল্প বলা ও কিছু তৈরির মাধ্যমে নতুন ভাবনা প্রকাশ পায়। *(সরকারি নীতি: NCF 2021 (§2.6) · NEP 2010)*
+5. **প্রশ্ন করতে শেখা:** Guided প্রশ্নের চর্চায় কৌতূহল ও যৌক্তিক চিন্তাশক্তি বাড়ে। *(সরকারি নীতি: NCF 2021 (§2.14) · NEP 2010)*
 
 - **Teacher note:** প্রতিটি Pillar হলো Teacher-এর পরিচালনায় বাস্তব Classroom Practice—এগুলো আলাদা কোনো Software Game নয়।
 
@@ -387,10 +387,10 @@ Deck footer (shown on every slide):
    - প্রয়োজনে School Office-এ সরাসরি যোগাযোগ করা যায়।
 3. **Online Admission ও মজার Activity** *(Available now)*
    - সহজ Online Form-এর সঙ্গে শিশুর জন্য আনন্দদায়ক Picture Activity।
-4. **Mobile-এ আসা-যাওয়ার Notification** *(প্রস্তাবিত)*
-   - সন্তান School-এ পৌঁছালে ও ছুটির সময় বের হলে অভিভাবকের ফোনে বার্তা যাবে।
-5. **অভিভাবকদের জন্য নির্ধারিত CCTV Access** *(প্রস্তাবিত)*
-   - অনুমোদিত অভিভাবকেরা সন্তানের School পরিবেশ নিরাপদে দেখে নিতে পারবেন।
+4. **WhatsApp ও Message-এ আসা-যাওয়ার Notification** *(প্রস্তাবিত)*
+   - সন্তান School-এ পৌঁছালে ও ছুটি শেষে বের হলে অভিভাবকের ফোনে WhatsApp ও Message পাঠানো হবে।
+5. **অভিভাবকদের জন্য Online CC Camera Access** *(প্রস্তাবিত)*
+   - অনুমোদিত অভিভাবকেরা Online-এ CC Camera-র মাধ্যমে সন্তান ও Class পরিবেশ দেখে নিতে পারবেন।
 
 ### Future Thinkers Learning Environment
 1. **Teacher-led Learning:** Play থেকে Class 5 পর্যন্ত যত্ন ও শৃঙ্খলায় Class পরিচালনা।
