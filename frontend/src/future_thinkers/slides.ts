@@ -297,7 +297,7 @@ const enSlides: SlideTuple = [
   {
     kind: 'cover',
     menuTitle: 'The Promise',
-    eyebrow: 'Admission Open 2027 · Play to Class 5',
+    eyebrow: 'Admission Open 2027 · Play to Class 6',
     title: 'Future Thinkers: The Next Einzo Project',
     tagline: 'Einzo = Einstein × Picasso',
     subtitle: 'Give your child a mind that thinks like a scientist and creates like an artist.',
@@ -603,7 +603,7 @@ const enSlides: SlideTuple = [
       {
         icon: 'school',
         title: 'Teacher-guided learning',
-        text: 'Warm, disciplined classrooms from Play to Class 5.',
+        text: 'Warm, disciplined classrooms from Play to Class 6.',
       },
       {
         icon: 'target',
@@ -686,8 +686,8 @@ const enSlides: SlideTuple = [
   {
     kind: 'cta',
     menuTitle: 'Admission 2027',
-    eyebrow: 'Admission Open 2027 · Play to Class 5',
-    title: 'Admission Open: Play to Class 5',
+    eyebrow: 'Admission Open 2027 · Play to Class 6',
+    title: 'Admission Open: Play to Class 6',
     headline: 'Give your child a Future Thinker start in 2027.',
     closingMessage: "Every child has a unique way of learning. Let's help them discover it.",
     primaryCta: 'Apply Online',
@@ -702,7 +702,7 @@ const bnSlides: SlideTuple = [
   {
     kind: 'cover',
     menuTitle: 'আমাদের প্রতিশ্রুতি',
-    eyebrow: '২০২৭ শিক্ষাবর্ষে ভর্তি চলছে · Play থেকে Class 5',
+    eyebrow: '২০২৭ শিক্ষাবর্ষে ভর্তি চলছে · Play থেকে Class 6',
     title: 'Future Thinkers: The Next Einzo Project',
     tagline: 'Einzo = আইনস্টাইন × পিকাসো',
     subtitle: 'আপনার সন্তানকে গড়ে তুলুন এমনভাবে, যেন সে ভাবে একজন Scientist-এর মতো, আর তৈরি করে একজন Artist-এর মতো।',
@@ -832,14 +832,14 @@ const bnSlides: SlideTuple = [
       insight: 'আজ অনেক উত্তরই Screen-এ পাওয়া যায়। তাই ভবিষ্যতে এগিয়ে থাকতে দরকার Critical Thinking, প্রশ্ন করার অভ্যাস ও Creativity।',
     },
     centralQuestion:
-      '“আজকের এই প্রযুক্তিনির্ভর পৃথিবীতে, আপনার কি মনে হয় সাকিবকেও কি সেভাবে—শুধু পরীক্ষার আগের রাতের পড়াশোনার মতো করে শেখানো উচিত?”',
+      '“আজকের এই Technology-নির্ভর পৃথিবীতে, আপনার সন্তানকেও কি শুধু পরীক্ষার আগের রাতের প্রস্তুতির মতো করে শেখানো উচিত?”',
     bottomBridge: 'এটি খুবই গুরুত্বপূর্ণ প্রশ্ন। আমাদের লক্ষ্য এক রাতের প্রস্তুতি নয়—প্রতিদিন অল্প অল্প করে শেখা ও এগিয়ে যাওয়া।',
   },
   {
     kind: 'atomicStory',
     menuTitle: 'সাকিবের 1% Growth Wheel',
     eyebrow: 'সাকিবের Learning Journey · উদাহরণ',
-    title: '1% Growth Wheel',
+    title: 'Daily 1% Growth',
     subtitle: 'Teacher-এর Guidance, Technology-এর Support এবং সাকিবের প্রতিদিনের শেখা—সব মিলিয়ে একটি Continuous Learning Cycle।',
     illustrativeLabel: 'সাকিবের গল্প (শুধু উদাহরণ) · IKS-এর পরিমাপ করা ফলাফল নয়',
     center: {
@@ -1008,7 +1008,7 @@ const bnSlides: SlideTuple = [
       {
         icon: 'school',
         title: 'Teacher-led Learning',
-        text: 'Play থেকে Class 5 পর্যন্ত যত্ন ও শৃঙ্খলায় Class পরিচালনা।',
+        text: 'Play থেকে Class 6 পর্যন্ত যত্ন ও শৃঙ্খলায় Class পরিচালনা।',
       },
       {
         icon: 'target',
@@ -1091,8 +1091,8 @@ const bnSlides: SlideTuple = [
   {
     kind: 'cta',
     menuTitle: 'Admission 2027',
-    eyebrow: '২০২৭ শিক্ষাবর্ষে ভর্তি চলছে · Play থেকে Class 5',
-    title: 'Admission Open: Play থেকে Class 5',
+    eyebrow: '২০২৭ শিক্ষাবর্ষে ভর্তি চলছে · Play থেকে Class 6',
+    title: 'Admission Open: Play থেকে Class 6',
     headline: '২০২৭ সালে আপনার সন্তানের Future Thinker হয়ে ওঠার যাত্রা শুরু হোক।',
     closingMessage: 'প্রতিটি শিশুর শেখার ধরন আলাদা। আসুন, একসঙ্গে তার আগ্রহ ও সম্ভাবনা আবিষ্কার করি।',
     primaryCta: 'Apply Online',

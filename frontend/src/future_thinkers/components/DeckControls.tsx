@@ -10,7 +10,7 @@ import { PAGE_PATH, type OutlineItem } from '../outline'
 import type { DeckUi } from '../slides'
 
 const iconButton = cx(
-  'inline-flex h-10 w-10 items-center justify-center rounded-xl text-brand-800 transition-colors',
+  'inline-flex h-9 w-9 items-center justify-center rounded-xl text-brand-800 transition-colors',
   'hover:bg-brand-50 focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-brand-500',
   'disabled:cursor-not-allowed disabled:text-brand-300 disabled:hover:bg-transparent',
 )
@@ -112,7 +112,7 @@ export function DeckControls({ ui, lang, index, outline, onSelect, onPrev, onNex
         </div>
       )}
 
-      <div className="flex items-center gap-1 rounded-2xl bg-white/95 p-1 shadow-lg ring-1 shadow-brand-900/10 ring-brand-200 backdrop-blur-xs">
+      <div className="flex items-center gap-1 rounded-2xl bg-white/92 p-1 shadow-lg ring-1 shadow-brand-900/8 ring-brand-200/80 backdrop-blur-md">
         <button type="button" className={iconButton} onClick={onPrev} disabled={index === 0} aria-label={ui.prev} title={ui.prev}>
           <ChevronLeft aria-hidden className="h-5 w-5" />
         </button>
@@ -148,7 +148,7 @@ export function DeckControls({ ui, lang, index, outline, onSelect, onPrev, onNex
               aria-label={`${ui.jumpMenuLabel} (${formatNumber(index + 1, lang)} / ${formatNumber(count, lang)}: ${current.menuTitle})`}
               title={ui.jumpMenuLabel}
               className={cx(
-                'inline-flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-brand-800 transition-colors sm:text-sm',
+                'inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-brand-800 transition-colors sm:text-sm',
                 'hover:bg-brand-50 focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-brand-500',
               )}
             >
@@ -196,7 +196,7 @@ export function DeckToolbar({ ui, fullscreen, className }: ToolbarProps) {
           aria-label={label}
           aria-pressed={fullscreen.active}
           title={`${label} (F)`}
-          className={cx(iconButton, 'bg-white shadow-sm ring-1 ring-brand-200')}
+          className={cx(iconButton, 'bg-white/90 shadow-xs ring-1 ring-brand-200/80 backdrop-blur-md')}
         >
           {fullscreen.active ? <Minimize aria-hidden className="h-4.5 w-4.5" /> : <Maximize aria-hidden className="h-4.5 w-4.5" />}
         </button>
@@ -213,7 +213,7 @@ export function DeckBackLink({ ui, className }: { ui: DeckUi; className?: string
       aria-label={ui.backLabel}
       title={ui.backLabel}
       className={cx(
-        'inline-flex h-10 items-center gap-2 rounded-xl bg-white pr-3.5 pl-3 text-sm font-semibold text-brand-800 shadow-sm ring-1 ring-brand-200',
+        'inline-flex h-9 items-center gap-2 rounded-xl bg-white/90 pr-3.5 pl-3 text-xs font-semibold text-brand-800 shadow-xs ring-1 ring-brand-200/80 backdrop-blur-md sm:text-sm',
         'transition-colors hover:bg-brand-50 focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-brand-500',
         className,
       )}
