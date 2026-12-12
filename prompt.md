@@ -1,483 +1,77 @@
-# Task: Build an Application Management Interface (Application List + Application Profile)
+You are a senior product designer and frontend engineer working on the bilingual (`en` and `bn`) **Future Thinkers** parent presentation (`/future-thinkers/presentation`) and companion page (`/future-thinkers`) for **Ideal Kindergarten School × Tablab Research** (React, TypeScript, Vite, Tailwind CSS, Lucide Icons).
 
-## 1. Project Context
-
-I want to build an application management interface for **Ideal Kindergarten School (IKS)** within the existing project.
-
-The system already collects student admission applications through the online admission process. Student information, photographs, and optional documents are stored in:
-
-- **Cloudflare D1 (SQLite):** `iks-admissions` database.
-- **D1 table:** `applications`.
-- **Cloudflare R2 Object Storage:** `iks-admission-media` bucket.
-- **Cloudflare Worker:** Existing backend API and R2 media access infrastructure.
-
-Currently, there is no dedicated frontend interface for viewing submitted applications.
-
-I want to build two interconnected webpages:
-
-1. **Application List:** Displays all submitted admission applications in a structured table.
-2. **Application Profile:** Displays the complete information, photograph, and uploaded documents of an individual applicant.
-
-The goal is to create a professional, responsive, easy-to-use application management interface.
+### Objective
+Audit, redesign, and refactor all 9 slides of the presentation deck so the UI/UX is clean, uncluttered, cohesive, and production-grade across both languages (`en` and `bn`), both on the scaled `1280×720` desktop stage and on mobile/portrait viewports.
 
 ---
 
-## 2. Important: Inspect the Existing Project Before Implementation
-
-Before writing any code:
-
-1. Explore the existing project structure.
-2. Inspect `wrangler.jsonc` to understand the existing D1 and R2 bindings.
-3. Inspect the D1 migration files and identify the complete schema of the `applications` table.
-4. Inspect the existing Cloudflare Worker API routes, especially:
-   - `worker/routes/applications.ts`
-   - `worker/routes/media.ts`
-5. Understand how application photographs and optional documents are stored in R2.
-6. Identify the existing API response structures, authentication mechanisms, and media-serving methods.
-7. Review the existing frontend architecture, routing, components, styling, and design system.
-8. Review `README.md` and `CHANGES.md` to understand the project's existing conventions and recent changes.
-
-**Critical requirements:**
-- Reuse the existing project architecture and infrastructure.
-- Do not create a second D1 database or R2 bucket.
-- Do not duplicate existing API functionality.
-- Do not break or modify the existing admission submission process.
-- Do not change unrelated pages or components.
-- Do not invent database columns, API endpoints, R2 object keys, or document fields.
-- Use the actual database schema and existing Worker implementation as the source of truth.
+### Global Engineering & Design Constraints
+1. **Strict Bilingual Parity:** Keep `en` and `bn` completely synchronised in `src/future_thinkers/slides.ts` (`SlideTuple`). TypeScript must compile with zero errors (`npm run build` and `npm run lint`).
+2. **Shared Data Integrity:** `FutureThinkersPage.tsx` consumes `slides.ts`. If you remove or reshape fields in `slides.ts`, update `layouts.tsx`, `GrowthWheel.tsx`, `FutureThinkersPage.tsx`, and `presentation_slides.md` together so nothing breaks.
+3. **1280×720 Stage Discipline & Zero Overlap:** Every slide must fit comfortably within the `1280×720` stage without clipping, vertical scrolling inside the stage, or overlapping the persistent bottom footer (`Ideal Kindergarten School × Tablab Research`).
+4. **Design System Consistency:** Use the existing Tailwind `@theme` tokens in `src/index.css` (`brand-*`, `ink`, `surface`, `leaf-*`, gold accent), self-hosted fonts (`Plus Jakarta Sans` / `Inter` for `en`; `Anek Bangla` / `Hind Siliguri` for `bn`), and `lucide-react` icons.
+5. **Accessibility & Motion:** All new SVG/CSS animations must honour `prefers-reduced-motion: reduce` and preserve keyboard navigation, ARIA landmarks, and WCAG AA contrast.
+6. **Factual & Pilot Accuracy:** Keep the 2027 pilot framing accurate (no fabricated results). For school services not yet confirmed as live (such as parent arrival/departure notifications and parent CCTV access), retain clear `Proposed` / `প্রস্তাবিত` status badges as defined in `slides.ts`.
 
 ---
 
-## 3. Page One: Application List
+### Phase 1: Design & Architecture Plan (Do This First)
+Before editing code, inspect `src/future_thinkers/` (`slides.ts`, `outline.ts`, `PresentationPage.tsx`, `FutureThinkersPage.tsx`, `components/layouts.tsx`, `components/GrowthWheel.tsx`, `components/SlideFrame.tsx`) and output a concise architectural plan covering:
+1. Updated TypeScript schema changes in `slides.ts` (removed/condensed fields and added services).
+2. Visual hierarchy, spacing, and grid system upgrades across the `1280×720` stage to eliminate card overuse and visual noise.
+3. Component architecture for the custom animated SVG visuals (Slide 1 Einzo Venn diagram & Slide 2 Classroom learning-pace visual), including reduced-motion fallbacks.
+4. Impact on `FutureThinkersPage.tsx` and responsive mobile stacking.
 
-Create a new application list webpage.
-
-Suggested route:
-
-`/applications`
-
-### 3.1 Application Table
-
-Fetch all available application records from the existing `iks-admissions` D1 database, using the `applications` table through the Cloudflare Worker API.
-
-Display the applications in a professional data table.
-
-Suggested columns:
-
-| Column | Information |
-|---|---|
-| Photo | Student photograph or fallback avatar |
-| Reference No. | Application reference number |
-| Student Name | Full name of the applicant |
-| Class | Applied class |
-| Parent's Phone | Contact number |
-| Father's Name | Father/guardian name |
-| Mother's Name | Mother's name |
-| District | Applicant's district |
-| Submitted At | Application submission date |
-| Action | View Profile button |
-
-Use the actual available database fields. If a suggested field does not exist, do not invent it.
-
-### 3.2 Table Functionality
-
-Implement:
-
-- Fetch and display applications from the database.
-- Display the latest applications first.
-- Search by student name, reference number, or phone number.
-- Filter applications by class.
-- Filter applications by submission status, if supported by the database.
-- Pagination or efficient loading for large application datasets.
-- Loading skeleton while fetching data.
-- Empty state when no applications are available.
-- Proper error handling when the API fails.
-- Refresh functionality.
-
-The table should be responsive. On mobile devices, use a suitable compact layout or horizontally scrollable table without breaking the interface.
-
-### 3.3 Application Navigation
-
-When a viewer clicks an application row or its View Profile action, navigate to the corresponding individual application profile.
-
-Suggested route:
-
-`/applications/:id`
-
-Use the actual unique identifier from the database.
-
-The profile page must load the selected application's information from the backend rather than relying on incomplete information passed through navigation state.
+Then proceed immediately to implement Phase 2.
 
 ---
 
-## 4. Page Two: Individual Application Profile
+### Phase 2: Slide-by-Slide Implementation Specification
 
-Create a dedicated application profile webpage.
+#### Slide 1 (`cover` — The Promise)
+- **Remove Card Clutter:** Remove the boxed card-grid system (the 4 bottom cards for School / Programme / Philosophy / Research Partner) and avoid trapping the right-side diagram inside a heavy bordered card box. Present brand/partner hierarchy using clean, borderless editorial typography and subtle dividers.
+- **Upgrade the Einzo Diagram:** Redesign the `Einzo = Einstein × Picasso` Venn visual into a crisp, production-grade SVG diagram with refined geometry, balanced translucent gradients, sharp iconography, clear bilingual labels, and subtle ambient motion (disabled under `prefers-reduced-motion`).
 
-Suggested route:
+#### Slide 2 (`problem` — The Classroom Challenge)
+- **Upgrade the Classroom Visual + Add Animation:** Replace the current basic flat classroom illustration with a bespoke, production-grade animated SVG illustration depicting one teacher and multiple students learning at visibly different paces/needs (e.g., subtle animated thought/progress indicators, pacing pulses, or attention arcs that visually communicate the "one-size-fits-all" bottleneck—respecting `prefers-reduced-motion`).
+- **Remove the Bottom Point Card:** Completely remove the `contrastTitle` / `contrastStages` 4-pill card ("From memorising to true thinking" / "মুখস্থ থেকে বোঝা, প্রয়োগ ও চিন্তার পথে") below the illustration from the UI (and clean up unused schema fields if no longer needed).
 
-`/applications/:id`
+#### Slide 3 (`solution` — A Better Balance)
+- **Condense "How the classroom loop stays human":** Significantly trim the text in the right-hand 3-step loop section (`Learn & Explore` → `Teachers Review` → `Teachers Plan Next Step`). Replace verbose paragraphs with crisp, scannable micro-copy (short title + 1 concise line per step) and polish the circular loop diagram so the whole right panel feels executive-ready.
 
-This page should display the complete information associated with the selected application.
+#### Slide 4 (`fatherStory` — Sakib's Father's Story)
+- **Rename Ayaan → Sakib:** Audit all copy across `slides.ts` (`en` and `bn`), `FutureThinkersPage.tsx`, and components to ensure **every** reference to `Ayaan` / `আয়ান` (including "Ayaan's Father" / "আয়ানের বাবা") is replaced with `Sakib` / `সাকিব` ("Sakib's Father" / "সাকিবের বাবা").
+- **Reduce Whitespace & Tighten Layout:** Remove excessive vertical gaps and oversized padding inside/between the left comparison panel, right comparison panel, and bottom reflective quote callout. Use tighter, well-proportioned spacing so the comparison reads cleanly at a glance.
 
-Design it like a professional student admission profile.
+#### Slide 5 (`atomicStory` — Sakib's 1% Growth Wheel)
+- **Rename Ayaan → Sakib:** Replace every remaining `Ayaan` / `আয়ান` reference (and any sample IDs such as `AYN-02` → `SKB-02` if rendered in `GrowthWheel.tsx` or `slides.ts`) with `Sakib` / `সাকিব`.
+- **Remove Bottom Card Extra Text & Disclaimer:** Remove the extra bottom card text and the `"Learning philosophy — not a guaranteed daily rate"` (`"এটি একটি Learning Philosophy—প্রতিদিন 1% উন্নতির কোনো Guarantee নয়"`) badge/note from the bottom of Slide 5. Keep the wheel and its 5 step callouts clean and uncluttered.
 
-### 4.1 Profile Header
+#### Slide 6 (`pillars` — Five Learning Pillars)
+- **Remove Class Badge Names:** Remove the grade/class range pill badges (e.g., `১ম–৫ম শ্রেণি`, `২য়–৫ম শ্রেণি`, `প্লে–৫ম শ্রেণি` / `Play–Class 5`) from the pillar cards.
+- **Remove Extra Text:** Strip out secondary descriptive paragraphs and redundant example boxes on each pillar card. Keep each card focused on its icon/illustration, clear title, and one concise single-line takeaway.
 
-Display:
+#### Slide 7 (`schoolBenefits` — Why IKS)
+- **Remove Leadership Section:** Completely remove the **"Programme & school leadership"** / **"School & Research Leadership"** section from Slide 7.
+- **Trim Copy:** Reduce overall word count across the service/environment cards so the layout has strong breathing room and fast scannability.
+- **Add Mobile Arrival & Departure Notifications:** Ensure Slide 7 clearly highlights the mobile notification system sent to parents' phones when their child arrives at school and leaves/returns from school (labeled accurately with its `Proposed` / `প্রস্তাবিত` status badge).
+- **Add Parent CCTV Access:** Ensure Slide 7 clearly highlights authorised parent CC camera access so parents can check on their child's school environment (labeled accurately with its `Proposed` / `প্রস্তাবিত` status badge).
 
-- Student photograph.
-- Student's full name.
-- Application reference number.
-- Applied class.
-- Application submission date.
-- Application status, if available.
+#### Slide 8 (`researchFaq` — Research & Trust)
+- **Remove the Timeline UI:** Completely remove the bottom `IKS Pilot Evaluation Timeline` bar (`Baseline Assessment`, `Midline Review`, `Endline Assessment`, `Retention Check`) and its footnote text (which currently collides with the footer in the layout).
+- **Trim Text & Polish Layout:** Condense the 4 research finding summaries and 4 parent assurance cards into crisp, high-impact 1–2 line statements. Ensure generous clearance above the slide footer and keep a single clean link/CTA to the full research page if appropriate.
 
-Include a Back to Applications button.
-
-### 4.2 Student Information
-
-Display all relevant student information available in the database.
-
-Organize the information into clearly separated sections.
-
-Suggested sections:
-
-**A. Student Information**
-- Student name.
-- Applied class.
-- Other student-related fields available in the database.
-
-**B. Parent / Guardian Information**
-- Father's name.
-- Mother's name.
-- Parent's mobile number.
-- Other available guardian information.
-
-**C. Address Information**
-- Area.
-- District.
-- Full address, if available.
-
-**D. Application Information**
-- Reference number.
-- Submission date.
-- Application status.
-- Other available application metadata.
-
-Do not omit existing database fields simply because they are not included in the suggested list.
-
-### 4.3 Student Photograph
-
-Display the student's uploaded photograph prominently.
-
-Requirements:
-
-- Load the photograph from the existing private Cloudflare R2 storage through the existing Worker media-serving mechanism.
-- Display the original image with the correct aspect ratio.
-- Provide a larger preview when the viewer clicks the photograph.
-- Provide a Download Image button.
-- Download the actual image file with a meaningful filename.
-- Handle missing, invalid, or unavailable images gracefully.
-
-The image should not appear stretched, distorted, or cropped unnecessarily.
-
-### 4.4 Uploaded Documents and PDF Files
-
-Display all uploaded documents associated with the application.
-
-This may include:
-
-- NID card.
-- Birth certificate.
-- Transfer certificate.
-- Other uploaded documents supported by the existing application schema.
-
-Requirements:
-
-1. Retrieve document metadata and R2 object keys from the actual application record.
-2. Load documents securely through the existing Cloudflare Worker.
-3. Allow viewers to preview supported image documents.
-4. Allow viewers to preview PDF documents directly within the webpage.
-5. Provide a Download button for every document.
-6. Download the original file without corrupting its contents.
-7. Preserve the original file type and a meaningful filename.
-8. Display the document name and file type.
-9. Show a friendly message when a document is unavailable.
-
-**Important:** PDFs must be viewable directly in the browser, preferably using an embedded PDF viewer or another suitable approach. Do not force viewers to download a PDF just to read it.
-
-### 4.5 Profile Actions
-
-Provide:
-
-- Back to Applications.
-- Download Student Photograph.
-- Download Individual Documents.
-- Print Profile (optional, if practical).
-
-Ensure that the profile remains readable when printed.
+#### Slide 9 (`cta` — Admission 2027)
+- **Remove Extra Cards:** Remove the 3-step admission process cards (`Phone/Online Apply`, `Campus Visit`, `Admission Complete`) and any unnecessary secondary card clutter.
+- **Enlarge the QR Code:** Make the QR code significantly larger and make it the unmistakable visual anchor on the right side so parents can easily scan it from across a room/projector.
+- **Remove WhatsApp & Call Buttons:** Remove both the WhatsApp contact button and the phone Call button. Keep only the primary **`Apply Online`** CTA button and clean supporting admission/research metadata.
 
 ---
 
-## 5. Access Protection: Shared Password Authentication
-
-For the MVP, I want a simple shared-password access mechanism.
-
-**The password is:**
-
-`bestofluck`
-
-All visitors must enter this password before accessing the application list or any individual application profile.
-
-### 5.1 Password Entry Page
-
-Create a professional password-protection screen.
-
-Requirements:
-
-- Show the school branding/logo.
-- Display a password input.
-- Provide a Show/Hide Password option.
-- Provide an Access Applications button.
-- Display an appropriate error message when the password is incorrect.
-- Support Enter-key submission.
-- Prevent access to protected application data before successful authentication.
-
-### 5.2 Authentication Logic
-
-When a visitor submits the password:
-
-1. Validate the password against `bestofluck`.
-2. If the password is incorrect, deny access and display an error.
-3. If the password is correct, grant access to the application interface.
-4. Persist the access permission in browser `localStorage`.
-5. On subsequent visits, check the saved access permission.
-6. If valid, automatically display the application list without asking for the password again.
-7. If access permission is missing or invalid, redirect the visitor to the password entry page.
-
-Use a clearly named localStorage key, such as:
-
-`iks_applications_access`
-
-### 5.3 Protected Routes
-
-The following routes must be protected:
-
-- `/applications`
-- `/applications/:id`
-
-Unauthenticated visitors must not be able to access application data by directly entering a URL.
-
-Protect both the application list and individual application profiles.
-
-Provide a Logout / Lock Access action that removes the saved permission and returns the visitor to the password entry screen.
-
-### 5.4 Important Security Consideration
-
-This is an MVP shared-password system, not individual user authentication.
-
-However, **do not rely exclusively on frontend password validation or localStorage for security.**
-
-Anything stored in localStorage can be inspected or modified by a visitor.
-
-Implement the password verification on the Cloudflare Worker as well:
-
-- Store the shared password securely as a Cloudflare Worker secret, not in frontend source code.
-- Create an appropriate password verification mechanism.
-- Return a short-lived signed access token after successful verification.
-- Require this token when requesting application records and private R2 media.
-- Validate the token in the Worker before returning application information or files.
-- Keep the token in localStorage if persistence across browser sessions is required.
-- Handle expired or invalid tokens by redirecting to the password entry page.
-
-Do not expose the shared password, private R2 object keys unnecessarily, or unrestricted media access to the browser.
-
-The frontend's localStorage entry should represent the saved access token/session, not be treated as the actual security boundary.
-
----
-
-## 6. Backend API and Cloudflare Integration
-
-Reuse the existing Cloudflare Worker and Hono architecture.
-
-First determine whether suitable endpoints already exist.
-
-If new endpoints are required, implement them consistently with the existing API conventions.
-
-Suggested API functionality:
-
-| Endpoint | Purpose |
-|---|---|
-| `POST /api/applications/auth` | Verify shared password and issue access token |
-| `GET /api/applications` | Retrieve application list |
-| `GET /api/applications/:id` | Retrieve an individual application profile |
-| Existing media endpoint | Securely retrieve or download R2 files |
-
-These are suggested endpoint responsibilities, not mandatory endpoint names. Reuse existing routes where possible.
-
-### Backend requirements
-
-- Query the existing `applications` table.
-- Support pagination and search where practical.
-- Return only the required application information.
-- Retrieve image and document files from the existing private R2 bucket.
-- Validate access tokens before returning protected data.
-- Set correct HTTP headers for image and PDF previews.
-- Set appropriate `Content-Disposition` headers for downloads.
-- Handle missing database records and missing R2 objects.
-- Validate all user-provided IDs and query parameters.
-- Avoid exposing internal server errors or sensitive infrastructure information.
-
-Do not make the R2 bucket public.
-
----
-
-## 7. UI/UX and Design Requirements
-
-The interface should look like a modern, professional school admission management dashboard.
-
-Follow the existing project's design system.
-
-Important design guidelines:
-
-- Use the existing React + Vite + TypeScript architecture.
-- Use the existing Tailwind CSS styling conventions.
-- Reuse existing shared UI components.
-- Use the existing school logo and brand identity.
-- Use Lucide icons where appropriate.
-- Maintain consistent typography, spacing, borders, and colors.
-- Create a clean, minimal, professional layout.
-- Avoid unnecessary animations and visual clutter.
-- Ensure excellent readability on desktop, tablet, and mobile.
-- Provide clear loading, empty, error, and success states.
-- Follow accessibility best practices.
-
-The application list should feel like a modern administrative data dashboard, while the individual profile should feel like a well-organized student information record.
-
----
-
-## 8. Suggested Frontend Structure
-
-Organize the implementation using reusable components.
-
-A suggested structure:
-
-```text
-src/
-  applications/
-    pages/
-      ApplicationAccessPage.tsx
-      ApplicationListPage.tsx
-      ApplicationProfilePage.tsx
-
-    components/
-      ApplicationTable.tsx
-      ApplicationTableRow.tsx
-      ApplicationSearch.tsx
-      ApplicationFilters.tsx
-      ApplicationPagination.tsx
-      ApplicationProfileHeader.tsx
-      StudentInformation.tsx
-      ParentInformation.tsx
-      AddressInformation.tsx
-      ApplicationDocuments.tsx
-      ImagePreview.tsx
-      PdfViewer.tsx
-
-    hooks/
-      useApplicationAccess.ts
-      useApplications.ts
-      useApplicationProfile.ts
-
-    services/
-      applicationsApi.ts
-
-    types/
-      application.ts
-
-    utils/
-      downloadFile.ts
-
-```
-
-This is a suggested organization. Adapt it to the existing project conventions rather than unnecessarily restructuring the codebase.
-
----
-
-## 9. Testing and Verification
-
-After implementation, verify the complete workflow.
-
-### Authentication
-- Opening `/applications` without authentication redirects to the password page.
-- Opening `/applications/:id` without authentication redirects to the password page.
-- An incorrect password is rejected.
-- The correct password grants access.
-- Refreshing the browser preserves valid access.
-- Invalid or expired tokens are rejected.
-- Logout removes access and protects both routes.
-
-### Application List
-- Applications load from the actual D1 database.
-- Correct student information appears in the table.
-- Search works correctly.
-- Class filters work correctly.
-- Pagination works correctly.
-- Empty and error states work properly.
-
-### Application Profile
-- Clicking an application opens the correct profile.
-- All available database information is displayed.
-- The correct student photograph appears.
-- Image preview works.
-- Image download works.
-- PDF preview works.
-- PDF download works.
-- Missing files do not break the page.
-
-### Security
-- Application endpoints reject unauthenticated requests.
-- Media endpoints reject unauthenticated requests.
-- The shared password is not included in frontend JavaScript or build assets.
-- R2 remains private.
-- Changing localStorage manually does not grant access.
-- Direct URL access cannot bypass backend authorization.
-
-### Project Quality
-- TypeScript compilation passes.
-- ESLint passes.
-- Production build succeeds.
-- Existing admission submission functionality remains unchanged.
-- Existing public website and admission pages continue working.
-
----
-
-## 10. Final Deliverables
-
-Implement the complete feature, including:
-
-1. Shared-password access page.
-2. Protected application list page.
-3. Protected individual application profile page.
-4. D1 integration for retrieving applications.
-5. Secure Cloudflare Worker authentication.
-6. Secure R2 image and document access.
-7. Image preview and download functionality.
-8. PDF preview and download functionality.
-9. Responsive UI for desktop and mobile.
-10. Proper loading, empty, and error states.
-
-Update documentation if new environment variables, Worker secrets, API routes, or deployment steps are introduced.
-
-## Final Instructions
-
-- Do not just create static UI mockups. Implement fully functional pages connected to the actual database and R2 storage.
-- Do not use mock applications or hardcoded student information.
-- Do not create a new database or storage bucket.
-- Do not break existing admission functionality.
-- Do not expose private application information before successful backend authentication.
-- Follow the existing code quality, architecture, and design conventions.
-- Implement the complete feature, not just the frontend.
-
-**Before finishing, provide a concise implementation report listing the files created or modified, new API endpoints, required Cloudflare secrets, and tests performed. Clearly identify anything that could not be completed.**
+### Verification Steps (After Implementation)
+1. Run `npm run build` and `npm run lint` to verify zero TypeScript, ESLint, or Vite bundling errors.
+2. Verify all 9 slides in both `?lang=en` and `?lang=bn` on:
+   - Desktop `1280×720` (and `1440×900`) — confirm zero vertical overflow, zero clipped text, and zero overlap with the deck footer.
+   - Mobile `390×844` — confirm clean vertical stacking and zero horizontal overflow.
+3. Confirm `grep -ri "ayaan\|আয়ান" src/` returns zero matches.
+4. Summarise all modified files and any design trade-offs made.
