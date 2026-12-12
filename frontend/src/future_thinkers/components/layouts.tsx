@@ -28,7 +28,6 @@ import {
 } from './illustrations'
 import {
   DeckIconBadge,
-  EyebrowLabel,
   IllustrationFrame,
   SectionLabel,
   SourceNote,
@@ -545,7 +544,7 @@ export function CtaLayout({ slide }: P<CtaSlide>) {
         >
           <div className="flex items-center justify-center gap-2">
             <img src={LOGO_MARK_SVG} alt="" width={32} height={32} className="h-8 w-8" />
-            <EyebrowLabel text={t.school.shortName} />
+            <span className="eyebrow text-brand-700">{t.school.shortName}</span>
           </div>
           <img
             src="/admission-qr.png"
